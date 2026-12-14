@@ -1,0 +1,9 @@
+{
+  "description": "Overcrowding (US-034) has no saved per-camera file, API route or UI control. It runs on every camera of the camera config from these defaults (ADR 0016, update of 2026-11-16).",
+  "settings": {
+    "interval_seconds": {"default": 10, "allowed": {"min": 1}, "unit": "seconds"},
+    "percentile": {"default": 95, "allowed": {"min_exclusive": 0, "max": 100}},
+    "min_samples": {"default": 30, "allowed": {"min": 1}, "unit": "samples"},
+    "timezone": {"default": "Europe/Stockholm"}
+  }
+}

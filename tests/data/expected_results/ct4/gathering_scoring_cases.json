@@ -1,0 +1,17 @@
+{
+  "_comment": "Independently calculated with rank(x) = (count(size < x) + 0.5 * count(size == x)) / N and the smallest integer threshold from n_min_group whose rank reaches the percentile (#878).",
+  "cases": [
+    {"percentile_rank": 0.9, "group_size_threshold": 6, "qualifies": false},
+    {"percentile_rank": 1.0, "group_size_threshold": 6, "qualifies": true},
+    {"percentile_rank": 0.5, "group_size_threshold": 4, "qualifies": false},
+    {"percentile_rank": 0.9, "group_size_threshold": 5, "qualifies": true},
+    {"percentile_rank": 1.0, "group_size_threshold": 7, "qualifies": true}
+  ],
+  "readiness": {
+    "empty": "insufficient_baseline",
+    "one_below_minimum": "insufficient_baseline",
+    "exact_minimum": "scored"
+  },
+  "local_hour": 14,
+  "scored": {"sample_count": 5, "percentile_rank": 0.9, "group_size_threshold": 5, "qualifies": true}
+}

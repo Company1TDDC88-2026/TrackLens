@@ -1,0 +1,5 @@
+{
+  "default": false,
+  "label": "Vehicle exit and entry detection",
+  "help": "Allow this camera to publish Vehicle exit and Vehicle entry events."
+}

@@ -1,0 +1,30 @@
+{
+  "_comment": "Fictional passage Tailgating rule for #855 (FR-132), as GET and PUT /cameras/{id}/rules/tailgating since #850. Cells are zero-based; new_a and new_b are in neither saved list. intervals is #856 (FR-133): limits 0 <= min_delta <= max_delta <= 60 s, entered as typed text.",
+  "camera_1": {
+    "version": "tailgating-passage-v1",
+    "camera_id": 1,
+    "grid_resolution": {"rows": 3, "columns": 4},
+    "source_cells": [{"row": 0, "column": 0}, {"row": 1, "column": 0}],
+    "destination_cells": [{"row": 1, "column": 3}, {"row": 2, "column": 3}],
+    "min_delta": 0.5,
+    "max_delta": 4,
+    "enabled": true
+  },
+  "edits": {
+    "new_a": {"row": 2, "column": 0},
+    "new_b": {"row": 0, "column": 3}
+  },
+  "intervals": {
+    "valid": [
+      {"min_delta": "0", "max_delta": "60"},
+      {"min_delta": "5", "max_delta": "5"}
+    ],
+    "min_above_max": {"min_delta": "5", "max_delta": "4"},
+    "out_of_range": [
+      {"field": "max_delta", "value": "61"},
+      {"field": "min_delta", "value": "-1"}
+    ],
+    "change": {"min_delta": "1", "max_delta": "10"}
+  },
+  "conflict": {"error": "version_conflict", "current_version": "tailgating-passage-v2"}
+}

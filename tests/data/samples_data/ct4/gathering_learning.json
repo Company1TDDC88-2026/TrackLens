@@ -1,0 +1,14 @@
+{
+  "switches": [[true, true], [true, false], [false, true], [false, false]],
+  "invalid_flags": [null, 0, 1, "false", [], {}],
+  "incompatible_changes": {
+    "r_gather": 0.22,
+    "t_confirm": 8,
+    "timezone": "UTC",
+    "learning_window_days": 6
+  },
+  "compatible_percentile": 0.95,
+  "confirming_frame_index": 4,
+  "expired_days": 32,
+  "second_group_minutes": 25
+}

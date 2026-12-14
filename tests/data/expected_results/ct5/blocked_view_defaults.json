@@ -1,0 +1,10 @@
+{
+  "_comment": "#1286 (test issue #1301, W-T 49-CT5-22 to 31), FR-403: the Blocked camera view settings of config/defaults/blocked_view.json. Disabled and 6 seconds by default; whole seconds from 2 through 540 inclusive. 540 s is camera_obstruction's cap, so the first blocked moment is still in the 590 s of video when the event is published (ADR 0024, decision 4).",
+  "settings_order": ["enabled", "confirmation_seconds"],
+  "integer_settings": ["confirmation_seconds"],
+  "settings": {
+    "enabled": {"default": false},
+    "confirmation_seconds": {"default": 6, "allowed": {"min": 2, "max": 540}}
+  },
+  "retention_seconds": 590
+}

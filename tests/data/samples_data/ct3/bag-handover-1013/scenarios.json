@@ -1,0 +1,31 @@
+{
+  "configuration_versions": {
+    "before": "ct3-1013-before",
+    "after": "ct3-1013-after"
+  },
+  "reset_causes": [
+    "config_version",
+    "backwards_time",
+    "missing_buffer"
+  ],
+  "scenarios": {
+    "handover": {
+      "start": "2026-11-23T13:00:00.000000Z",
+      "frame_count": 61,
+      "tracks": {
+        "A": "00000000-1013-4000-8000-000000000101",
+        "B": "00000000-1013-4000-8000-000000000102"
+      },
+      "meeting": 4.0
+    },
+    "second-receiver": {
+      "start": "2026-11-23T13:01:00.000000Z",
+      "frame_count": 41,
+      "tracks": {
+        "C": "00000000-1013-4000-8000-000000000201",
+        "D": "00000000-1013-4000-8000-000000000202"
+      },
+      "meeting": 4.0
+    }
+  }
+}

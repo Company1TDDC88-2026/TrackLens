@@ -1,0 +1,22 @@
+{
+  "_comment": "Expected results of the Dead Zone gap tests (#1079, FR-292) for the cases in tests/data/samples_data/ct2/dead_zone/gaps.json. n is the dead_zone entry's n in GET /cameras/1/baselines at 2026-11-17T02:20Z: 1 if local hour 3 of 2026-11-16 is observed, else 0. With min_coverage 0.9, an unflagged hour needs 324 healthy intervals, so a case with base k gives n = 1 exactly when the gap makes at most k - 324 intervals unavailable: no_sample loses 3 ([02:30:10, 02:30:40)), boundary, example and rejected lose 2 ([02:30:00, 02:30:20) and [02:30:10, 02:30:30)), gap_5_0 none and gap_5_1 one. flag_then_gap has low coverage and is observed by its Human-presence flag. events lists each event's event_time in order.",
+  "n": {
+    "no_sample_327": 1,
+    "no_sample_326": 0,
+    "boundary_326": 1,
+    "boundary_325": 0,
+    "example_326": 1,
+    "example_325": 0,
+    "rejected_326": 1,
+    "rejected_325": 0,
+    "gap_5_0_324": 1,
+    "gap_5_1_324": 0,
+    "gap_5_1_325": 1,
+    "flag_then_gap": 1
+  },
+  "events": {
+    "visit_over_gap": ["2026-11-22T02:30:00Z"],
+    "no_rearm": ["2026-11-22T02:30:00Z"],
+    "sighting_after_gap": ["2026-11-22T02:30:10Z"]
+  }
+}

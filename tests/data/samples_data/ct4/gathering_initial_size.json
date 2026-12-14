@@ -1,0 +1,16 @@
+{
+  "_comment": "Fictional #1190 / FR-218 initial observations. Member names reference gathering_growth.json; all times are offsets from gathering_publication.json. No later growth is expected.",
+  "matrix": [
+    {"name": "minimum-two-actual-three", "minimum": 2, "members": "abc", "size": 3},
+    {"name": "minimum-three-actual-four", "minimum": 3, "members": "abcd", "size": 4},
+    {"name": "minimum-two-actual-four", "minimum": 2, "members": "abcd", "size": 4},
+    {"name": "minimum-three-actual-three", "minimum": 3, "members": "abc", "size": 3},
+    {"name": "minimum-three-actual-two", "minimum": 3, "members": "ab", "size": null}
+  ],
+  "interval": [0, 4],
+  "distinct_cases": [
+    {"name": "duplicate-does-not-reach-minimum", "minimum": 3, "tracks": [["a", 0, 4], ["b", 0, 4], ["a", 0, 4]], "members": "", "size": null},
+    {"name": "duplicate-and-outsider", "minimum": 2, "tracks": [["a", 0, 4], ["b", 0, 4], ["c", 0, 4], ["a", 0, 4], ["anchor", 0, 4]], "members": "abc", "size": 3},
+    {"name": "short-lived-member", "minimum": 3, "tracks": [["a", 0, 4], ["b", 0, 4], ["c", 0, 4], ["d", 0, 1]], "members": "abc", "size": 3, "confirmed_at": {"frame": 4, "track": 3}}
+  ]
+}

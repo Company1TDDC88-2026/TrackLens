@@ -1,0 +1,110 @@
+{
+  "scenarios": {
+    "passing-car": {
+      "description": "A car starts next to where the person ended and crosses the view at 0.2 image widths per second.",
+      "camera": "camera-square.json",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "positive_control": "car-pulls-out"
+    },
+    "car-pulls-out": {
+      "description": "The car moves 0.05 in its first second, then reaches 0.12 from its first position.",
+      "camera": "camera-square.json",
+      "configuration_overrides": {},
+      "frame_count": 10
+    },
+    "blip": {
+      "description": "A short car detection moves at most 0.06 in total and is then no longer observed.",
+      "camera": "camera-square.json",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "positive_control": "car-pulls-out"
+    },
+    "start-speed-equal": {
+      "description": "Exactly 0.09 from the first position at 1.0 s, still inside the first second, then 0.12.",
+      "camera": "camera-square.json",
+      "configuration_overrides": {},
+      "frame_count": 9
+    },
+    "start-speed-above-then-back": {
+      "description": "0.105 at 0.5 s, back within 0.09 at 1.0 s, then 0.12: the first second already failed.",
+      "camera": "camera-square.json",
+      "configuration_overrides": {},
+      "frame_count": 9,
+      "positive_control": "start-speed-equal"
+    },
+    "travel-equal": {
+      "description": "0.05 in the first second, then exactly 0.1 from the first position at 1.5 s.",
+      "camera": "camera-square.json",
+      "configuration_overrides": {},
+      "frame_count": 9
+    },
+    "travel-below": {
+      "description": "0.05 in the first second, then 0.099 from the first position at 1.5 s.",
+      "camera": "camera-square.json",
+      "configuration_overrides": {},
+      "frame_count": 9,
+      "positive_control": "travel-equal"
+    },
+    "travel-reached-in-first-second": {
+      "description": "Raised start speed 0.2: the car is at 0.15 from 0.5 s on. No entry inside the first second (1.0 s is inside); the entry comes at the 1.5 s observation.",
+      "camera": "camera-square.json",
+      "configuration_overrides": {
+        "second_entry_max_start_speed": 0.2
+      },
+      "frame_count": 9
+    },
+    "redetected-still": {
+      "description": "Minimum travel 0: a parked car forgotten under an older track id is picked up again under a new one and moves only 0.01.",
+      "camera": "camera-square.json",
+      "configuration_overrides": {
+        "second_entry_min_travel": 0
+      },
+      "frame_count": 14,
+      "positive_control": "redetected-moves"
+    },
+    "redetected-moves": {
+      "description": "Minimum travel 0: the same car moves 0.03, beyond the movement limit, from 0.5 s on; the entry comes at the 1.5 s observation.",
+      "camera": "camera-square.json",
+      "configuration_overrides": {
+        "second_entry_min_travel": 0
+      },
+      "frame_count": 14
+    },
+    "wide-vertical-start": {
+      "description": "16:9 image: a vertical move of 0.15 image heights in the first second is 0.084375 image widths, then 0.2 heights is 0.1125 widths.",
+      "camera": "camera-wide.json",
+      "configuration_overrides": {},
+      "frame_count": 9
+    },
+    "wide-vertical-travel": {
+      "description": "16:9 image: a vertical move of 0.17 image heights after the first second is 0.095625 image widths, below the minimum travel.",
+      "camera": "camera-wide.json",
+      "configuration_overrides": {},
+      "frame_count": 9,
+      "positive_control": "wide-vertical-start"
+    }
+  },
+  "next_to": {
+    "vehicle_box": {
+      "left": 0.375,
+      "top": 0.375,
+      "right": 0.625,
+      "bottom": 0.625
+    },
+    "person_boxes": {
+      "left-boundary": {
+        "left": 0.265,
+        "top": 0.49,
+        "right": 0.285,
+        "bottom": 0.51
+      },
+      "left-outside": {
+        "left": 0.2649,
+        "top": 0.49,
+        "right": 0.2849,
+        "bottom": 0.51
+      }
+    }
+  }
+}

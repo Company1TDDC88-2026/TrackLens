@@ -1,0 +1,122 @@
+{
+  "_comment": "Fictional GET /incidents/summary answers for the Detection History page (#1096-#1099), in the contract proposed in test issues #1150/#1151, from tests/data/expected_results/incidents/summary.json. labels are the texts #1097 names.",
+  "full": {
+    "overview": {
+      "total_incidents": 8,
+      "distinct_anomalies": 6,
+      "cameras_involved": 2
+    },
+    "event_types": [
+      {
+        "event_type": "long_dwell",
+        "statistical_detections": 1,
+        "rule_based_detections": 3,
+        "incidents": 2
+      },
+      {
+        "event_type": "high_speed",
+        "statistical_detections": 1,
+        "rule_based_detections": 1,
+        "incidents": 1
+      },
+      {
+        "event_type": "wrong_direction",
+        "statistical_detections": 0,
+        "rule_based_detections": 1,
+        "incidents": 1
+      },
+      {
+        "event_type": "forbidden_zone",
+        "statistical_detections": 0,
+        "rule_based_detections": 1,
+        "incidents": 1
+      },
+      {
+        "event_type": "gathering",
+        "statistical_detections": 2,
+        "rule_based_detections": 0,
+        "incidents": 2
+      },
+      {
+        "event_type": "overcrowding",
+        "statistical_detections": 1,
+        "rule_based_detections": 0,
+        "incidents": 1
+      }
+    ]
+  },
+  "counting_example": {
+    "overview": {
+      "total_incidents": 1,
+      "distinct_anomalies": 1,
+      "cameras_involved": 1
+    },
+    "event_types": [
+      {
+        "event_type": "long_dwell",
+        "statistical_detections": 1,
+        "rule_based_detections": 2,
+        "incidents": 1
+      }
+    ]
+  },
+  "filtered": {
+    "overview": {
+      "total_incidents": 3,
+      "distinct_anomalies": 2,
+      "cameras_involved": 2
+    },
+    "event_types": [
+      {
+        "event_type": "long_dwell",
+        "statistical_detections": 1,
+        "rule_based_detections": 3,
+        "incidents": 2
+      },
+      {
+        "event_type": "high_speed",
+        "statistical_detections": 1,
+        "rule_based_detections": 1,
+        "incidents": 1
+      }
+    ]
+  },
+  "empty": {
+    "overview": {
+      "total_incidents": 0,
+      "distinct_anomalies": 0,
+      "cameras_involved": 0
+    },
+    "event_types": []
+  },
+  "overview_labels": {
+    "total_incidents": "Total Incidents",
+    "distinct_anomalies": "Distinct Anomalies",
+    "cameras_involved": "Cameras Involved"
+  },
+  "headers": [
+    "Event Type",
+    "Statistical Detections",
+    "Rule-based Detections",
+    "Incidents"
+  ],
+  "sections": [
+    "Event Overview",
+    "Filters",
+    "Event Summary"
+  ],
+  "filters": {
+    "Camera": "camera_id",
+    "Event type": "event_type",
+    "Detection topic": "topic",
+    "Detection method": "detector"
+  },
+  "timezone": "Europe/Stockholm",
+  "interval": {
+    "from": "2026-11-23T11:00:00",
+    "to": "2026-11-23T12:30:00",
+    "start": "2026-11-23T10:00:00.000Z",
+    "end": "2026-11-23T11:30:00.000Z"
+  },
+  "long_dwell_label": "Long dwell"
+}

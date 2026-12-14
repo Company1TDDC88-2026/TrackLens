@@ -1,0 +1,12 @@
+{
+  "_comment": "The Home layout (#678, FR-035): from wide_from px the recent-events list and the evidence card are side by side, the list 5/12 and the card 7/12 of the width (ratio_tolerance on list width / card width = 5/7); up to narrow_up_to px the card stacks under the list. clip_viewport with the five ready events must show the whole video. sticky_viewport is short, so the list scrolls past the card. Events are ids of page-events.json.",
+  "clip_viewport": { "width": 1440, "height": 900 },
+  "wide_from": 1061,
+  "narrow_up_to": 1060,
+  "narrow_widths": [1060, 375],
+  "sticky_viewport": { "width": 1440, "height": 400 },
+  "ratio": 0.7142857,
+  "ratio_tolerance": 0.05,
+  "five_ready": ["recent", "older", "day", "week", "outside"],
+  "all": ["partial", "pending", "recent", "older", "day", "week", "outside"]
+}

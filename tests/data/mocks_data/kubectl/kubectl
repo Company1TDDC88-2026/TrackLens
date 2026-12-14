@@ -1,0 +1,68 @@
+#!/bin/sh
+# Stub kubectl for tests/python/level1/deployment: put this folder first on
+# PATH. Logs every call's arguments to $STUB_LOG and answers from the STUB_*
+# variables the test sets; `kustomize` prints $STUB_RENDER.
+printf '%s\n' "$*" >>"$STUB_LOG"
+if [ "$1" = kustomize ]; then
+	printf '%s\n' "$2" >"$STUB_WORK"
+	cp "$2/kustomization.yaml" "$STUB_KUSTOMIZATION"
+	[ -z "${STUB_AUTH:-}" ] || cp "$2/auth" "$STUB_AUTH"
+	# Every generated file, for the uplink Secret's password file (#711).
+	[ -z "${STUB_WORK_COPY:-}" ] || { mkdir -p "$STUB_WORK_COPY" && cp -R "$2/." "$STUB_WORK_COPY/"; }
+	exec cat "$STUB_RENDER"
+fi
+# A small inventory models quota, apply and deletion across repeated deploys.
+plan_secrets() {
+	awk '
+		FILENAME == ARGV[1] { labels[$1] = $2; next }
+		/^---$/ { secret = 0 }
+		/^kind: / { secret = ($2 == "Secret") }
+		secret && /^  name: / { labels[$2] = "company1-staging" }
+		END { for (name in labels) print name, labels[name] }
+	' "$STUB_SECRETS" "$STUB_RENDER" >"$STUB_SECRETS.next"
+	[ -z "${STUB_SECRET_LIMIT:-}" ] ||
+		[ "$(wc -l <"$STUB_SECRETS.next")" -le "$STUB_SECRET_LIMIT" ] || {
+		echo "error: stub Secret quota exceeded" >&2
+		return 1
+	}
+}
+case " $* " in
+*" get --ignore-not-found "*)
+	[ "${STUB_GET:-0}" = 0 ] || { echo "error: stub cluster unreachable" >&2 && exit 1; }
+	printf '%s' "${STUB_LEFTOVERS:-}"
+	;;
+*" get statefulsets,pods "*)
+	[ "${STUB_USED_FAIL:-0}" = 0 ] || exit 1
+	cat "$STUB_USED_STATEFULSETS" "$STUB_USED_PODS"
+	;;
+*" get secrets "*)
+	[ "${STUB_SECRETS_FAIL:-0}" = 0 ] || exit 1
+	awk '$2 == "company1-staging" { print "secret/" $1 }' "$STUB_SECRETS"
+	;;
+*" delete secret "*)
+	[ "${STUB_DELETE:-0}" = 0 ] || exit 1
+	for name in "$@"; do
+		awk -v name="$name" '$1 != name' "$STUB_SECRETS" >"$STUB_SECRETS.next"
+		mv "$STUB_SECRETS.next" "$STUB_SECRETS"
+	done
+	;;
+*" --dry-run=server "*)
+	[ "${STUB_DRY_RUN:-0}" = 0 ] || exit 1
+	plan_secrets
+	;;
+*" apply "*)
+	[ "${STUB_APPLY:-0}" = 0 ] || exit 1
+	plan_secrets || exit 1
+	mv "$STUB_SECRETS.next" "$STUB_SECRETS"
+	;;
+*" rollout status "*)
+	[ "${STUB_ROLLOUT:-0}" = 0 ] || exit 1
+	case " $* " in
+	*" statefulset/staging-app "*)
+		[ "${STUB_APP_ROLLOUT:-0}" = 0 ] || exit 1
+		sed -n '/^kind: Secret$/,/^---$/s/^  name: //p' "$STUB_RENDER" >"$STUB_USED_STATEFULSETS"
+		cp "$STUB_USED_STATEFULSETS" "$STUB_USED_PODS"
+		;;
+	esac
+	;;
+esac

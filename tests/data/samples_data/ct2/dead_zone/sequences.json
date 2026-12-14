@@ -1,0 +1,355 @@
+{
+  "_comment": "Synthetic frame sequences for the Dead Zone tests of #1076 (FR-289, test issue #1084) and #1078 (FR-291, test issue #1086). All ids are fictional (R3, #467). Times are UTC; the settings' timezone is Europe/Stockholm. A step is a stream ({stream: {from, until, every}, camera}: one empty frame every 'every' seconds from 'from' up to, not including, 'until', the camera's 2 s empty message), daily ({daily: {from, until, every, days}, camera}: that stream on each of 'days' consecutive dates), a frame ({at, camera, detections: [[track, class_type]], ended}) that replaces the stream's frame at the same time, or hourly ({hourly: {from, hours}, camera, detections}: one frame at the start of each of 'hours' UTC hours). camera defaults to a. Streams have no gap of more than 5 s, and a camera's first frame starts its stream on an interval boundary, so a stream from 09:06:00 covers 324 of hour 10's 360 intervals (FR-292 is #1079). The #1078 sequences use local hour 3 (02:00Z to 03:00Z in November): each daily stream covers it fully and ends with the 03:00:00Z frame of local hour 4, flagged prior dates come first (no event before the baseline is ready), and the sighting date is 2026-11-22. share_<n>_<k> has n observed prior dates with k flagged; unobserved_prior adds a 10-minute date to 19 observed dates; a no-event sequence's twin (#1156) differs only in what decides the event: share_21_1 has one flagged date fewer than share_21_2, observed_prior observes unobserved_prior's 10-minute date fully, and today_coverage_7_prior has one prior date more than today_coverage; unavailable_interval has a 12 s gap right after the sighting. The #1080 sequences (FR-293, test issue #1088) start a visit at 02:30:00 on 2026-11-22 and use the occupancy sample, the first frame of a 10 s interval: its count is 0 when no track in it qualifies as Human under FR-253; a gap is the stretch between two streams (FR-292).",
+  "settings": {
+    "timezone": "Europe/Stockholm",
+    "min_coverage": 0.9,
+    "min_observed_dates": 7,
+    "max_presence_share": 0.05
+  },
+  "image": {"width": 1920, "height": 1080},
+  "cameras": {"a": 41, "b": 42},
+  "tracks": {
+    "p1": "00000000-0000-4000-8000-00000000d201",
+    "p2": "00000000-0000-4000-8000-00000000d202",
+    "v1": "00000000-0000-4000-8000-00000000d221",
+    "p3": "00000000-0000-4000-8000-00000000d203",
+    "p4": "00000000-0000-4000-8000-00000000d204"
+  },
+  "boxes": {
+    "p1": {"left": 0.25, "top": 0.5, "right": 0.375, "bottom": 0.875},
+    "p2": {"left": 0.125, "top": 0.25, "right": 0.25, "bottom": 0.625},
+    "v1": {"left": 0.5, "top": 0.5, "right": 1.0, "bottom": 0.75},
+    "p3": {"left": 0.625, "top": 0.125, "right": 0.75, "bottom": 0.5},
+    "p4": {"left": 0.75, "top": 0.25, "right": 0.875, "bottom": 0.625}
+  },
+  "sequences": {
+    "flag_local_date": [
+      {"stream": {"from": "2026-11-20T23:00:00Z", "until": "2026-11-21T00:00:02Z", "every": 2}},
+      {"stream": {"from": "2026-11-20T23:00:00Z", "until": "2026-11-21T00:00:02Z", "every": 2}, "camera": "b"},
+      {"at": "2026-11-20T23:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-20T23:30:00Z", "camera": "b", "detections": [["v1", "Vehicle"]]}
+    ],
+    "earlier_human": [
+      {"stream": {"from": "2026-11-10T09:00:00Z", "until": "2026-11-10T11:00:02Z", "every": 2}},
+      {"at": "2026-11-10T09:59:58Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-10T10:00:00Z", "detections": [["p1", null]]},
+      {"at": "2026-11-10T10:30:00Z", "detections": [["p1", null]], "ended": ["p1"]}
+    ],
+    "flagged_low_coverage": [
+      {"stream": {"from": "2026-11-10T09:50:00Z", "until": "2026-11-10T10:00:02Z", "every": 2}},
+      {"at": "2026-11-10T09:55:00Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "coverage_324": [
+      {"stream": {"from": "2026-11-10T09:06:00Z", "until": "2026-11-10T10:00:02Z", "every": 2}}
+    ],
+    "coverage_323": [
+      {"stream": {"from": "2026-11-10T09:06:10Z", "until": "2026-11-10T10:00:02Z", "every": 2}}
+    ],
+    "full_hour": [
+      {"stream": {"from": "2026-11-10T09:00:00Z", "until": "2026-11-10T10:00:02Z", "every": 2}}
+    ],
+    "dst_skipped_hour": [
+      {"stream": {"from": "2026-03-29T00:00:00Z", "until": "2026-03-29T02:00:02Z", "every": 2}}
+    ],
+    "dst_repeated_both": [
+      {"stream": {"from": "2026-10-24T23:00:00Z", "until": "2026-10-25T02:00:02Z", "every": 2}},
+      {"at": "2026-10-25T00:30:00Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "dst_repeated_second_fold": [
+      {"stream": {"from": "2026-10-25T01:00:00Z", "until": "2026-10-25T02:00:02Z", "every": 2}}
+    ],
+    "dst_repeated_648": [
+      {"stream": {"from": "2026-10-25T00:12:00Z", "until": "2026-10-25T02:00:02Z", "every": 2}}
+    ],
+    "dst_repeated_647": [
+      {"stream": {"from": "2026-10-25T00:12:10Z", "until": "2026-10-25T02:00:02Z", "every": 2}}
+    ],
+    "forty_days": [
+      {"hourly": {"from": "2026-11-01T00:00:00Z", "hours": 960}, "detections": [["p1", "Human"]]}
+    ],
+    "share_7_0": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "share_7_1": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"at": "2026-11-15T02:30:00Z", "detections": [["p3", "Human"]], "ended": ["p3"]},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "share_20_1": [
+      {"daily": {"from": "2026-11-02T02:00:00Z", "until": "2026-11-02T03:00:02Z", "every": 2, "days": 20}},
+      {"at": "2026-11-02T02:30:00Z", "detections": [["p3", "Human"]], "ended": ["p3"]},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "share_21_2": [
+      {"daily": {"from": "2026-11-01T02:00:00Z", "until": "2026-11-01T03:00:02Z", "every": 2, "days": 21}},
+      {"at": "2026-11-01T02:30:00Z", "detections": [["p3", "Human"]], "ended": ["p3"]},
+      {"at": "2026-11-02T02:30:00Z", "detections": [["p4", "Human"]], "ended": ["p4"]},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "share_21_1": [
+      {"daily": {"from": "2026-11-01T02:00:00Z", "until": "2026-11-01T03:00:02Z", "every": 2, "days": 21}},
+      {"at": "2026-11-01T02:30:00Z", "detections": [["p3", "Human"]], "ended": ["p3"]},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "unobserved_prior": [
+      {"stream": {"from": "2026-11-02T02:00:00Z", "until": "2026-11-02T02:10:00Z", "every": 2}},
+      {"daily": {"from": "2026-11-03T02:00:00Z", "until": "2026-11-03T03:00:02Z", "every": 2, "days": 19}},
+      {"at": "2026-11-03T02:30:00Z", "detections": [["p3", "Human"]], "ended": ["p3"]},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "observed_prior": [
+      {"daily": {"from": "2026-11-02T02:00:00Z", "until": "2026-11-02T03:00:02Z", "every": 2, "days": 20}},
+      {"at": "2026-11-03T02:30:00Z", "detections": [["p3", "Human"]], "ended": ["p3"]},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "first_sighting": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"], ["p2", "Human"]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p2", "Human"]], "ended": ["p2"]}
+    ],
+    "identifies_human": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["v1", "Vehicle"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["v1", "Vehicle"], ["p1", null]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["v1", "Vehicle"], ["p1", null]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["v1", "Vehicle"], ["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["v1", "Vehicle"], ["p1", null]], "ended": ["v1", "p1"]}
+    ],
+    "several_tracks": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"], ["p2", "Human"]], "ended": ["p1", "p2"]}
+    ],
+    "today_coverage": [
+      {"daily": {"from": "2026-11-16T02:00:00Z", "until": "2026-11-16T03:00:02Z", "every": 2, "days": 6}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T03:00:02Z", "every": 2}},
+      {"at": "2026-11-22T02:59:58Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "today_coverage_7_prior": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T03:00:02Z", "every": 2}},
+      {"at": "2026-11-22T02:59:58Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "unavailable_interval": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:30:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"stream": {"from": "2026-11-22T02:30:12Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:12Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "earlier_hour": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T01:50:00Z", "until": "2026-11-22T02:20:02Z", "every": 2}},
+      {"at": "2026-11-22T01:59:56Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T01:59:58Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:00:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:00:02Z", "detections": [["p1", "Human"]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:10:00Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:10:02Z", "detections": [["p2", "Human"]], "ended": ["p2"]}
+    ],
+    "continuing_track": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:10Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:12Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:14Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:16Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:18Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:20Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:22Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:24Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:26Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:28Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:30Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:32Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:34Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:36Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:38Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:40Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:42Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:44Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:46Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:48Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:50Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:52Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:54Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:56Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:58Z", "detections": [["p1", "Human"]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:32:00Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:32:02Z", "detections": [["p2", "Human"]], "ended": ["p2"]}
+    ],
+    "rearm_empty": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", "Human"]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:31:00Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:31:02Z", "detections": [["p2", "Human"]], "ended": ["p2"]}
+    ],
+    "rearm_vehicle": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", "Human"]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:30:10Z", "detections": [["v1", "Vehicle"]]},
+      {"at": "2026-11-22T02:30:12Z", "detections": [["v1", "Vehicle"]]},
+      {"at": "2026-11-22T02:30:14Z", "detections": [["v1", "Vehicle"]]},
+      {"at": "2026-11-22T02:30:16Z", "detections": [["v1", "Vehicle"]]},
+      {"at": "2026-11-22T02:30:18Z", "detections": [["v1", "Vehicle"]], "ended": ["v1"]},
+      {"at": "2026-11-22T02:31:00Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:31:02Z", "detections": [["p2", "Human"]], "ended": ["p2"]}
+    ],
+    "earlier_human_sample": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:10Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:12Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:14Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:16Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:18Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:20Z", "detections": [["p1", null], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:22Z", "detections": [["p1", null], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:24Z", "detections": [["p1", null], ["p2", "Human"]], "ended": ["p2"]},
+      {"at": "2026-11-22T02:30:26Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:28Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:30Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:32Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:34Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:36Z", "detections": [["p1", null]]},
+      {"at": "2026-11-22T02:30:38Z", "detections": [["p1", null]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:31:00Z", "detections": [["p3", "Human"]]},
+      {"at": "2026-11-22T02:31:02Z", "detections": [["p3", "Human"]], "ended": ["p3"]}
+    ],
+    "no_sample_no_rearm": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:30:10Z", "every": 2}},
+      {"stream": {"from": "2026-11-22T02:30:32Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", "Human"]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:30:40Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:42Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:44Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:46Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:48Z", "detections": [["p2", "Human"]], "ended": ["p2"]},
+      {"at": "2026-11-22T02:31:00Z", "detections": [["p3", "Human"]]},
+      {"at": "2026-11-22T02:31:02Z", "detections": [["p3", "Human"]], "ended": ["p3"]}
+    ],
+    "unavailable_no_rearm": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:30:12Z", "every": 2}},
+      {"stream": {"from": "2026-11-22T02:30:18Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", "Human"]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:30:20Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:22Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:24Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:26Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:28Z", "detections": [["p2", "Human"]], "ended": ["p2"]},
+      {"at": "2026-11-22T02:31:00Z", "detections": [["p3", "Human"]]},
+      {"at": "2026-11-22T02:31:02Z", "detections": [["p3", "Human"]], "ended": ["p3"]}
+    ],
+    "closes_before_evaluate": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", "Human"]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:30:20Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:22Z", "detections": [["p2", "Human"]], "ended": ["p2"]}
+    ],
+    "second_person": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:10Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:12Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:14Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:16Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:18Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:20Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:22Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:24Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:26Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:28Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:30Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:32Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:34Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:36Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:38Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:40Z", "detections": [["p1", "Human"], ["p2", "Human"]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:30:42Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:44Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:46Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:48Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:50Z", "detections": [["p2", "Human"]], "ended": ["p2"]},
+      {"at": "2026-11-22T02:32:00Z", "detections": [["p3", "Human"]]},
+      {"at": "2026-11-22T02:32:02Z", "detections": [["p3", "Human"]], "ended": ["p3"]}
+    ],
+    "joins_before_close": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}},
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", "Human"]], "ended": ["p1"]},
+      {"at": "2026-11-22T02:30:18Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:20Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:22Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:24Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:26Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:28Z", "detections": [["p2", "Human"]], "ended": ["p2"]},
+      {"at": "2026-11-22T02:31:00Z", "detections": [["p3", "Human"]]},
+      {"at": "2026-11-22T02:31:02Z", "detections": [["p3", "Human"]], "ended": ["p3"]}
+    ]
+  }
+}

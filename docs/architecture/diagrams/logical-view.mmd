@@ -1,0 +1,84 @@
+---
+config:
+  layout: elk
+  theme: neutral
+  themeVariables:
+    fontSize: 18px
+  flowchart:
+    curve: linear
+    useMaxWidth: false
+    nodeSpacing: 40
+    rankSpacing: 40
+  elk:
+    mergeEdges: false
+    nodePlacementStrategy: NETWORK_SIMPLEX
+    considerModelOrder: NODES_AND_EDGES
+---
+flowchart TB
+    CAM(["Axis camera"])
+
+    subgraph ING["Ingestion"]
+        CAP["Capture"]
+        FRAMES[("Frame buffer<br/>last 600 s")]
+        RAW[("Raw store")]
+        FOL["Records follower"]
+        REC[("Records")]
+        STATUS[("Camera status")]
+    end
+
+    subgraph DER["Derivation"]
+        CFG[("Configurations")]
+        FRULES["Frame rules<br/>12 detectors on frames"]
+        STAT["Statistical run<br/>direction, dwell,<br/>High speed, learning"]
+        WATCH["Watcher<br/>Wrong way"]
+    end
+
+    EVF[("Event files")]
+    BASE[("Baselines")]
+
+    subgraph SERVE["Store and API"]
+        LOAD["Loader"]
+        DB[("Event store<br/>PostgreSQL")]
+        API["Query API"]
+    end
+
+    subgraph VID["Video"]
+        BUF["Video buffer"]
+        SEG[("Segments<br/>last 600 s")]
+        CLIPSVC["Clip service"]
+        CLIPS[("Clips and<br/>event images")]
+    end
+
+    UI["Operator UI"]
+
+    CAM -->|"metadata"| CAP
+    CAM -->|"video"| BUF
+    CAP --> RAW
+    CAP --> FRAMES
+    CAP --> STATUS
+    RAW --> FOL
+    FOL --> REC
+    REC --> WATCH
+    REC --> STAT
+    FRAMES --> FRULES
+    CFG --> WATCH
+    CFG --> STAT
+    CFG --> FRULES
+    WATCH --> EVF
+    STAT --> EVF
+    FRULES --> EVF
+    STAT <--> BASE
+    FRULES --> BASE
+    EVF --> LOAD
+    LOAD --> DB
+    DB <--> API
+    CFG <-->|"read and saved"| API
+    BASE --> API
+    STATUS --> API
+    BUF --> SEG
+    SEG --> CLIPSVC
+    CLIPSVC --> CLIPS
+    CLIPSVC <-->|"pending events,<br/>clip status"| DB
+    CLIPS --> API
+    SEG --> API
+    API <--> UI

@@ -1,0 +1,45 @@
+{
+  "base": "../config/statistics/1.json",
+  "levels_get": [
+    {"name": "fixture-1", "change": {}, "direction_level": "custom", "dwell_level": "custom"},
+    {"name": "both-rare", "change": {"alpha": 0.02, "dwell_percentile": 0.98}, "direction_level": "rare", "dwell_level": "rare"},
+    {"name": "very-rare-direction", "change": {"alpha": 0.005, "dwell_percentile": 0.98}, "direction_level": "very_rare", "dwell_level": "rare"},
+    {"name": "extremely-rare-direction", "change": {"alpha": 0.001}, "direction_level": "extremely_rare", "dwell_level": "custom"},
+    {"name": "custom-direction-very-rare-dwell", "change": {"alpha": 0.03, "dwell_percentile": 0.995}, "direction_level": "custom", "dwell_level": "very_rare"},
+    {"name": "extremely-rare-dwell", "change": {"dwell_percentile": 0.999}, "direction_level": "custom", "dwell_level": "extremely_rare"}
+  ],
+  "level_put": [
+    {"name": "direction-rare-overrides-alpha", "direction_level": "rare", "dwell_level": "custom", "change": {"alpha": 0.05, "dwell_percentile": 0.95}, "saved": {"alpha": 0.02, "dwell_percentile": 0.95}},
+    {"name": "dwell-very-rare-keeps-alpha", "direction_level": "custom", "dwell_level": "very_rare", "change": {"alpha": 0.05, "dwell_percentile": 0.95}, "saved": {"alpha": 0.05, "dwell_percentile": 0.995}},
+    {"name": "direction-very-rare-dwell-rare", "direction_level": "very_rare", "dwell_level": "rare", "change": {"alpha": 0.05, "dwell_percentile": 0.95}, "saved": {"alpha": 0.005, "dwell_percentile": 0.98}},
+    {"name": "both-extremely-rare", "direction_level": "extremely_rare", "dwell_level": "extremely_rare", "change": {"alpha": 0.3, "dwell_percentile": 0.5}, "saved": {"alpha": 0.001, "dwell_percentile": 0.999}},
+    {"name": "both-custom", "direction_level": "custom", "dwell_level": "custom", "change": {"alpha": 0.03, "dwell_percentile": 0.97}, "saved": {"alpha": 0.03, "dwell_percentile": 0.97}}
+  ],
+  "put_invalid": [
+    {"name": "missing-file_version", "field": "file_version", "remove": ["file_version"]},
+    {"name": "missing-direction_sensitivity_level", "field": "direction_sensitivity_level", "remove": ["direction_sensitivity_level"]},
+    {"name": "missing-dwell_sensitivity_level", "field": "dwell_sensitivity_level", "remove": ["dwell_sensitivity_level"]},
+    {"name": "direction-level-unknown", "field": "direction_sensitivity_level", "change": {"direction_sensitivity_level": "medium"}},
+    {"name": "dwell-level-null", "field": "dwell_sensitivity_level", "change": {"dwell_sensitivity_level": null}},
+    {"name": "file_version-number", "field": "file_version", "change": {"file_version": 123}},
+    {"name": "missing-statistics", "field": "statistics", "remove": ["statistics"]},
+    {"name": "statistics-list", "field": "statistics", "change": {"statistics": [1, 2]}}
+  ],
+  "recommended_warnings": [
+    {"name": "alpha-above-recommended", "field": "alpha", "change": {"alpha": 0.3}, "warns": true},
+    {"name": "alpha-at-recommended-limit", "field": "alpha", "change": {"alpha": 0.2}, "warns": false},
+    {"name": "dwell_percentile-below-recommended", "field": "dwell_percentile", "change": {"dwell_percentile": 0.5}, "warns": true},
+    {"name": "dwell_percentile-at-recommended-limit", "field": "dwell_percentile", "change": {"dwell_percentile": 0.8}, "warns": false}
+  ],
+  "sample_warnings": {
+    "policy": "Not yet tested through the route: the baseline layout is pinned with #297. Dwell: for every local hour h, pool hours h-w..h+w (w = dwell_neighbour_hours, wrapping at midnight); the count is the pool's, or the all-day count when the pool holds fewer than n_min. Required = round(1/(1-dwell_percentile)). At most one dwell warning, for the pool with the smallest count (ties: earliest hour), naming its hours (null = all day), the count and the required count. Direction: the all-day count against round(1/alpha). hourly_counts are per local hour 0..23.",
+    "cases": [
+      {"name": "brief-hours-2-4-60-very-rare", "detector": "dwell", "settings": {"dwell_percentile": 0.995, "dwell_neighbour_hours": 1, "n_min": 50}, "hourly_counts": [100, 100, 20, 20, 20, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100], "warning": {"hours": [2, 3, 4], "count": 60, "required": 200}},
+      {"name": "thin-pool-falls-back-to-all-day", "detector": "dwell", "settings": {"dwell_percentile": 0.995, "dwell_neighbour_hours": 1, "n_min": 50}, "hourly_counts": [300, 300, 3, 3, 4, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300], "warning": null},
+      {"name": "all-day-fallback-too-small", "detector": "dwell", "settings": {"dwell_percentile": 0.995, "dwell_neighbour_hours": 1, "n_min": 50}, "hourly_counts": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], "warning": {"hours": null, "count": 120, "required": 200}},
+      {"name": "rare-enough-samples", "detector": "dwell", "settings": {"dwell_percentile": 0.98, "dwell_neighbour_hours": 1, "n_min": 50}, "hourly_counts": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20], "warning": null},
+      {"name": "direction-extremely-rare-640", "detector": "direction", "settings": {"alpha": 0.001}, "count": 640, "warning": {"count": 640, "required": 1000}},
+      {"name": "direction-rare-640", "detector": "direction", "settings": {"alpha": 0.02}, "count": 640, "warning": null}
+    ]
+  }
+}

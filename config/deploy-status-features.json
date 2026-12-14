@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "requirementsSource": {
+    "path": "docs/architecture/01-architecture-notebook.md",
+    "commit": "76e2593",
+    "numbering": "GitLab requirements as recorded on 2026-11-02; docs/requirements uses earlier numbering"
+  },
+  "features": [
+    {
+      "id": "metadata-capture",
+      "title": "Camera metadata capture and records",
+      "requirements": ["FR-002", "FR-048", "FR-049"],
+      "issues": ["317", "318", "324"],
+      "team": "CT1",
+      "owner": null,
+      "demo": null,
+      "source": "docs/architecture/01-architecture-notebook.md#architectural-mechanisms",
+      "development": {"state": "built", "note": "Notebook describes capture and records as built. Camera capture does not run on staging."},
+      "tests": [{"job": "python-level2-test", "id": "tests/python/level2/ct1/test_ct1_reconnect.py::test_42_87_capture_connects_to_every_listed_camera"}]
+    },
+    {
+      "id": "configured-rules",
+      "title": "Per-camera configured rule events",
+      "requirements": ["FR-105", "FR-109", "FR-113"],
+      "issues": ["279", "282", "283", "321"],
+      "team": "CT2",
+      "owner": null,
+      "demo": null,
+      "source": "docs/architecture/01-architecture-notebook.md#ad-09",
+      "development": {"state": "built", "note": "Notebook describes rule evaluation and snapshot publication as built; this declaration is not an acceptance test."},
+      "tests": [
+        {"job": "python-level2-test", "id": "tests/python/level2/ct2/test_ct2_dispatch.py::test_42_55_completed_person_track_reaches_each_enabled_rule"},
+        {"job": "python-level2-test", "id": "tests/python/level2/ct2/test_ct2_watch.py::test_42_168_watch_evaluates_every_camera_with_its_own_rule"}
+      ]
+    },
+    {
+      "id": "statistical-detection",
+      "title": "Statistical detection and replay",
+      "requirements": ["FR-018", "FR-076", "FR-102"],
+      "issues": ["297", "348", "349"],
+      "team": "CT3",
+      "owner": null,
+      "demo": "Synthetic local replay (#200), not staging verification: tests/data/simulations_data/ct3/right-to-left-demo/README.md at source commit 1d9e3733158d802e36268efc47f308133d1c0f77",
+      "source": "docs/architecture/01-architecture-notebook.md#ad-17",
+      "development": {"state": "partly_built", "note": "Notebook snapshot describes built statistical commands, manual startup and unfinished settings/switch work. Later commits may differ; consult selected checks and sources."},
+      "tests": [
+        {"job": "python-level2-test", "id": "tests/python/level2/ct3/test_ct3_run.py::test_42_235_restart_with_new_records_adds_only_their_events_after_the_published_lines"},
+        {"job": "python-level2-test", "id": "tests/python/level2/ct3/test_ct3_run.py::test_45_1_long_stays_are_flagged_by_dwell_and_direction_tracks_by_direction"}
+      ]
+    },
+    {
+      "id": "event-store-query",
+      "title": "Event storage and Query API",
+      "requirements": ["FR-045", "FR-047", "FR-050"],
+      "issues": ["264", "326", "327", "390"],
+      "team": "CT1",
+      "owner": null,
+      "demo": null,
+      "source": "docs/architecture/01-architecture-notebook.md#architectural-views",
+      "development": {"state": "built", "note": "Notebook describes the loader and API as built; event withdrawal and ID transfer remain deferred."},
+      "tests": [
+        {"job": "python-level2-test", "id": "tests/python/level2/api/test_api.py::test_42_100_put_reviewed_marks_the_event_once"},
+        {"job": "python-level2-test", "id": "tests/python/level2/api/test_api.py::test_42_110_detector_combines_with_every_filter"}
+      ]
+    },
+    {
+      "id": "operator-events",
+      "title": "Operator event notifications and camera status",
+      "requirements": ["FR-049", "FR-114"],
+      "issues": ["275", "325"],
+      "team": "CT4",
+      "owner": null,
+      "demo": null,
+      "source": "docs/architecture/01-architecture-notebook.md#use-case-view",
+      "development": {"state": "built", "note": "Notebook describes per-event notifications and per-camera status as built. No capture runs on staging."},
+      "tests": [{"job": "ui-level2-test", "id": "level2/rule-notifications.spec.js::42-207 events_of_one_track_arriving_together_each_notify @issue-275::mock"}]
+    },
+    {
+      "id": "event-video",
+      "title": "Separate video buffer and event clips",
+      "requirements": ["FR-007", "FR-008", "FR-012"],
+      "issues": ["320"],
+      "team": "CT1",
+      "owner": null,
+      "demo": null,
+      "source": "docs/architecture/01-architecture-notebook.md#architectural-mechanisms",
+      "development": {"state": "built", "note": "Notebook describes the separate RTSP buffer and clip service as built. Video never enters the metadata pipeline; the staging cluster does not capture video."},
+      "tests": [{"job": "python-unit-test", "id": "tests/python/level1/ct1/test_ct1_clips.py::test_41_117_clip_covers_five_seconds_before_to_five_after_event"}]
+    }
+  ],
+  "verifications": [],
+  "issueAnnotations": [],
+  "system": {
+    "metadataFlow": [
+      {
+        "id": "camera",
+        "title": "Camera metadata",
+        "detail": "Completed object_track.v1 tracks only; frame topics are not captured.",
+        "team": "CT1",
+        "anchor": "ad-02"
+      },
+      {
+        "id": "capture",
+        "title": "Capture → Raw store",
+        "detail": "Append unchanged messages; replayable files retain raw references.",
+        "team": "CT1",
+        "anchor": "ad-02"
+      },
+      {
+        "id": "records",
+        "title": "Records follower",
+        "detail": "Normalise into validated track_completed records or explicit rejections.",
+        "team": "CT1",
+        "anchor": "ad-03"
+      },
+      {
+        "id": "derivation",
+        "title": "Rules / statistical derivation",
+        "detail": "Read normalised records. Configured rules and statistics publish event files; the statistical run is manually started.",
+        "team": "CT2 / CT3",
+        "anchor": "ad-06"
+      },
+      {
+        "id": "loader",
+        "title": "Event files → Loader",
+        "detail": "Only the loader inserts event snapshots into the store.",
+        "team": "CT1",
+        "anchor": "ad-05"
+      },
+      {
+        "id": "store",
+        "title": "Event store",
+        "detail": "PostgreSQL stores events; detector baselines remain files.",
+        "team": "CT1",
+        "anchor": "ad-10"
+      },
+      {
+        "id": "api",
+        "title": "Query API",
+        "detail": "Reads events and serves configuration, clips and images.",
+        "team": "CT1",
+        "anchor": "ad-11"
+      },
+      {
+        "id": "operator",
+        "title": "Operator UI",
+        "detail": "Polls the Query API; displays events and linked playback.",
+        "team": "CT4",
+        "anchor": "ad-11"
+      }
+    ],
+    "videoFlow": [
+      {
+        "id": "rtsp",
+        "title": "Camera RTSP",
+        "detail": "Separate video source.",
+        "team": "CT1",
+        "anchor": "ad-01"
+      },
+      {
+        "id": "buffer",
+        "title": "Video buffer",
+        "detail": "Rolling segments, separate from metadata processing.",
+        "team": "CT1",
+        "anchor": "ad-01"
+      },
+      {
+        "id": "clips",
+        "title": "Clip service",
+        "detail": "Event and record metadata selects event clips/images; pixels are never analysed.",
+        "team": "CT1",
+        "anchor": "ad-01"
+      },
+      {
+        "id": "playback",
+        "title": "Query API → Operator UI",
+        "detail": "Serves linked playback and event images.",
+        "team": "CT1 / CT4",
+        "anchor": "ad-11"
+      }
+    ],
+    "stagingNote": "Documented architecture, not a runtime topology check. Staging does not run camera capture or the video buffer. Its clip service has no live camera buffer; camera/video behaviour needs separate evidence. The statistical run is documented as manually started, outside the deployed pod."
+  }
+}

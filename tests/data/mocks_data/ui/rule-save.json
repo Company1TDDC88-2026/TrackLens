@@ -1,0 +1,53 @@
+{
+  "camera_id": 98183,
+  "rule": {
+    "grid_resolution": {
+      "rows": 4,
+      "columns": 3
+    },
+    "source_cells": [
+      {
+        "row": 0,
+        "column": 1
+      },
+      {
+        "row": 3,
+        "column": 0
+      }
+    ],
+    "destination_cells": [
+      {
+        "row": 2,
+        "column": 2
+      }
+    ]
+  },
+  "saved": {
+    "camera_id": 98183,
+    "grid_resolution": {
+      "rows": 4,
+      "columns": 3
+    },
+    "source_cells": [
+      {
+        "row": 0,
+        "column": 1
+      },
+      {
+        "row": 3,
+        "column": 0
+      }
+    ],
+    "destination_cells": [
+      {
+        "row": 2,
+        "column": 2
+      }
+    ],
+    "version": "7abe22988f9a1135"
+  },
+  "edit_index": 4,
+  "error": {
+    "detail": "fictional save failure"
+  }
+}

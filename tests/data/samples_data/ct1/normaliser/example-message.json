@@ -1,0 +1,70 @@
+{
+  "raw_ref": "hallway-camera.invalid/com.axis.scene.object_track.v1/2026-09-24T17.jsonl:5",
+  "message": {
+    "jsonrpc": "2.0",
+    "method": "data-hub_v1:topicSample",
+    "params": {
+      "topic": "com.axis.scene.object_track.v1",
+      "timestamp": "2026-09-24T17:32:46.852Z",
+      "data": {
+        "channel_id": 1,
+        "id": "7c2e9d44-1b6f-4a0e-9d3c-5e8f2a1b0c47",
+        "start_time": "2026-09-24T17:32:20.434411Z",
+        "end_time": "2026-09-24T17:32:26.234426Z",
+        "duration": 5.8,
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.7829,
+            "upper_clothing_colors": [
+              {
+                "name": "white",
+                "score": 0.3329
+              }
+            ],
+            "lower_clothing_colors": [
+              {
+                "name": "black",
+                "score": 0.3812
+              }
+            ]
+          }
+        ],
+        "path": [
+          {
+            "timestamp": "2026-09-24T17:32:20.434411Z",
+            "bounding_box": {
+              "left": 0.4026,
+              "top": 0.2766,
+              "right": 0.4259,
+              "bottom": 0.4579
+            }
+          },
+          {
+            "timestamp": "2026-09-24T17:32:20.534412Z",
+            "bounding_box": {
+              "left": 0.405,
+              "top": 0.2554,
+              "right": 0.4396,
+              "bottom": 0.5039
+            }
+          },
+          {
+            "timestamp": "2026-09-24T17:32:26.234426Z",
+            "bounding_box": {
+              "left": 0.7644,
+              "top": 0.7916,
+              "right": 0.999,
+              "bottom": 0.9983
+            }
+          }
+        ],
+        "parts": [
+          {
+            "object_track_id": "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "fields": [
+    "R_lying",
+    "R_upright",
+    "T_upright",
+    "T_lying"
+  ],
+  "valid": [
+    {
+      "id": "explicit-example",
+      "values": {
+        "R_lying": 0.5,
+        "R_upright": 2,
+        "T_upright": 2,
+        "T_lying": 3
+      }
+    },
+    {
+      "id": "fractional",
+      "values": {
+        "R_lying": 0.25,
+        "R_upright": 0.75,
+        "T_upright": 0.125,
+        "T_lying": 0.375
+      }
+    },
+    {
+      "id": "large-finite",
+      "values": {
+        "R_lying": 10000,
+        "R_upright": 20000,
+        "T_upright": 100000,
+        "T_lying": 200000
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "R_lying-0",
+      "field": "R_lying",
+      "value": "0"
+    },
+    {
+      "id": "R_lying--1",
+      "field": "R_lying",
+      "value": "-1"
+    },
+    {
+      "id": "R_lying-nan",
+      "field": "R_lying",
+      "value": "nan"
+    },
+    {
+      "id": "R_lying-inf",
+      "field": "R_lying",
+      "value": "inf"
+    },
+    {
+      "id": "R_lying--inf",
+      "field": "R_lying",
+      "value": "-inf"
+    },
+    {
+      "id": "R_upright-0",
+      "field": "R_upright",
+      "value": "0"
+    },
+    {
+      "id": "R_upright--1",
+      "field": "R_upright",
+      "value": "-1"
+    },
+    {
+      "id": "R_upright-nan",
+      "field": "R_upright",
+      "value": "nan"
+    },
+    {
+      "id": "R_upright-inf",
+      "field": "R_upright",
+      "value": "inf"
+    },
+    {
+      "id": "R_upright--inf",
+      "field": "R_upright",
+      "value": "-inf"
+    },
+    {
+      "id": "T_upright-0",
+      "field": "T_upright",
+      "value": "0"
+    },
+    {
+      "id": "T_upright--1",
+      "field": "T_upright",
+      "value": "-1"
+    },
+    {
+      "id": "T_upright-nan",
+      "field": "T_upright",
+      "value": "nan"
+    },
+    {
+      "id": "T_upright-inf",
+      "field": "T_upright",
+      "value": "inf"
+    },
+    {
+      "id": "T_upright--inf",
+      "field": "T_upright",
+      "value": "-inf"
+    },
+    {
+      "id": "T_lying-0",
+      "field": "T_lying",
+      "value": "0"
+    },
+    {
+      "id": "T_lying--1",
+      "field": "T_lying",
+      "value": "-1"
+    },
+    {
+      "id": "T_lying-nan",
+      "field": "T_lying",
+      "value": "nan"
+    },
+    {
+      "id": "T_lying-inf",
+      "field": "T_lying",
+      "value": "inf"
+    },
+    {
+      "id": "T_lying--inf",
+      "field": "T_lying",
+      "value": "-inf"
+    }
+  ],
+  "ordering": [
+    {
+      "id": "equal-thresholds",
+      "changes": {
+        "R_lying": 2,
+        "R_upright": 2
+      }
+    },
+    {
+      "id": "reversed-thresholds",
+      "changes": {
+        "R_lying": 3,
+        "R_upright": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+---
+config:
+  layout: elk
+  theme: neutral
+  themeVariables:
+    fontSize: 18px
+  flowchart:
+    curve: linear
+    useMaxWidth: false
+    nodeSpacing: 40
+    rankSpacing: 40
+  elk:
+    mergeEdges: false
+    nodePlacementStrategy: NETWORK_SIMPLEX
+    considerModelOrder: NODES_AND_EDGES
+---
+flowchart TB
+    CAMS(["Axis cameras"])
+    subgraph LABC["Lab computer, on the camera network"]
+        CAPL["Capture"]
+        BUFL["Video buffer"]
+        SEND["Sender"]
+    end
+    USER(["Operator's browser"])
+    ING["Ingress, HTTPS<br/>class nginx-public"]
+
+    subgraph POD["Application pod"]
+        PROXY["proxy<br/>nginx, asks for the password;<br/>/uplink/ has its own"]
+        RECV["receiver"]
+        API["api<br/>also serves the UI"]
+        RECC["records"]
+        WATCH["watch"]
+        STATC["statistical"]
+        FRC["frame-rules"]
+        LOAD["loader"]
+        CLIPC["clips"]
+        MIG["migrate<br/>init container"]
+        VIDEO[("Volume video, emptyDir<br/>uploaded segments")]
+        FRAMESV[("Volume frames, emptyDir<br/>uploaded frames, at most 600 s")]
+        DATA[("Volume data, 5Gi<br/>raw, records, derived, configurations,<br/>baselines, clips, stills, camera status")]
+    end
+    PG[("PostgreSQL pod<br/>17.11, own volume")]
+
+    CAMS -->|"metadata"| CAPL
+    CAMS -->|"video"| BUFL
+    CAPL --> SEND
+    BUFL --> SEND
+    SEND -->|"uploads over HTTPS"| ING
+    USER --> ING
+    ING --> PROXY
+    PROXY --> API
+    PROXY -->|"/uplink/"| RECV
+    RECV --> VIDEO
+    RECV --> FRAMESV
+    FRC --> FRAMESV
+    CLIPC --> VIDEO
+    API --> VIDEO
+    MIG --> PG
+    LOAD --> PG
+    CLIPC --> PG
+    API --> PG
+    RECV --> DATA
+    RECC --> DATA
+    WATCH --> DATA
+    STATC --> DATA
+    FRC --> DATA
+    LOAD --> DATA
+    CLIPC --> DATA
+    API --> DATA

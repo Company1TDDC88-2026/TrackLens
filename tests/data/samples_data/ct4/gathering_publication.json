@@ -1,0 +1,531 @@
+{
+  "_comment": "Fictional #881 producer integration inputs. Two size-3 samples give rank 0.5 and integer threshold 3 before learning the confirmed size-3 group.",
+  "configuration": {
+    "version": "fictional-publication-v1",
+    "enabled": true,
+    "r_gather": 0.25,
+    "t_confirm": 10,
+    "t_gap": 30,
+    "n_min_group": 3,
+    "n_min_baseline": 2,
+    "gathering_percentile": 0.5,
+    "learning_window_days": 30,
+    "timezone": "Europe/Stockholm",
+    "camera_id": 1
+  },
+  "camera": {
+    "version": "fictional-episode-camera-1",
+    "camera_id": 1,
+    "host": "gathering-episodes.invalid",
+    "channel_id": 1,
+    "capture_topics": [
+      "com.axis.scene.object_track.v1"
+    ]
+  },
+  "origin": "2026-11-18T10:00:00.000000Z",
+  "records_file": "2026-11-18T10.jsonl",
+  "seed_groups": [
+    {
+      "camera_id": 1,
+      "moment": "2026-11-17T10:00:00.000000Z",
+      "track_ids": [
+        "seed-a",
+        "seed-b",
+        "seed-c"
+      ],
+      "size": 3
+    },
+    {
+      "camera_id": 1,
+      "moment": "2026-11-17T10:01:00.000000Z",
+      "track_ids": [
+        "seed-d",
+        "seed-e",
+        "seed-f"
+      ],
+      "size": 3
+    }
+  ],
+  "frame_baseline": {
+    "camera_id": 1,
+    "baseline_id": "fictional-publication-frame",
+    "timezone": "Europe/Stockholm",
+    "buckets": [
+      {
+        "date": "2026-11-17",
+        "hour": 11,
+        "size_counts": {
+          "3": 2
+        }
+      }
+    ]
+  },
+  "frame_check": {
+    "camera_id": 1,
+    "hour_of_day": 11,
+    "applies_from": "2026-11-18T11:00:00+01:00",
+    "track_threshold": 3,
+    "frame_threshold": 3
+  },
+  "frames": [
+    {
+      "camera_id": 1,
+      "frame_time": "2026-11-18T10:00:00.000000Z",
+      "schema_version": 1,
+      "record_id": "fictional-frame-0",
+      "ended_track_ids": [],
+      "detections": [
+        {
+          "object_track_id": "00000000-0000-4000-8000-00000000000a",
+          "class_type": "Human",
+          "box": {
+            "left": 0.09375,
+            "top": 0.46875,
+            "right": 0.15625,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000002",
+          "class_type": "Human",
+          "box": {
+            "left": 0.46875,
+            "top": 0.46875,
+            "right": 0.53125,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000003",
+          "class_type": "Human",
+          "box": {
+            "left": 0.84375,
+            "top": 0.46875,
+            "right": 0.90625,
+            "bottom": 0.53125
+          }
+        }
+      ]
+    },
+    {
+      "camera_id": 1,
+      "frame_time": "2026-11-18T10:00:01.000000Z",
+      "schema_version": 1,
+      "record_id": "fictional-frame-1",
+      "ended_track_ids": [],
+      "detections": [
+        {
+          "object_track_id": "00000000-0000-4000-8000-00000000000a",
+          "class_type": "Human",
+          "box": {
+            "left": 0.40625,
+            "top": 0.46875,
+            "right": 0.46875,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000002",
+          "class_type": "Human",
+          "box": {
+            "left": 0.46875,
+            "top": 0.46875,
+            "right": 0.53125,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000003",
+          "class_type": "Human",
+          "box": {
+            "left": 0.53125,
+            "top": 0.46875,
+            "right": 0.59375,
+            "bottom": 0.53125
+          }
+        }
+      ]
+    },
+    {
+      "camera_id": 1,
+      "frame_time": "2026-11-18T10:00:04.000000Z",
+      "schema_version": 1,
+      "record_id": "fictional-frame-4",
+      "ended_track_ids": [],
+      "detections": [
+        {
+          "object_track_id": "00000000-0000-4000-8000-00000000000a",
+          "class_type": "Human",
+          "box": {
+            "left": 0.40625,
+            "top": 0.46875,
+            "right": 0.46875,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000002",
+          "class_type": "Human",
+          "box": {
+            "left": 0.46875,
+            "top": 0.46875,
+            "right": 0.53125,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000003",
+          "class_type": "Human",
+          "box": {
+            "left": 0.53125,
+            "top": 0.46875,
+            "right": 0.59375,
+            "bottom": 0.53125
+          }
+        }
+      ]
+    },
+    {
+      "camera_id": 1,
+      "frame_time": "2026-11-18T10:00:07.000000Z",
+      "schema_version": 1,
+      "record_id": "fictional-frame-7",
+      "ended_track_ids": [],
+      "detections": [
+        {
+          "object_track_id": "00000000-0000-4000-8000-00000000000a",
+          "class_type": "Human",
+          "box": {
+            "left": 0.40625,
+            "top": 0.46875,
+            "right": 0.46875,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000002",
+          "class_type": "Human",
+          "box": {
+            "left": 0.46875,
+            "top": 0.46875,
+            "right": 0.53125,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000003",
+          "class_type": "Human",
+          "box": {
+            "left": 0.53125,
+            "top": 0.46875,
+            "right": 0.59375,
+            "bottom": 0.53125
+          }
+        }
+      ]
+    },
+    {
+      "camera_id": 1,
+      "frame_time": "2026-11-18T10:00:11.000000Z",
+      "schema_version": 1,
+      "record_id": "fictional-frame-11",
+      "ended_track_ids": [],
+      "detections": [
+        {
+          "object_track_id": "00000000-0000-4000-8000-00000000000a",
+          "class_type": "Human",
+          "box": {
+            "left": 0.40625,
+            "top": 0.46875,
+            "right": 0.46875,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000002",
+          "class_type": "Human",
+          "box": {
+            "left": 0.46875,
+            "top": 0.46875,
+            "right": 0.53125,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000003",
+          "class_type": "Human",
+          "box": {
+            "left": 0.53125,
+            "top": 0.46875,
+            "right": 0.59375,
+            "bottom": 0.53125
+          }
+        }
+      ]
+    },
+    {
+      "camera_id": 1,
+      "frame_time": "2026-11-18T10:00:12.000000Z",
+      "schema_version": 1,
+      "record_id": "fictional-frame-12",
+      "ended_track_ids": [],
+      "detections": [
+        {
+          "object_track_id": "00000000-0000-4000-8000-00000000000a",
+          "class_type": "Human",
+          "box": {
+            "left": 0.40625,
+            "top": 0.46875,
+            "right": 0.46875,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000002",
+          "class_type": "Human",
+          "box": {
+            "left": 0.46875,
+            "top": 0.46875,
+            "right": 0.53125,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "object_track_id": "00000000-0000-4000-8000-000000000003",
+          "class_type": "Human",
+          "box": {
+            "left": 0.53125,
+            "top": 0.46875,
+            "right": 0.59375,
+            "bottom": 0.53125
+          }
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional-issue-880.jsonl:1",
+      "payload": {
+        "class_score": 0.81,
+        "frame_track_ids": [],
+        "track_id": "00000000-0000-4000-8000-000000000001",
+        "start_time": "2026-11-18T10:00:00.000000Z",
+        "end_time": "2026-11-18T10:10:00.000000Z",
+        "duration_s": 600,
+        "class_type": "Human",
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.81
+          }
+        ],
+        "path": [
+          {
+            "t": "2026-11-18T10:00:00.000000Z",
+            "box": {
+              "left": 0.86875,
+              "right": 0.93125,
+              "top": 0.86875,
+              "bottom": 0.93125
+            }
+          },
+          {
+            "t": "2026-11-18T10:00:01.000000Z",
+            "box": {
+              "left": 0.44875,
+              "right": 0.51125,
+              "top": 0.46875,
+              "bottom": 0.53125
+            }
+          },
+          {
+            "t": "2026-11-18T10:10:00.000000Z",
+            "box": {
+              "left": 0.44875,
+              "right": 0.51125,
+              "top": 0.46875,
+              "bottom": 0.53125
+            }
+          }
+        ]
+      },
+      "record_id": "8810000000000000",
+      "camera_id": 1,
+      "published_at": "2026-11-18T10:10:20.000000Z"
+    },
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional-issue-880.jsonl:1",
+      "payload": {
+        "class_score": 0.81,
+        "frame_track_ids": [],
+        "track_id": "00000000-0000-4000-8000-000000000002",
+        "start_time": "2026-11-18T10:00:00.000000Z",
+        "end_time": "2026-11-18T10:10:00.000000Z",
+        "duration_s": 600,
+        "class_type": "Human",
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.81
+          }
+        ],
+        "path": [
+          {
+            "t": "2026-11-18T10:00:00.000000Z",
+            "box": {
+              "left": 0.86875,
+              "right": 0.93125,
+              "top": 0.06875,
+              "bottom": 0.13125
+            }
+          },
+          {
+            "t": "2026-11-18T10:00:01.000000Z",
+            "box": {
+              "left": 0.48875,
+              "right": 0.55125,
+              "top": 0.46875,
+              "bottom": 0.53125
+            }
+          },
+          {
+            "t": "2026-11-18T10:10:00.000000Z",
+            "box": {
+              "left": 0.48875,
+              "right": 0.55125,
+              "top": 0.46875,
+              "bottom": 0.53125
+            }
+          }
+        ]
+      },
+      "record_id": "8810000000000001",
+      "camera_id": 1,
+      "published_at": "2026-11-18T10:10:20.000000Z"
+    },
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional-issue-880.jsonl:1",
+      "payload": {
+        "class_score": 0.81,
+        "frame_track_ids": [],
+        "track_id": "00000000-0000-4000-8000-000000000003",
+        "start_time": "2026-11-18T10:00:00.000000Z",
+        "end_time": "2026-11-18T10:10:00.000000Z",
+        "duration_s": 600,
+        "class_type": "Human",
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.81
+          }
+        ],
+        "path": [
+          {
+            "t": "2026-11-18T10:00:00.000000Z",
+            "box": {
+              "left": 0.06875,
+              "right": 0.13125,
+              "top": 0.86875,
+              "bottom": 0.93125
+            }
+          },
+          {
+            "t": "2026-11-18T10:00:01.000000Z",
+            "box": {
+              "left": 0.46875,
+              "right": 0.53125,
+              "top": 0.44875,
+              "bottom": 0.51125
+            }
+          },
+          {
+            "t": "2026-11-18T10:10:00.000000Z",
+            "box": {
+              "left": 0.46875,
+              "right": 0.53125,
+              "top": 0.44875,
+              "bottom": 0.51125
+            }
+          }
+        ]
+      },
+      "record_id": "8810000000000002",
+      "camera_id": 1,
+      "published_at": "2026-11-18T10:10:20.000000Z"
+    },
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional-issue-880.jsonl:1",
+      "payload": {
+        "class_score": 0.81,
+        "frame_track_ids": [],
+        "track_id": "00000000-0000-4000-8000-000000000004",
+        "start_time": "2026-11-18T10:23:19.000000Z",
+        "end_time": "2026-11-18T10:23:20.000000Z",
+        "duration_s": 1,
+        "class_type": "Human",
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.81
+          }
+        ],
+        "path": [
+          {
+            "t": "2026-11-18T10:23:19.000000Z",
+            "box": {
+              "left": 0.06875,
+              "right": 0.13125,
+              "top": 0.06875,
+              "bottom": 0.13125
+            }
+          },
+          {
+            "t": "2026-11-18T10:23:20.000000Z",
+            "box": {
+              "left": 0.06875,
+              "right": 0.13125,
+              "top": 0.06875,
+              "bottom": 0.13125
+            }
+          }
+        ]
+      },
+      "record_id": "8810000000000003",
+      "camera_id": 1,
+      "published_at": "2026-11-18T10:23:40.000000Z"
+    }
+  ],
+  "canonical_moments": [
+    [
+      "2026-11-17T11:00:03.123456+01:00",
+      "2026-11-17T10:00:03.123456Z"
+    ],
+    [
+      "2026-11-17T10:00:03Z",
+      "2026-11-17T10:00:03.000000Z"
+    ]
+  ],
+  "legacy_statistical_state": {
+    "cameras": {
+      "1": {
+        "cursor": null,
+        "seen": [],
+        "gathering_episodes": []
+      }
+    },
+    "gathering_pending": []
+  }
+}

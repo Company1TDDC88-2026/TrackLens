@@ -1,0 +1,292 @@
+{
+  "_comment": "Expected GET /incidents/summary answers (proposed contract, #1094, #1095; ADR 0023 decision 7) for tests/data/simulations_data/incidents/history.json. event_types is keyed by event type here; the route answers a list of rows with event_type. Worked out by hand: an incident counts when one of its detections matches every filter except the time and its earliest detection is in [start, end); its passing detections are counted under their method.",
+  "loaded_all": {
+    "unfiltered": {
+      "query": "",
+      "overview": {
+        "total_incidents": 8,
+        "distinct_anomalies": 6,
+        "cameras_involved": 2
+      },
+      "event_types": {
+        "long_dwell": {
+          "statistical_detections": 1,
+          "rule_based_detections": 3,
+          "incidents": 2
+        },
+        "high_speed": {
+          "statistical_detections": 1,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "wrong_direction": {
+          "statistical_detections": 0,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "forbidden_zone": {
+          "statistical_detections": 0,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "gathering": {
+          "statistical_detections": 2,
+          "rule_based_detections": 0,
+          "incidents": 2
+        },
+        "overcrowding": {
+          "statistical_detections": 1,
+          "rule_based_detections": 0,
+          "incidents": 1
+        }
+      }
+    },
+    "every_camera": {
+      "query": "camera_id=1&camera_id=2",
+      "overview": {
+        "total_incidents": 8,
+        "distinct_anomalies": 6,
+        "cameras_involved": 2
+      },
+      "event_types": {
+        "long_dwell": {
+          "statistical_detections": 1,
+          "rule_based_detections": 3,
+          "incidents": 2
+        },
+        "high_speed": {
+          "statistical_detections": 1,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "wrong_direction": {
+          "statistical_detections": 0,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "forbidden_zone": {
+          "statistical_detections": 0,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "gathering": {
+          "statistical_detections": 2,
+          "rule_based_detections": 0,
+          "incidents": 2
+        },
+        "overcrowding": {
+          "statistical_detections": 1,
+          "rule_based_detections": 0,
+          "incidents": 1
+        }
+      }
+    },
+    "both_methods": {
+      "query": "detector=rule&detector=statistical",
+      "overview": {
+        "total_incidents": 8,
+        "distinct_anomalies": 6,
+        "cameras_involved": 2
+      },
+      "event_types": {
+        "long_dwell": {
+          "statistical_detections": 1,
+          "rule_based_detections": 3,
+          "incidents": 2
+        },
+        "high_speed": {
+          "statistical_detections": 1,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "wrong_direction": {
+          "statistical_detections": 0,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "forbidden_zone": {
+          "statistical_detections": 0,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "gathering": {
+          "statistical_detections": 2,
+          "rule_based_detections": 0,
+          "incidents": 2
+        },
+        "overcrowding": {
+          "statistical_detections": 1,
+          "rule_based_detections": 0,
+          "incidents": 1
+        }
+      }
+    },
+    "or_within_a_field": {
+      "query": "event_type=long_dwell&event_type=high_speed",
+      "overview": {
+        "total_incidents": 3,
+        "distinct_anomalies": 2,
+        "cameras_involved": 2
+      },
+      "event_types": {
+        "long_dwell": {
+          "statistical_detections": 1,
+          "rule_based_detections": 3,
+          "incidents": 2
+        },
+        "high_speed": {
+          "statistical_detections": 1,
+          "rule_based_detections": 1,
+          "incidents": 1
+        }
+      }
+    },
+    "and_across_fields": {
+      "query": "camera_id=1&event_type=long_dwell",
+      "overview": {
+        "total_incidents": 1,
+        "distinct_anomalies": 1,
+        "cameras_involved": 1
+      },
+      "event_types": {
+        "long_dwell": {
+          "statistical_detections": 1,
+          "rule_based_detections": 2,
+          "incidents": 1
+        }
+      }
+    },
+    "statistical_only": {
+      "query": "event_type=long_dwell&detector=statistical",
+      "overview": {
+        "total_incidents": 1,
+        "distinct_anomalies": 1,
+        "cameras_involved": 1
+      },
+      "event_types": {
+        "long_dwell": {
+          "statistical_detections": 1,
+          "rule_based_detections": 0,
+          "incidents": 1
+        }
+      }
+    },
+    "one_detection_matches_every_field": {
+      "query": "event_type=long_dwell&detector=statistical&topic=frames",
+      "overview": {
+        "total_incidents": 0,
+        "distinct_anomalies": 0,
+        "cameras_involved": 0
+      },
+      "event_types": {}
+    },
+    "frames_topic": {
+      "query": "topic=frames",
+      "overview": {
+        "total_incidents": 5,
+        "distinct_anomalies": 4,
+        "cameras_involved": 2
+      },
+      "event_types": {
+        "long_dwell": {
+          "statistical_detections": 0,
+          "rule_based_detections": 3,
+          "incidents": 2
+        },
+        "high_speed": {
+          "statistical_detections": 0,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "forbidden_zone": {
+          "statistical_detections": 0,
+          "rule_based_detections": 1,
+          "incidents": 1
+        },
+        "overcrowding": {
+          "statistical_detections": 1,
+          "rule_based_detections": 0,
+          "incidents": 1
+        }
+      }
+    },
+    "earliest_detection_before_start": {
+      "query": "event_type=long_dwell&start=2026-11-23T10:00:00Z",
+      "overview": {
+        "total_incidents": 1,
+        "distinct_anomalies": 1,
+        "cameras_involved": 1
+      },
+      "event_types": {
+        "long_dwell": {
+          "statistical_detections": 0,
+          "rule_based_detections": 1,
+          "incidents": 1
+        }
+      }
+    },
+    "end_is_excluded": {
+      "query": "event_type=long_dwell&start=2026-11-23T10:00:00Z&end=2026-11-23T10:20:00Z",
+      "overview": {
+        "total_incidents": 0,
+        "distinct_anomalies": 0,
+        "cameras_involved": 0
+      },
+      "event_types": {}
+    },
+    "start_is_included": {
+      "query": "event_type=long_dwell&start=2026-11-23T10:20:00Z",
+      "overview": {
+        "total_incidents": 1,
+        "distinct_anomalies": 1,
+        "cameras_involved": 1
+      },
+      "event_types": {
+        "long_dwell": {
+          "statistical_detections": 0,
+          "rule_based_detections": 1,
+          "incidents": 1
+        }
+      }
+    },
+    "whole_incident_counts_in_its_window": {
+      "query": "event_type=long_dwell&start=2026-11-23T09:59:00Z&end=2026-11-23T10:00:00Z",
+      "overview": {
+        "total_incidents": 1,
+        "distinct_anomalies": 1,
+        "cameras_involved": 1
+      },
+      "event_types": {
+        "long_dwell": {
+          "statistical_detections": 1,
+          "rule_based_detections": 2,
+          "incidents": 1
+        }
+      }
+    }
+  },
+  "counting_example": {
+    "query": "",
+    "overview": {
+      "total_incidents": 1,
+      "distinct_anomalies": 1,
+      "cameras_involved": 1
+    },
+    "event_types": {
+      "long_dwell": {
+        "statistical_detections": 1,
+        "rule_based_detections": 2,
+        "incidents": 1
+      }
+    }
+  },
+  "empty": {
+    "query": "",
+    "overview": {
+      "total_incidents": 0,
+      "distinct_anomalies": 0,
+      "cameras_involved": 0
+    },
+    "event_types": {}
+  }
+}

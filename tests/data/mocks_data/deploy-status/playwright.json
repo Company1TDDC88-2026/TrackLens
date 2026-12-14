@@ -1,0 +1,10 @@
+{
+  "errors": [],
+  "suites": [{"title": "level2/grid.spec.js", "specs": [
+    {"file": "level2/grid.spec.js", "title": "42-1 configuration @issue-320", "tags": ["@issue-320"], "tests": [{"projectName": "mock", "expectedStatus": "failed", "status": "expected", "annotations": [{"type": "fail", "description": "#320 not implemented yet"}], "results": [{"status": "failed"}]}]},
+    {"file": "level2/grid.spec.js", "title": "42-2 flaky", "tests": [{"projectName": "mock", "expectedStatus": "passed", "status": "flaky", "results": [{"status": "failed"}, {"status": "passed"}]}]},
+    {"file": "level2/grid.spec.js", "title": "42-3 unexpected pass", "tests": [{"projectName": "mock", "expectedStatus": "failed", "results": [{"status": "passed"}]}]},
+    {"file": "level2/grid.spec.js", "title": "42-4 skipped", "tests": [{"projectName": "mock", "expectedStatus": "skipped", "results": []}]},
+    {"file": "level2/grid.spec.js", "title": "42-5 interrupted", "tests": [{"projectName": "mock", "expectedStatus": "passed", "results": [{"status": "interrupted"}]}]}
+  ]}]
+}

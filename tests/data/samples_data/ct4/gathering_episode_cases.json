@@ -1,0 +1,80 @@
+{
+  "_comment": "Fictional inputs for Gathering episodes (#880). Times are seconds after origin. Coordinates are exact binary fractions so distance limits are exact. Frame and track people list [t, x, y] points: a person is at the last point at or before t.",
+  "configuration": {
+    "version": "fictional-episodes-v1",
+    "enabled": true,
+    "r_gather": 0.25,
+    "t_confirm": 10,
+    "t_gap": 30,
+    "n_min_group": 3,
+    "n_min_baseline": 5,
+    "gathering_percentile": 0.9,
+    "learning_window_days": 30,
+    "timezone": "Europe/Stockholm"
+  },
+  "camera_id": 1,
+  "other_camera_id": 2,
+  "origin": "2026-11-18T10:00:00.000000Z",
+  "selection": {
+    "point": [0.5, 0.5],
+    "moment": 10,
+    "episodes": [
+      {"episode_id": "e1", "common_point": [0.6875, 0.5], "start": 0},
+      {"episode_id": "e2", "common_point": [0.375, 0.5], "start": 5},
+      {"episode_id": "e3", "common_point": [0.625, 0.5], "start": 0},
+      {"episode_id": "e4", "common_point": [0.375, 0.5], "start": 0}
+    ],
+    "without_ties": ["e1", "e2"]
+  },
+  "drift": {
+    "anchor": [0.5, 0.5],
+    "at_limit": [0.75, 0.5],
+    "beyond": [0.78125, 0.5]
+  },
+  "gaps": {"equal": 30, "above": 30.000001},
+  "frames": {
+    "until": 55,
+    "people": {
+      "A": {"from": 0, "points": [[0, 0.9, 0.9], [1, 0.48, 0.5]]},
+      "B": {"from": 0, "points": [[0, 0.9, 0.1], [1, 0.52, 0.5]]},
+      "C": {"from": 0, "points": [[0, 0.1, 0.9], [1, 0.5, 0.48]]},
+      "D": {"from": 19, "until": 40, "points": [[19, 0.1, 0.1], [20, 0.5, 0.52]]},
+      "E": {"from": 40, "points": [[40, 0.9, 0.5], [41, 0.5, 0.53]]}
+    },
+    "restart_until": 72,
+    "restart_people": {
+      "F": {"from": 58, "points": [[58, 0.1, 0.5], [59, 0.47, 0.47]]}
+    },
+    "track_path_before": 20
+  },
+  "tracks": {
+    "base_record": {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional-issue-880.jsonl:1",
+      "payload": {"class_score": 0.81, "frame_track_ids": []}
+    },
+    "box_half_size": 0.03125,
+    "records_file": "2026-11-18T10.jsonl",
+    "split_starts": {"continuous": 0.5, "gap": 40},
+    "first": {
+      "A1": [[0, 0.9, 0.9], [1, 0.48, 0.5], [600, 0.48, 0.5]],
+      "B1": [[0, 0.9, 0.1], [1, 0.52, 0.5], [600, 0.52, 0.5]],
+      "C1": [[0, 0.1, 0.9], [1, 0.5, 0.48], [600, 0.5, 0.48]]
+    },
+    "second": {
+      "A2": [[0, 0.48, 0.5], [600, 0.48, 0.5]],
+      "B2": [[0, 0.52, 0.5], [600, 0.52, 0.5]],
+      "C2": [[0, 0.1, 0.9], [1, 0.5, 0.48], [600, 0.5, 0.48]]
+    },
+    "flush": {"F": [[1399, 0.1, 0.1], [1400, 0.1, 0.1]]},
+    "camera": {
+      "version": "fictional-episode-camera-1",
+      "camera_id": 1,
+      "host": "gathering-episodes.invalid",
+      "channel_id": 1,
+      "capture_topics": ["com.axis.scene.object_track.v1"]
+    }
+  }
+}

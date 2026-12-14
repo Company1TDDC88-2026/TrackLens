@@ -1,0 +1,119 @@
+{
+  "encoding": "ADR 0013: integral counts, finite float thresholds, zero represented as 0.0",
+  "valid": [
+    {
+      "name": "integer-zero",
+      "config": {
+        "k": 8,
+        "alpha": 0.05,
+        "d_min": 0,
+        "n_min": 7
+      },
+      "canonical_json": "{\"alpha\":0.05,\"d_min\":0.0,\"k\":8,\"n_min\":7}",
+      "fingerprint": "3063e559ba0ca127"
+    },
+    {
+      "name": "float-zero",
+      "config": {
+        "k": 8,
+        "alpha": 0.05,
+        "d_min": 0.0,
+        "n_min": 7
+      },
+      "canonical_json": "{\"alpha\":0.05,\"d_min\":0.0,\"k\":8,\"n_min\":7}",
+      "fingerprint": "3063e559ba0ca127"
+    },
+    {
+      "name": "negative-zero",
+      "config": {
+        "k": 8,
+        "alpha": 0.05,
+        "d_min": -0.0,
+        "n_min": 7
+      },
+      "canonical_json": "{\"alpha\":0.05,\"d_min\":0.0,\"k\":8,\"n_min\":7}",
+      "fingerprint": "3063e559ba0ca127"
+    },
+    {
+      "name": "integral-float-counts",
+      "config": {
+        "k": 8.0,
+        "alpha": 0.05,
+        "d_min": 0.0,
+        "n_min": 7.0
+      },
+      "canonical_json": "{\"alpha\":0.05,\"d_min\":0.0,\"k\":8,\"n_min\":7}",
+      "fingerprint": "3063e559ba0ca127"
+    },
+    {
+      "name": "integer-alpha",
+      "config": {
+        "k": 8,
+        "alpha": 1,
+        "d_min": 0.1,
+        "n_min": 7
+      },
+      "canonical_json": "{\"alpha\":1.0,\"d_min\":0.1,\"k\":8,\"n_min\":7}",
+      "fingerprint": "275e4622bd48f7b4"
+    },
+    {
+      "name": "float-alpha",
+      "config": {
+        "k": 8,
+        "alpha": 1.0,
+        "d_min": 0.1,
+        "n_min": 7
+      },
+      "canonical_json": "{\"alpha\":1.0,\"d_min\":0.1,\"k\":8,\"n_min\":7}",
+      "fingerprint": "275e4622bd48f7b4"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "fractional-k",
+      "config": {
+        "k": 8.5,
+        "alpha": 0.05,
+        "d_min": 0.1,
+        "n_min": 7
+      }
+    },
+    {
+      "name": "fractional-n-min",
+      "config": {
+        "k": 8,
+        "alpha": 0.05,
+        "d_min": 0.1,
+        "n_min": 7.5
+      }
+    },
+    {
+      "name": "boolean-alpha",
+      "config": {
+        "k": 8,
+        "alpha": true,
+        "d_min": 0.1,
+        "n_min": 7
+      }
+    },
+    {
+      "name": "string-d-min",
+      "config": {
+        "k": 8,
+        "alpha": 0.05,
+        "d_min": "0.1",
+        "n_min": 7
+      }
+    }
+  ],
+  "fixtures": {
+    "baseline-k4.json": "165847bc3b33ff30",
+    "baseline.json": "ecb0288fdd5791ef",
+    "detection-alpha20.json": "4a902428c3ae1c2e",
+    "detection-nmin7.json": "3290ae2572403e97",
+    "detection-nmin8.json": "6e3cdd960da47018",
+    "detector-other.json": "76082af393e5b06d",
+    "detector.json": "ecb0288fdd5791ef",
+    "displacement.json": "bb3dd2408506e557"
+  }
+}

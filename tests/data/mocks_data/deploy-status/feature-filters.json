@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "requirementsSource": {
+    "path": "fictional-notebook.md",
+    "commit": "1111111",
+    "numbering": "Fictional requirement source"
+  },
+  "features": [
+    {
+      "id": "fictional-passing",
+      "title": "Fictional selected pass",
+      "requirements": [
+        "FR-007"
+      ],
+      "issues": [
+        "320"
+      ],
+      "team": "Example team",
+      "owner": null,
+      "demo": null,
+      "source": "fictional-notebook.md#video",
+      "development": {
+        "state": "built",
+        "note": "Fictional declared implementation, not staging verification."
+      },
+      "tests": [
+        {
+          "job": "python-unit-test",
+          "id": "tests/python/level1/video/test_video.py::test_buffer[1]"
+        }
+      ]
+    },
+    {
+      "id": "fictional-missing",
+      "title": "Fictional missing evidence",
+      "requirements": [
+        "FR-007"
+      ],
+      "issues": [
+        "999"
+      ],
+      "team": "Example team",
+      "owner": null,
+      "demo": null,
+      "source": "fictional-notebook.md#video",
+      "development": {
+        "state": "built",
+        "note": "Fictional declared implementation, not staging verification."
+      },
+      "tests": [
+        {
+          "job": "python-unit-test",
+          "id": "tests/python/level1/video/test_video.py::test_missing"
+        }
+      ]
+    },
+    {
+      "id": "fictional-pending",
+      "title": "Fictional pending check",
+      "requirements": [
+        "FR-007"
+      ],
+      "issues": [
+        "280"
+      ],
+      "team": "Example team",
+      "owner": null,
+      "demo": null,
+      "source": "fictional-notebook.md#video",
+      "development": {
+        "state": "built",
+        "note": "Fictional declared implementation, not staging verification."
+      },
+      "tests": [
+        {
+          "job": "python-unit-test",
+          "id": "tests/python/level1/ct2/test_rule.py::test_rule"
+        }
+      ]
+    }
+  ],
+  "verifications": [
+    {
+      "featureId": "fictional-passing",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "environment": "staging",
+      "observedAt": "2026-10-16T09:00:00+00:00",
+      "source": "https://example.test/verification/123",
+      "state": "passed"
+    }
+  ],
+  "fixture": {
+    "generatedAt": "2026-10-16T10:00:00+00:00",
+    "pipelineCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "deploymentCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "futureTime": "2026-10-16T11:00:00+00:00",
+    "earlierCommit": "cccccccccccccccccccccccccccccccccccccccc"
+  }
+}

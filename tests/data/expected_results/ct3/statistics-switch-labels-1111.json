@@ -1,0 +1,15 @@
+{
+  "_comment": "#1111 (FR-120): label and help of the three statistical switches in GET /cameras/{id}/statistics. The help of direction_enabled and dwell_enabled is not changed.",
+  "direction_enabled": {
+    "label": "Enable",
+    "help": "Statistical Wrong way on or off for this camera"
+  },
+  "dwell_enabled": {
+    "label": "Enable",
+    "help": "Statistical Long dwell on or off for this camera"
+  },
+  "learning_enabled": {
+    "label": "Enable learning",
+    "help": "Rebuild the Wrong way and Long dwell baselines from recent tracks. Behaviour that repeats becomes normal and is no longer flagged. One setting for both detectors of this camera."
+  }
+}

@@ -1,0 +1,319 @@
+# Every process in one pod, because they share files (ADR 0011). One replica
+# with a fixed pod name, <env>-app-0: Kubernetes never runs two copies of a writer.
+# Capture and the video buffer never run on the cluster (#316). The proxy
+# container asks for the password in front of the API (#332).
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: app
+spec:
+  replicas: 1
+  serviceName: app
+  # Immutable. Not OrderedReady, which can keep a pod that never became ready
+  # after its template is reverted; see the rollback section in the docs.
+  podManagementPolicy: Parallel
+  updateStrategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: app
+        app.kubernetes.io/part-of: company1
+    spec:
+      # No process is PID 1, so SIGTERM stops each one at once. In exchange,
+      # every container can read the other processes' environment (ADR 0011).
+      shareProcessNamespace: true
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      imagePullSecrets:
+        - name: registry-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: migrate
+          image: company1 # scripts/deploy.sh pins IMAGE_REF
+          command: [alembic, upgrade, head]
+          envFrom:
+            - configMapRef:
+                name: app-env
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          resources:
+            requests: {cpu: 50m, memory: 128Mi, ephemeral-storage: 64Mi}
+            limits: {memory: 512Mi, ephemeral-storage: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+      containers:
+        # The lab opens the connection; only the proxy reaches 127.0.0.1:8001.
+        - name: receiver
+          image: company1
+          command: [python, -m, company1.ingestion.receiver]
+          envFrom:
+            - configMapRef:
+                name: app-env
+          resources:
+            # Reserve both rolling buffers (2Gi + 512Mi) and 512Mi of headroom.
+            requests: {cpu: 20m, memory: 96Mi, ephemeral-storage: 3Gi}
+            limits: {memory: 256Mi, ephemeral-storage: 3Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: video
+              mountPath: /video
+            - name: frames
+              mountPath: /frames
+        - name: blocked-view
+          image: company1
+          command: [python, -m, company1.video.blocked_view]
+          envFrom:
+            - configMapRef:
+                name: app-env
+          resources:
+            requests: {cpu: 100m, memory: 128Mi, ephemeral-storage: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi, ephemeral-storage: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: video
+              mountPath: /video
+              readOnly: true
+        - name: frame-rules
+          image: company1
+          command: [python, -m, company1.derivation.frame_rules]
+          envFrom:
+            - configMapRef:
+                name: app-env
+          resources:
+            requests: {cpu: 20m, memory: 96Mi, ephemeral-storage: 64Mi}
+            limits: {memory: 256Mi, ephemeral-storage: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: frames
+              mountPath: /frames
+        - name: records
+          image: company1
+          command: [python, -m, company1.ingestion.records]
+          envFrom:
+            - configMapRef:
+                name: app-env
+          resources:
+            requests: {cpu: 20m, memory: 96Mi, ephemeral-storage: 64Mi}
+            limits: {memory: 256Mi, ephemeral-storage: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+        - name: watch
+          image: company1
+          command: [python, -m, company1.derivation.watch]
+          envFrom:
+            - configMapRef:
+                name: app-env
+          resources:
+            requests: {cpu: 20m, memory: 96Mi, ephemeral-storage: 64Mi}
+            limits: {memory: 256Mi, ephemeral-storage: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+        # Every camera in CAMERA_CONFIG (#201). Its lock in micro_event/ and the
+        # single app-0 keep one writer. No probe: a camera without a usable
+        # baseline is logged, and a not-ready container would take the API down.
+        - name: statistical
+          image: company1
+          command: [python, -m, company1.derivation.statistical, run]
+          args: [--records, $(RECORDS_DIR), --out, $(DERIVED_DIR)]
+          envFrom:
+            - configMapRef:
+                name: app-env
+          resources:
+            requests: {cpu: 20m, memory: 96Mi, ephemeral-storage: 64Mi}
+            limits: {memory: 768Mi, ephemeral-storage: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+        - name: loader
+          image: company1
+          command: [python, -m, company1.store.load]
+          envFrom:
+            - configMapRef:
+                name: app-env
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          resources:
+            requests: {cpu: 20m, memory: 96Mi, ephemeral-storage: 64Mi}
+            limits: {memory: 256Mi, ephemeral-storage: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+        - name: clips
+          image: company1
+          command: [python, -m, company1.video.clips]
+          envFrom:
+            - configMapRef:
+                name: app-env
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          resources:
+            requests: {cpu: 50m, memory: 128Mi, ephemeral-storage: 64Mi}
+            limits: {memory: 512Mi, ephemeral-storage: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: video
+              mountPath: /video
+        # Listens only on 127.0.0.1:8000 (API_HOST): only the proxy reaches it.
+        - name: api
+          image: company1
+          command: [python, -m, company1.api.app]
+          envFrom:
+            - configMapRef:
+                name: app-env
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          # Readiness only: /health fails while the database is down, which a
+          # restart would not fix. /health/video fails without the camera.
+          # Run inside the container, because the kubelet cannot reach 127.0.0.1.
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/health", timeout=4)
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests: {cpu: 50m, memory: 192Mi, ephemeral-storage: 64Mi}
+            limits: {memory: 512Mi, ephemeral-storage: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: video
+              mountPath: /video
+        # The password check in front of the API (#332, ADR 0011): HTTP is
+        # redirected to HTTPS first, then basic auth, then the API. The Service
+        # sends traffic to its port http.
+        - name: proxy
+          # nginxinc/nginx-unprivileged:1.30-alpine. Docker Hub for now, like
+          # postgres; mirroring both into our registry is #333.
+          image: nginxinc/nginx-unprivileged@sha256:782bb89768cc87b7f95c18b95baa1af250e5d451f26794f59363540161147c01
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: health
+              containerPort: 8081
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests: {cpu: 10m, memory: 16Mi, ephemeral-storage: 64Mi}
+            limits: {memory: 64Mi, ephemeral-storage: 256Mi}
+          securityContext:
+            runAsUser: 101
+            runAsGroup: 101
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: proxy-config
+              mountPath: /etc/nginx/conf.d
+              readOnly: true
+            - name: ui-basic-auth
+              mountPath: /etc/nginx/auth
+              readOnly: true
+            - name: uplink-basic-auth
+              mountPath: /etc/nginx/uplink-auth
+              readOnly: true
+      volumes:
+        # The rolling video buffer is never kept: only clips are stored (SC-012).
+        - name: video
+          emptyDir:
+            sizeLimit: 2Gi
+        - name: frames
+          emptyDir:
+            sizeLimit: 512Mi
+        - name: proxy-config
+          configMap:
+            name: proxy-nginx
+        # scripts/deploy.sh creates it from UI_BASIC_AUTH_B64, with a hashed name.
+        - name: ui-basic-auth
+          secret:
+            secretName: ui-basic-auth
+        - name: uplink-basic-auth
+          secret:
+            secretName: uplink-basic-auth
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          app.kubernetes.io/part-of: company1
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 5Gi

@@ -1,0 +1,20 @@
+{
+  "now": "2026-10-16T10:05:00+00:00",
+  "later": "2026-10-16T12:05:00+00:00",
+  "credentials": {"STATUS_HEALTH_USERNAME": "fictional-monitor", "STATUS_HEALTH_PASSWORD": "fictional-secret"},
+  "deployment": {"commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "environment": "staging", "imageRef": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "jobId": 99, "finishedAt": "2026-10-16T09:50:00+00:00"},
+  "probe": {"schemaVersion": 1, "environment": "staging", "origin": "https://tddc88-company1-ht26-staging.kubernetes-public.it.liu.se", "pipelineId": "100", "jobId": "200", "startedAt": "2026-10-16T10:00:10+00:00", "checkedAt": "2026-10-16T10:00:20+00:00", "unauthenticatedStatus": "401", "authenticatedStatus": "200", "httpRedirectVerified": true, "healthValid": true, "flowStatus": "200", "flowValid": true, "response": "fictional-secret"},
+  "runtime": {"podUID": "fictional-pod-1", "revision": "staging-app-fictional", "imageRef": "registry.example.test/company1@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "imageID": "docker-pullable://registry.example.test/company1@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "ready": true, "stable": true, "environmentVariables": {"PASSWORD": "fictional-secret"}},
+  "before": {"schemaVersion": 1, "environment": "staging", "namespace": "tddc88-2026-company1", "pipelineId": "100", "jobId": "199", "checkedAt": "2026-10-16T10:00:00+00:00"},
+  "after": {"schemaVersion": 1, "environment": "staging", "namespace": "tddc88-2026-company1", "pipelineId": "100", "jobId": "201", "checkedAt": "2026-10-16T10:00:30+00:00"},
+  "http": {
+    "unauthenticated": {"status": "401", "contentType": "text/html", "body": "fictional-secret", "location": null},
+    "redirect": {"status": "301", "contentType": "", "body": "", "location": "https://tddc88-company1-ht26-staging.kubernetes-public.it.liu.se/"},
+    "health": {"status": "200", "contentType": "application/json", "body": "{\"status\":\"ok\"}", "location": null},
+    "flow": {"status": "200", "contentType": "application/json", "body": "{\"events\":[]}", "location": null}
+  },
+  "wrongImage": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "objectStorage": "https://objects.example.test/signed-report",
+  "insecureStorage": "http://objects.example.test/report",
+  "projectUrl": "https://example.test/project"
+}

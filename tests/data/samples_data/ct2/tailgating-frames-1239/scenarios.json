@@ -1,0 +1,105 @@
+{
+  "base_time": "2026-11-30T10:00:00+00:00",
+  "cameras": [61, 62],
+  "configuration": {
+    "grid_resolution": {"rows": 4, "columns": 4},
+    "source_cells": [{"row": 3, "column": 1}, {"row": 3, "column": 2}],
+    "destination_cells": [{"row": 2, "column": 1}, {"row": 2, "column": 2}],
+    "min_delta": 0.5,
+    "max_delta": 4,
+    "enabled": true
+  },
+  "unconfigured_keys": ["source_cells", "destination_cells", "min_delta", "max_delta"],
+  "replacement": {"min_delta": 1, "max_delta": 10},
+  "boxes": {
+    "A": {"left": 0.325, "top": 0.825, "right": 0.425, "bottom": 0.925},
+    "B": {"left": 0.325, "top": 0.575, "right": 0.425, "bottom": 0.675},
+    "other": {"left": 0.825, "top": 0.825, "right": 0.925, "bottom": 0.925},
+    "out": {"left": 0.325, "top": 0.075, "right": 0.425, "bottom": 0.175}
+  },
+  "tracks": {
+    "L": "00000000-1239-4000-8000-000000000001",
+    "L2": "00000000-1239-4000-8000-000000000002",
+    "M": "00000000-1239-4000-8000-000000000003",
+    "F": "00000000-1239-4000-8000-000000000004",
+    "G": "00000000-1239-4000-8000-000000000005"
+  },
+  "reset_causes": ["config_version", "missing_buffer", "backwards_time"],
+  "split_time": 11.0,
+  "scenarios": {
+    "one-leader": {
+      "about": "L passes at 10.0 s, F at 11.5 s: one event for F, 1.5 s after L",
+      "tracks": {
+        "L": [[9.8, "A", "Human"], [10.0, "B", "Human"], [10.4, "out", "Human"]],
+        "F": [[11.3, "A", "Human"], [11.5, "B", "Human"], [11.9, "out", "Human"]]
+      }
+    },
+    "latched-after-a": {
+      "about": "both tracks have no class in A and become Human only after leaving it",
+      "tracks": {
+        "L": [[9.8, "A", null], [10.0, "B", "Human"], [10.4, "out", "Human"]],
+        "F": [[11.3, "A", null], [11.4, "other", "Human"], [11.5, "B", "Human"], [11.9, "out", "Human"]]
+      }
+    },
+    "no-b-after-a": {
+      "about": "L visits A but never B; M is in B before A and never in B again; F passes",
+      "tracks": {
+        "L": [[9.8, "A", "Human"], [10.0, "other", "Human"], [10.4, "out", "Human"]],
+        "M": [[10.2, "B", "Human"], [10.6, "A", "Human"], [11.0, "out", "Human"]],
+        "F": [[11.3, "A", "Human"], [11.5, "B", "Human"], [11.9, "out", "Human"]]
+      }
+    },
+    "delta-min": {
+      "about": "F passes exactly min_delta (0.5 s) after L",
+      "tracks": {
+        "L": [[9.8, "A", "Human"], [10.0, "B", "Human"], [10.4, "out", "Human"]],
+        "F": [[10.3, "A", "Human"], [10.5, "B", "Human"], [10.9, "out", "Human"]]
+      }
+    },
+    "delta-max": {
+      "about": "F passes exactly max_delta (4 s) after L",
+      "tracks": {
+        "L": [[9.8, "A", "Human"], [10.0, "B", "Human"], [10.4, "out", "Human"]],
+        "F": [[13.8, "A", "Human"], [14.0, "B", "Human"], [14.4, "out", "Human"]]
+      }
+    },
+    "below-min": {
+      "about": "F passes 0.25 s after L, below min_delta",
+      "tracks": {
+        "L": [[9.8, "A", "Human"], [10.0, "B", "Human"], [10.4, "out", "Human"]],
+        "F": [[10.05, "A", "Human"], [10.25, "B", "Human"], [10.65, "out", "Human"]]
+      }
+    },
+    "above-max": {
+      "about": "F passes 4.25 s after L, above max_delta",
+      "tracks": {
+        "L": [[9.8, "A", "Human"], [10.0, "B", "Human"], [10.4, "out", "Human"]],
+        "F": [[14.05, "A", "Human"], [14.25, "B", "Human"], [14.65, "out", "Human"]]
+      }
+    },
+    "two-leaders": {
+      "about": "L at 10.0 s and L2 at 10.3 s (0.3 s apart, below min_delta) both qualify for F at 12.0 s",
+      "tracks": {
+        "L": [[9.8, "A", "Human"], [10.0, "B", "Human"], [10.4, "out", "Human"]],
+        "L2": [[10.1, "A", "Human"], [10.3, "B", "Human"], [10.7, "out", "Human"]],
+        "F": [[11.8, "A", "Human"], [12.0, "B", "Human"], [12.4, "out", "Human"]]
+      }
+    },
+    "same-frame": {
+      "about": "L and F pass in the same frame; min_delta is 0",
+      "configuration": {"min_delta": 0},
+      "tracks": {
+        "L": [[9.8, "A", "Human"], [10.0, "B", "Human"], [10.4, "out", "Human"]],
+        "F": [[9.8, "A", "Human"], [10.0, "B", "Human"], [10.4, "out", "Human"]]
+      }
+    },
+    "passes-once": {
+      "about": "F passes at 11.5 s and walks A to B again at 12.5 s; G passes at 14.0 s",
+      "tracks": {
+        "L": [[9.8, "A", "Human"], [10.0, "B", "Human"], [10.4, "out", "Human"]],
+        "F": [[11.3, "A", "Human"], [11.5, "B", "Human"], [12.0, "A", "Human"], [12.5, "B", "Human"], [12.9, "out", "Human"]],
+        "G": [[13.8, "A", "Human"], [14.0, "B", "Human"], [14.4, "out", "Human"]]
+      }
+    }
+  }
+}

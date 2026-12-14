@@ -1,0 +1,212 @@
+{
+  "settings": {
+    "version": "fictional-gathering-v1",
+    "enabled": true,
+    "gathering_percentile": 0.98,
+    "r_gather": 0.125,
+    "t_confirm": 1,
+    "t_gap": 10,
+    "n_min_group": 3,
+    "n_min_baseline": 50,
+    "learning_window_days": 7,
+    "timezone": "Europe/Stockholm"
+  },
+  "frames": [
+    {
+      "record_type": "frame",
+      "schema_version": "frame.v1",
+      "camera_id": 7,
+      "published_at": "2026-11-17T10:00:00.000000Z",
+      "raw_ref": "fictional.jsonl:1",
+      "image": {
+        "width": 1280,
+        "height": 720
+      },
+      "ended_track_ids": [],
+      "record_id": "fictional-0",
+      "frame_time": "2026-11-17T10:00:00.000000Z",
+      "detections": [
+        {
+          "object_track_id": "A",
+          "class_type": "Human",
+          "class_score": 0.9,
+          "box": {
+            "left": 0.21875,
+            "right": 0.28125,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        },
+        {
+          "object_track_id": "B",
+          "class_type": "Human",
+          "class_score": 0.9,
+          "box": {
+            "left": 0.46875,
+            "right": 0.53125,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        },
+        {
+          "object_track_id": "C",
+          "class_type": "Human",
+          "class_score": 0.9,
+          "box": {
+            "left": 0.71875,
+            "right": 0.78125,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        }
+      ]
+    },
+    {
+      "record_type": "frame",
+      "schema_version": "frame.v1",
+      "camera_id": 7,
+      "published_at": "2026-11-17T10:00:01.000000Z",
+      "raw_ref": "fictional.jsonl:2",
+      "image": {
+        "width": 1280,
+        "height": 720
+      },
+      "ended_track_ids": [],
+      "record_id": "fictional-1",
+      "frame_time": "2026-11-17T10:00:01.000000Z",
+      "detections": [
+        {
+          "object_track_id": "A",
+          "class_type": "Human",
+          "class_score": 0.9,
+          "box": {
+            "left": 0.34375,
+            "right": 0.40625,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        },
+        {
+          "object_track_id": "B",
+          "class_type": "Human",
+          "class_score": 0.9,
+          "box": {
+            "left": 0.46875,
+            "right": 0.53125,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        },
+        {
+          "object_track_id": "C",
+          "class_type": "Human",
+          "class_score": 0.9,
+          "box": {
+            "left": 0.59375,
+            "right": 0.65625,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        }
+      ]
+    },
+    {
+      "record_type": "frame",
+      "schema_version": "frame.v1",
+      "camera_id": 7,
+      "published_at": "2026-11-17T10:00:02.000000Z",
+      "raw_ref": "fictional.jsonl:3",
+      "image": {
+        "width": 1280,
+        "height": 720
+      },
+      "ended_track_ids": [],
+      "record_id": "fictional-2",
+      "frame_time": "2026-11-17T10:00:02.000000Z",
+      "detections": [
+        {
+          "object_track_id": "A",
+          "class_type": null,
+          "class_score": null,
+          "box": {
+            "left": 0.34375,
+            "right": 0.40625,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        },
+        {
+          "object_track_id": "B",
+          "class_type": null,
+          "class_score": null,
+          "box": {
+            "left": 0.46875,
+            "right": 0.53125,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        },
+        {
+          "object_track_id": "C",
+          "class_type": null,
+          "class_score": null,
+          "box": {
+            "left": 0.59375,
+            "right": 0.65625,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        }
+      ]
+    },
+    {
+      "record_type": "frame",
+      "schema_version": "frame.v1",
+      "camera_id": 7,
+      "published_at": "2026-11-17T10:00:03.000000Z",
+      "raw_ref": "fictional.jsonl:4",
+      "image": {
+        "width": 1280,
+        "height": 720
+      },
+      "ended_track_ids": [],
+      "record_id": "fictional-3",
+      "frame_time": "2026-11-17T10:00:03.000000Z",
+      "detections": [
+        {
+          "object_track_id": "A",
+          "class_type": "Vehicle",
+          "class_score": 0.9,
+          "box": {
+            "left": 0.34375,
+            "right": 0.40625,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        },
+        {
+          "object_track_id": "B",
+          "class_type": "Vehicle",
+          "class_score": 0.9,
+          "box": {
+            "left": 0.46875,
+            "right": 0.53125,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        },
+        {
+          "object_track_id": "C",
+          "class_type": "Vehicle",
+          "class_score": 0.9,
+          "box": {
+            "left": 0.59375,
+            "right": 0.65625,
+            "top": 0.4375,
+            "bottom": 0.5625
+          }
+        }
+      ]
+    }
+  ]
+}

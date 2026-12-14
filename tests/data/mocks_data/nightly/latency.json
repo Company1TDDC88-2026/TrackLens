@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "suite": "latency",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "measuredAt": "2026-11-05T02:14:52+00:00",
+  "metrics": [
+    {
+      "goal": "Performance",
+      "name": "Notification latency p95",
+      "value": 0.62,
+      "unit": "s",
+      "target": "<= 1 s",
+      "met": true,
+      "requirement": "NFR-001",
+      "group": "Notification latency",
+      "wt": "47-1",
+      "what": "95 % of the 30 events were at or below this latency. With 30 events it is in practice the second-slowest event.",
+      "why": "If p95 climbs toward the target while max still passes, max is likely to miss soon."
+    },
+    {
+      "goal": "Performance",
+      "name": "Clip latency p95",
+      "value": 15.8,
+      "unit": "s",
+      "target": "<= 2 s",
+      "met": false,
+      "requirement": "NFR-002 | #122",
+      "group": "Clip latency",
+      "wt": "47-2",
+      "what": "95 % of the 30 events were at or below this latency."
+    },
+    {
+      "goal": "Performance",
+      "name": "Replay runs completed",
+      "value": null,
+      "unit": null,
+      "target": null,
+      "met": null,
+      "requirement": null,
+      "unexpected": "dropped"
+    }
+  ]
+}

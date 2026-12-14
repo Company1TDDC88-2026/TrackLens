@@ -1,0 +1,175 @@
+{
+  "description": "Fictional events for W-T 42-109 to 42-112 (#327). The legacy event has no detector, like rows loaded before #158. evt_stat_dwell_cam1_late is outside the interval.",
+  "interval": {
+    "start": "2026-10-14T10:00:00Z",
+    "end": "2026-10-14T11:00:00Z"
+  },
+  "events": [
+    {
+      "event_id": "evt_rule_dwell_cam1",
+      "camera_id": 1,
+      "object_track_id": "00000000-0000-4000-8000-000000000001",
+      "event_type": "long_dwell",
+      "event_time": "2026-10-14T10:00:01.000000Z",
+      "bounding_box": {
+        "bottom": 0.9,
+        "left": 0.4,
+        "right": 0.5,
+        "top": 0.3
+      },
+      "class_type": "Human",
+      "zone_id": "whole_frame",
+      "attributes": {
+        "duration_s": 130.0,
+        "limit_s": 120
+      },
+      "config_version": "cfg-test",
+      "detector": "rule",
+      "schema_version": 1
+    },
+    {
+      "event_id": "evt_stat_dwell_cam1",
+      "camera_id": 1,
+      "object_track_id": "00000000-0000-4000-8000-000000000002",
+      "event_type": "long_dwell",
+      "event_time": "2026-10-14T10:00:02.000000Z",
+      "bounding_box": {
+        "bottom": 0.9,
+        "left": 0.4,
+        "right": 0.5,
+        "top": 0.3
+      },
+      "class_type": "Human",
+      "zone_id": "whole_frame",
+      "attributes": {
+        "duration_s": 95.0
+      },
+      "config_version": "cfg-test",
+      "detector": "statistical",
+      "schema_version": 1,
+      "anomaly": {
+        "score": 3.2,
+        "threshold": 2.5,
+        "reason": "dwell above the hour's percentile"
+      }
+    },
+    {
+      "event_id": "evt_stat_dwell_cam1_head",
+      "camera_id": 1,
+      "object_track_id": "00000000-0000-4000-8000-000000000003",
+      "event_type": "long_dwell",
+      "event_time": "2026-10-14T10:00:03.000000Z",
+      "bounding_box": {
+        "bottom": 0.9,
+        "left": 0.4,
+        "right": 0.5,
+        "top": 0.3
+      },
+      "class_type": "Head",
+      "zone_id": "whole_frame",
+      "attributes": {
+        "duration_s": 97.0
+      },
+      "config_version": "cfg-test",
+      "detector": "statistical",
+      "schema_version": 1,
+      "anomaly": {
+        "score": 3.2,
+        "threshold": 2.5,
+        "reason": "dwell above the hour's percentile"
+      }
+    },
+    {
+      "event_id": "evt_stat_dwell_cam2",
+      "camera_id": 2,
+      "object_track_id": "00000000-0000-4000-8000-000000000004",
+      "event_type": "long_dwell",
+      "event_time": "2026-10-14T10:00:04.000000Z",
+      "bounding_box": {
+        "bottom": 0.9,
+        "left": 0.4,
+        "right": 0.5,
+        "top": 0.3
+      },
+      "class_type": "Human",
+      "zone_id": "whole_frame",
+      "attributes": {
+        "duration_s": 99.0
+      },
+      "config_version": "cfg-test",
+      "detector": "statistical",
+      "schema_version": 1,
+      "anomaly": {
+        "score": 3.2,
+        "threshold": 2.5,
+        "reason": "dwell above the hour's percentile"
+      }
+    },
+    {
+      "event_id": "evt_rule_wrong_way_cam1",
+      "camera_id": 1,
+      "object_track_id": "00000000-0000-4000-8000-000000000005",
+      "event_type": "wrong_direction",
+      "event_time": "2026-10-14T10:00:05.000000Z",
+      "bounding_box": {
+        "bottom": 0.9,
+        "left": 0.4,
+        "right": 0.5,
+        "top": 0.3
+      },
+      "class_type": "Human",
+      "zone_id": "whole_frame",
+      "attributes": {
+        "heading_degrees": 311.8
+      },
+      "config_version": "cfg-test",
+      "detector": "rule",
+      "schema_version": 1
+    },
+    {
+      "event_id": "evt_stat_dwell_cam1_late",
+      "camera_id": 1,
+      "object_track_id": "00000000-0000-4000-8000-000000000006",
+      "event_type": "long_dwell",
+      "event_time": "2026-10-14T11:30:00.000000Z",
+      "bounding_box": {
+        "bottom": 0.9,
+        "left": 0.4,
+        "right": 0.5,
+        "top": 0.3
+      },
+      "class_type": "Human",
+      "zone_id": "whole_frame",
+      "attributes": {
+        "duration_s": 101.0
+      },
+      "config_version": "cfg-test",
+      "detector": "statistical",
+      "schema_version": 1,
+      "anomaly": {
+        "score": 3.2,
+        "threshold": 2.5,
+        "reason": "dwell above the hour's percentile"
+      }
+    },
+    {
+      "event_id": "evt_legacy_dwell_cam1",
+      "camera_id": 1,
+      "object_track_id": "00000000-0000-4000-8000-000000000007",
+      "event_type": "long_dwell",
+      "event_time": "2026-10-14T10:00:06.000000Z",
+      "bounding_box": {
+        "bottom": 0.9,
+        "left": 0.4,
+        "right": 0.5,
+        "top": 0.3
+      },
+      "class_type": "Human",
+      "zone_id": "whole_frame",
+      "attributes": {
+        "duration_s": 140.0
+      },
+      "config_version": "cfg-test"
+    }
+  ]
+}

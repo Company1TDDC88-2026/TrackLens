@@ -1,0 +1,56 @@
+{
+  "boundary": [
+    3
+  ],
+  "first_later_frame": [
+    3.25
+  ],
+  "drift": [
+    4
+  ],
+  "join": [
+    4.9
+  ],
+  "absence": [
+    3
+  ],
+  "missing_member": [
+    3
+  ],
+  "restart": [
+    3
+  ],
+  "all_initially_inside": [],
+  "backwards": [],
+  "group": {
+    "camera_id": 9,
+    "track_ids": [
+      "A",
+      "B",
+      "C"
+    ],
+    "size": 3,
+    "common_point": [
+      0.5,
+      0.5
+    ],
+    "bounding_box": {
+      "left": 0.34375,
+      "right": 0.65625,
+      "top": 0.4375,
+      "bottom": 0.5625
+    }
+  },
+  "confirmation_box": {
+    "left": 0.34375,
+    "right": 0.6875,
+    "top": 0.4375,
+    "bottom": 0.5625
+  },
+  "joined_members": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ]
+}

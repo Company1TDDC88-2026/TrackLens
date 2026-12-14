@@ -1,0 +1,31 @@
+{
+  "version": "858a000000000054",
+  "camera_id": 54,
+  "grid_resolution": {
+    "rows": 4,
+    "columns": 4
+  },
+  "source_cells": [
+    {
+      "row": 3,
+      "column": 1
+    },
+    {
+      "row": 3,
+      "column": 2
+    }
+  ],
+  "destination_cells": [
+    {
+      "row": 2,
+      "column": 1
+    },
+    {
+      "row": 2,
+      "column": 2
+    }
+  ],
+  "min_delta": 0.5,
+  "max_delta": 4,
+  "enabled": true
+}

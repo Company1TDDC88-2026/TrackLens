@@ -1,0 +1,13 @@
+{
+  "version": "ct3-863-fixtures-v1",
+  "camera_id": 1,
+  "host": "fictional-ct3-863-camera.invalid",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.frame.v1"
+  ],
+  "image": {
+    "width": 1024,
+    "height": 2048
+  }
+}

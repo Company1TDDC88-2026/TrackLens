@@ -1,0 +1,44 @@
+{
+  "_comment": "Fictional saved/default rule responses and edits for #664. Grid coordinates are zero-based; tailgating has source (A) and destination (B) cells and passage intervals in seconds (#855).",
+  "incomplete_tailgating": {},
+  "tailgating": {
+    "version": "tailgating-v1", "camera_id": 1, "enabled": true,
+    "grid_resolution": {"rows": 6, "columns": 8},
+    "source_cells": [{"row": 1, "column": 2}], "destination_cells": [{"row": 4, "column": 6}],
+    "min_delta": 0.5, "max_delta": 4
+  },
+  "man_down": {
+    "version": "man-down-v1", "saved": true, "camera_id": 1, "enabled": true,
+    "lying_confirmation_duration": 12, "upright_confirmation_duration": 8,
+    "upright_ratio_threshold": 1.8, "lying_ratio_threshold": 0.7
+  },
+  "man_down_defaults": {
+    "version": null, "saved": false, "camera_id": 1, "enabled": false,
+    "lying_confirmation_duration": 5, "upright_confirmation_duration": 2,
+    "upright_ratio_threshold": 1.8, "lying_ratio_threshold": 0.7
+  },
+  "empty_selections": {
+    "source_cells": [], "destination_cells": [], "forbidden_cells": []
+  },
+  "edit": {"minutes": "2", "seconds": "30", "lying_confirmation_duration": "18"},
+  "after_save": {
+    "wrong_direction": {"status": "Disabled"},
+    "forbidden_zone": {"status": "Disabled"},
+    "long_dwell": {"status": "Enabled"},
+    "tailgating": {"status": "Disabled"},
+    "man_down": {"status": "Disabled"},
+    "bag_handover": {"status": "Disabled"}
+  },
+  "read_errors": [
+    {"status": 404, "body": {"error": "unknown_camera", "camera_id": 1}},
+    {"status": 404, "body": {"error": "unknown_rule_type"}},
+    {"status": 404, "body": {}},
+    {"status": 500, "body": {"error": "internal_error"}},
+    "offline"
+  ],
+  "write_errors": [
+    {"status": 422, "body": {"errors": [{"field": "configuration", "message": "Configuration rejected."}]}},
+    {"status": 500, "body": {"error": "internal_error"}},
+    "offline"
+  ]
+}

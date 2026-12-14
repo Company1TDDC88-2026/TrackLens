@@ -1,0 +1,28 @@
+{
+  "_comment": "A fictional Suspected camera obstruction event for #1167 (test issue #1175) in FR-204's shape (ADR 0022, decision 5), without event_id: the test computes it with company1.store.event_id and attributes.baseline_id. object_track_id, class_type and anomaly are null; the evidence is in attributes. event_time is the start of the first empty window and confirmation_time the end of the last one. Times are UTC.",
+  "file": "camera_obstruction.statistical.jsonl",
+  "event_time_format": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$",
+  "event": {
+    "camera_id": 7,
+    "object_track_id": null,
+    "event_type": "camera_obstruction",
+    "event_time": "2026-11-23T02:14:00.000000Z",
+    "class_type": null,
+    "bounding_box": {"left": 0, "top": 0, "right": 1, "bottom": 1},
+    "zone_id": null,
+    "related_track_id": null,
+    "attributes": {
+      "confirmation_time": "2026-11-23T02:19:00.000000Z",
+      "window_s": 60,
+      "windows": 5,
+      "observed_counts": [0, 0, 0, 0, 0],
+      "expected_lower_percentile_count": 3,
+      "percentile": 5,
+      "baseline_id": "bl-obstruction-cam7-02"
+    },
+    "detector": "statistical",
+    "anomaly": null,
+    "schema_version": 1,
+    "config_version": "c5d6e7f8a9b0c1d2"
+  }
+}

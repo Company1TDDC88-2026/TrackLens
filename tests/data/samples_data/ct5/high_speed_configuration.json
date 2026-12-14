@@ -1,0 +1,53 @@
+{
+  "camera": 7,
+  "other_camera": 9,
+  "namespace": "high-speed-test",
+  "class_field": "{class_type}.{name}",
+  "configuration": {
+    "Vehicle": {
+      "rule_enabled": false,
+      "speed_limit": 0.4,
+      "t_speed": 2,
+      "statistical_enabled": false,
+      "percentile": 95
+    },
+    "Human": {
+      "rule_enabled": false,
+      "speed_limit": 0.2,
+      "t_speed": 2,
+      "statistical_enabled": false,
+      "percentile": 95
+    },
+    "n_min": 50,
+    "timezone": "Europe/Stockholm"
+  },
+  "valid_class_values": {
+    "speed_limit": [0.00001, 0.4, 3],
+    "t_speed": [0.5, 2, 10],
+    "percentile": [90, 95, 99],
+    "rule_enabled": [false, true],
+    "statistical_enabled": [false, true]
+  },
+  "valid_camera_values": {
+    "n_min": [10, 50, 1000],
+    "timezone": ["Europe/Stockholm", "UTC", "America/New_York"]
+  },
+  "invalid_class_values": {
+    "speed_limit": [0, -0.1, true, "0.4", null],
+    "t_speed": [0.49, 10.01, 0, true, "2", null],
+    "percentile": [89, 100, 89.99, true, "95", null],
+    "rule_enabled": [0, 1, "false", null],
+    "statistical_enabled": [0, 1, "true", null]
+  },
+  "invalid_camera_values": {
+    "n_min": [9, 1001, 50.5, true, "50", null],
+    "timezone": ["Mars/Olympus_Mons", "", "../UTC", true, 1, null]
+  },
+  "nonfinite_values": ["nan", "inf", "-inf"],
+  "unknown_class": {"Bicycle": {"speed_limit": 0.3}},
+  "rule_change": {"rule_enabled": true, "speed_limit": 0.6},
+  "statistical_change": {"statistical_enabled": true, "percentile": 98},
+  "human_change": {"speed_limit": 0.25, "t_speed": 4},
+  "other_configuration": {"max_seconds": 120},
+  "changed_defaults": {"t_speed": {"default": 3, "allowed": {"min": 3, "max": 5}}}
+}

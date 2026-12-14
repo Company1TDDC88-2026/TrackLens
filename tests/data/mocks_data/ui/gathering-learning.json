@@ -1,0 +1,21 @@
+{
+  "parameter": {
+    "default": true,
+    "label": "Enable learning",
+    "help": "Disabling learning freezes the baseline. Detection can continue using that baseline.",
+    "editable": true
+  },
+  "editable": {
+    "r_gather": "Gathering radius",
+    "t_confirm": "Confirmation time",
+    "n_min_group": "Minimum group size",
+    "timezone": "Time zone",
+    "learning_window_days": "Learning window"
+  },
+  "locked_message": "Enable learning to change these settings. Changes may restart learning or delete learned days.",
+  "rebuild_message": "Saving these changes rebuilds or updates the baseline and may temporarily pause detection until sufficient compatible data is available.",
+  "insufficient_message": "Learning disabled - insufficient baseline",
+  "radius": "0.22",
+  "percentile": "0.93",
+  "minimum": 2
+}

@@ -1,0 +1,103 @@
+{
+  "initial_configurations": {
+    "1": {
+      "wrong_direction": {
+        "grid_resolution": {
+          "rows": 3,
+          "columns": 4
+        },
+        "source_cells": [
+          {
+            "row": 1,
+            "column": 0
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 3
+          }
+        ]
+      },
+      "forbidden_zone": {
+        "grid_resolution": {
+          "rows": 2,
+          "columns": 4
+        },
+        "forbidden_cells": [
+          {
+            "row": 1,
+            "column": 3
+          }
+        ]
+      },
+      "long_dwell": {
+        "max_seconds": 10
+      }
+    },
+    "2": {
+      "wrong_direction": {
+        "grid_resolution": {
+          "rows": 2,
+          "columns": 2
+        },
+        "source_cells": [
+          {
+            "row": 0,
+            "column": 1
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 0,
+            "column": 0
+          }
+        ]
+      },
+      "forbidden_zone": {
+        "grid_resolution": {
+          "rows": 4,
+          "columns": 4
+        },
+        "forbidden_cells": [
+          {
+            "row": 0,
+            "column": 0
+          },
+          {
+            "row": 0,
+            "column": 1
+          }
+        ]
+      },
+      "long_dwell": {
+        "max_seconds": 20
+      }
+    }
+  },
+  "warning_sequence": [
+    {
+      "max_seconds": 599
+    },
+    {
+      "max_seconds": 600
+    },
+    {
+      "max_seconds": 599
+    }
+  ],
+  "rejected_then_valid_sequence": [
+    {
+      "max_seconds": 599
+    },
+    {
+      "max_seconds": 601
+    },
+    {
+      "max_seconds": 599
+    },
+    {
+      "max_seconds": 600
+    }
+  ]
+}

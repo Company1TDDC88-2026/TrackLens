@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>Fictional grid rendering fixture</title><link rel="stylesheet" href="/src/style.css"></head>
+  <body>
+    <main id="root" class="page"></main>
+    <script type="module">
+      const { default: RefreshRuntime } = await import("/@react-refresh");
+      RefreshRuntime.injectIntoGlobalHook(window);
+      window.$RefreshReg$ = () => {};
+      window.$RefreshSig$ = () => (type) => type;
+      window.__vite_plugin_react_preamble_installed__ = true;
+      const { default: React } = await import("/node_modules/.vite/deps/react.js");
+      const { default: ReactDOM } = await import("/node_modules/.vite/deps/react-dom_client.js");
+      const { default: Admin } = await import("/src/pages/Admin.jsx");
+      const fixture = await (await fetch("/__grid_data")).json();
+      // These props/callbacks are a rendering seam, not the production config API.
+      window.gridSelection = null;
+      ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(Admin, {
+        cameraId: fixture.camera_id,
+        imageSrc: fixture.snapshot_url,
+        imageAlt: "Fictional camera view",
+        gridResolution: fixture.initial_resolution,
+        gridResolutions: fixture.resolutions,
+        onSelectionChange: (selection) => { window.gridSelection = structuredClone(selection); },
+      }));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "sequences": {
+    "health_boundary": [
+      {"t": 0, "layout": "wide"},
+      {"t": 1, "layout": "tight"},
+      {"t": 6, "layout": "tight"}
+    ],
+    "health_gap": [
+      {"t": 0, "layout": "wide"},
+      {"t": 1, "layout": "tight"},
+      {"t": 6.001, "layout": "tight"},
+      {"t": 8.001, "layout": "tight"}
+    ],
+    "rejection_resume": [
+      {"t": 0, "layout": "wide"},
+      {"t": 1, "layout": "tight"},
+      {"t": 2, "layout": "tight", "invalid": "C"},
+      {"t": 3, "layout": "tight"},
+      {"t": 4.999, "layout": "tight"},
+      {"t": 5, "layout": "tight"}
+    ]
+  },
+  "expected_moments": {
+    "health_boundary": [6],
+    "health_gap": [],
+    "rejection_resume": [5]
+  }
+}

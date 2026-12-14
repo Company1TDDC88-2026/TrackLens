@@ -1,0 +1,9 @@
+{
+  "version": "cfg-test-1",
+  "camera_id": 1,
+  "host": "hallway-camera.invalid",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.object_track.v1"
+  ]
+}

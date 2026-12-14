@@ -1,0 +1,26 @@
+{
+  "7": {
+    "wrong_direction": {
+      "grid_resolution": {"rows": 6, "columns": 8},
+      "source_cells": [{"row": 0, "column": 0}, {"row": 1, "column": 0}],
+      "destination_cells": [{"row": 5, "column": 7}]
+    },
+    "forbidden_zone": {
+      "grid_resolution": {"rows": 3, "columns": 4},
+      "forbidden_cells": [{"row": 1, "column": 2}, {"row": 1, "column": 3}]
+    },
+    "long_dwell": {"max_seconds": 120}
+  },
+  "9": {
+    "wrong_direction": {
+      "grid_resolution": {"rows": 3, "columns": 4},
+      "source_cells": [{"row": 2, "column": 0}],
+      "destination_cells": [{"row": 0, "column": 3}]
+    },
+    "forbidden_zone": {
+      "grid_resolution": {"rows": 2, "columns": 2},
+      "forbidden_cells": []
+    },
+    "long_dwell": {"max_seconds": 45}
+  }
+}

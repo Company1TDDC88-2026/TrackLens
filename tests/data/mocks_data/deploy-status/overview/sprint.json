@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sprintId": "Fictional sprint",
+  "issues": ["280", "320", "321"],
+  "baseline": {
+    "capturedAt": "2026-10-14T08:00:00Z",
+    "pipeline": {"id": "fictional-1"},
+    "tests": [
+      {"id": "tests/python/level1/video/test_video.py::test_buffer[1]", "job": "python-unit-test", "issues": ["320"], "status": "xfailed", "reason": "#320 missing", "level": "1", "component": "video"},
+      {"id": "tests/python/level1/video/test_video.py::test_removed", "job": "python-unit-test", "issues": ["320"], "status": "xfailed", "reason": "#320 missing", "level": "1", "component": "video"},
+      {"id": "tests/python/level1/video/test_video.py::test_optional", "job": "python-unit-test", "issues": ["320"], "status": "xfailed", "reason": "#320 missing", "level": "1", "component": "video"}
+    ]
+  }
+}

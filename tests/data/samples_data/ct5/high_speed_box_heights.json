@@ -1,0 +1,24 @@
+{
+  "_comment": "Fictional data for #1246: High speed in box heights per second. walk: one person walking along x on the 1920x1080 image at speed box heights per second, once with a box near_height and once far_height of the image height high (#1231's worked example: 80 % and 10 %), one observation every step seconds. no_height: the same walk at near_height with the box of observation no_height.index flattened to zero height. old_saved is a high_speed.json saved before #1246, with speed_limit in image units per second and no speed_unit. old_metric_version is the baseline metric version before #1246.",
+  "walk": {
+    "speed": 0.82,
+    "near_height": 0.8,
+    "far_height": 0.1,
+    "box_width": 0.04,
+    "x_start": 0.1,
+    "y": 0.5,
+    "step": 0.5,
+    "observations": 7,
+    "t_speed": 2
+  },
+  "no_height": {"index": 3},
+  "old_saved": {
+    "version": "hs-before-1246",
+    "camera_id": 3,
+    "Vehicle": {"rule_enabled": true, "speed_limit": 0.5, "t_speed": 2, "statistical_enabled": true, "percentile": 95},
+    "Human": {"rule_enabled": true, "speed_limit": 0.3, "t_speed": 3, "statistical_enabled": false, "percentile": 90},
+    "n_min": 50,
+    "timezone": "Europe/Stockholm"
+  },
+  "old_metric_version": "1"
+}

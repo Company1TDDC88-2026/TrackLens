@@ -1,0 +1,83 @@
+{
+  "_comment": "Fictional completed tracks and hand-made #928 baselines for #929 (test issue #965). A track moves along x from x_start with one segment per second; segments are speeds in 128ths of a box height per second (#1246), the box being box_height image widths high on the 1920x1080 image (2 * half_size * 1080 / 1920), so every speed is exact. Baseline hours list their sorted speeds and the nearest-rank threshold (percentile 95), both in 128ths. Evaluation tracks are on 2026-11-09, training tracks on 2026-11-02. Times are UTC.",
+  "camera_id": 41,
+  "other_camera_id": 42,
+  "image": {"width": 1920, "height": 1080},
+  "half_size": 0.0625,
+  "box_height": 0.0703125,
+  "x_start": 0.25,
+  "y": 0.5,
+  "unit": 128,
+  "configuration": {
+    "version": "hs-stat-utc",
+    "camera_id": 41,
+    "Vehicle": {"rule_enabled": false, "speed_limit": 0.4, "t_speed": 2, "statistical_enabled": true, "percentile": 95},
+    "Human": {"rule_enabled": false, "speed_limit": 0.2, "t_speed": 3, "statistical_enabled": true, "percentile": 95},
+    "n_min": 10,
+    "timezone": "UTC"
+  },
+  "configuration_changes": {
+    "stockholm": {"timezone": "Europe/Stockholm"},
+    "vehicle_disabled": {"Vehicle": {"statistical_enabled": false}},
+    "human_disabled": {"Human": {"statistical_enabled": false}},
+    "rule_low_limit": {"Vehicle": {"rule_enabled": true, "speed_limit": 0.05}, "Human": {"rule_enabled": true, "speed_limit": 0.05}},
+    "rule_high_limit": {"Vehicle": {"rule_enabled": true, "speed_limit": 3}, "Human": {"rule_enabled": true, "speed_limit": 3}}
+  },
+  "baselines": {
+    "utc": {
+      "id": "hsbase41utc00001",
+      "timezone": "UTC",
+      "hours": {
+        "Vehicle": {
+          "8": {"speeds": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20], "threshold": 20},
+          "9": {"speeds": [1, 1, 1, 2, 2, 2, 3, 3, 4, 6], "threshold": 6}
+        },
+        "Human": {
+          "8": {"speeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "threshold": 10}
+        }
+      }
+    },
+    "stockholm": {
+      "id": "hsbase41sto00001",
+      "timezone": "Europe/Stockholm",
+      "hours": {
+        "Vehicle": {
+          "9": {"speeds": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20], "threshold": 20},
+          "10": {"speeds": [1, 1, 1, 2, 2, 2, 3, 3, 4, 6], "threshold": 6}
+        },
+        "Human": {}
+      }
+    }
+  },
+  "tracks": {
+    "v_above": {"class": "Car", "start": "2026-11-09T08:30:00+00:00", "segments": [22, 22]},
+    "h_above": {"class": "Human", "start": "2026-11-09T08:31:00+00:00", "segments": [12, 12, 12]},
+    "v_equal": {"class": "Truck", "start": "2026-11-09T08:32:00+00:00", "segments": [20, 20]},
+    "v_below": {"class": "Bus", "start": "2026-11-09T08:33:00+00:00", "segments": [18, 18]},
+    "h_equal": {"class": "Human", "start": "2026-11-09T08:34:00+00:00", "segments": [10, 10, 10]},
+    "h_below": {"class": "Human", "start": "2026-11-09T08:35:00+00:00", "segments": [8, 8, 8]},
+    "v_highest_window": {"class": "Car", "start": "2026-11-09T08:40:00+00:00", "segments": [2, 2, 24, 24, 2]},
+    "v_hour_edge": {"class": "Car", "start": "2026-11-09T08:59:59+00:00", "segments": [1, 8, 8]},
+    "h_two_seconds": {"class": "Human", "start": "2026-11-09T08:36:00+00:00", "segments": [12, 12]},
+    "head": {"class": "Head", "start": "2026-11-09T08:37:00+00:00", "segments": [22, 22, 22]},
+    "h_no_threshold": {"class": "Human", "start": "2026-11-09T09:10:00+00:00", "segments": [12, 12, 12]},
+    "v_other_camera": {"class": "Car", "camera": "other", "start": "2026-11-09T08:38:00+00:00", "segments": [22, 22]},
+    "v_late": {"class": "Car", "start": "2026-11-09T08:50:00+00:00", "segments": [22, 22]},
+    "h_late": {"class": "Human", "start": "2026-11-09T08:51:00+00:00", "segments": [12, 12, 12]},
+    "h_later": {"class": "Human", "start": "2026-11-09T08:52:00+00:00", "segments": [12, 12, 12]}
+  },
+  "above": ["v_above", "h_above"],
+  "not_above": ["v_equal", "v_below", "h_equal", "h_below"],
+  "no_event": ["h_two_seconds", "head", "h_no_threshold", "v_other_camera"],
+  "rule_changes": ["rule_low_limit", "rule_high_limit"],
+  "training_day": "2026-11-02",
+  "period": {"from": "2026-11-02T08", "to": "2026-11-02T10"},
+  "run": {
+    "evaluation": ["v_above", "h_above", "v_below", "v_hour_edge"],
+    "published": ["v_above", "h_above", "v_hour_edge"],
+    "disabled_batch": ["v_above", "h_above"],
+    "late_batch": ["v_late", "h_late"],
+    "later": ["h_later"],
+    "repeat_file": "2026-11-09T10.jsonl"
+  }
+}

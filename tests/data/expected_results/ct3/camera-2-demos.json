@@ -1,0 +1,68 @@
+{
+  "description": "Independent expected results for the camera 2 direction and Long dwell demos (#421, test issue #423). Camera 2 repeats camera 1's scenario of right-to-left-demo.json and long-dwell-demo.json at its own paths; only camera_id and record_id differ, and track ids may repeat. Each camera builds its own baseline/manifest pairs. The combined run reads only the evaluation files, because the run leaves out the training records of each detector's own baseline only. Probes are named '<demo>:<name>': a direction probe by its key in right-to-left-demo.json, a dwell probe by its name in long-dwell-demo.json. Baseline ids are not fixed here.",
+  "cameras": [1, 2],
+  "camera_config": ["config/camera_1.json", "config/camera_2.json"],
+  "paths": {
+    "1": {
+      "records": "records/1/track_completed/v1",
+      "live": "live",
+      "settings": "settings/1.json"
+    },
+    "2": {
+      "records": "records/2/track_completed/v1",
+      "live": "live/2",
+      "settings": "settings/2.json"
+    }
+  },
+  "demos": {
+    "direction": {
+      "fixture": "tests/data/simulations_data/ct3/right-to-left-demo",
+      "spec": "tests/data/expected_results/ct3/right-to-left-demo.json",
+      "event_type": "wrong_direction",
+      "detector": "direction",
+      "baseline": "direction.json",
+      "dataset_ids": {
+        "1": "camera-1-right-to-left-demo-v1",
+        "2": "camera-2-right-to-left-demo-v1"
+      },
+      "isolated_events": ["direction:left_to_right"]
+    },
+    "dwell": {
+      "fixture": "tests/data/simulations_data/ct3/long-dwell-demo",
+      "spec": "tests/data/expected_results/ct3/long-dwell-demo.json",
+      "event_type": "long_dwell",
+      "detector": "dwell",
+      "baseline": "track_duration_s.hourly.json",
+      "dataset_ids": {
+        "1": "camera-1-long-dwell-demo-v1",
+        "2": "camera-2-long-dwell-demo-v1"
+      },
+      "isolated_events": ["dwell:day-10s", "dwell:midnight-10s"]
+    }
+  },
+  "combined": {
+    "evaluation_files": [
+      "2026-11-03T13.jsonl",
+      "2026-11-03T23.jsonl",
+      "2026-11-04T09.jsonl"
+    ],
+    "latest_file": "2026-11-04T09.jsonl",
+    "wrong_direction": [
+      {"probe": "direction:left_to_right", "probability": 0.01}
+    ],
+    "long_dwell": [
+      {"probe": "dwell:day-10s", "duration_s": 10.0, "percentile_rank": 1.0},
+      {"probe": "dwell:midnight-10s", "duration_s": 10.0, "percentile_rank": 1.0},
+      {"probe": "direction:right_to_left", "duration_s": 7.0, "percentile_rank": 1.0},
+      {"probe": "direction:left_to_right", "duration_s": 8.0, "percentile_rank": 1.0}
+    ],
+    "pooled_sample_count": 300,
+    "dwell_percentile": 0.98,
+    "change": {
+      "camera": 2,
+      "dwell_percentile": 0.95,
+      "probe": "dwell:live-5_85s",
+      "percentile_rank": 0.975
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "cameras": {
+    "7": {
+      "cursor": [
+        "2026-11-24T10.jsonl",
+        1
+      ],
+      "seen": [
+        "scatter-7-1"
+      ],
+      "window_from": [
+        "2026-11-24T10.jsonl",
+        1
+      ],
+      "scatter_reported": [
+        {
+          "camera_id": 7,
+          "moment": "2026-11-24T10:58:30.000000Z",
+          "origin": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    "99": {
+      "cursor": null,
+      "seen": [],
+      "scatter_reported": [
+        {
+          "camera_id": 99,
+          "moment": "2026-11-24T10:58:30.000000Z",
+          "origin": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    }
+  },
+  "scatter_pending": [
+    {
+      "camera_id": 7,
+      "object_track_id": "00000000-0000-4000-8000-000000000002",
+      "related_track_id": null,
+      "event_type": "sudden_scatter",
+      "detector": "statistical",
+      "class_type": "Human",
+      "zone_id": null,
+      "event_time": "2026-11-24T10:58:30.000000Z",
+      "schema_version": 1,
+      "config_version": "fictional-scatter-settings",
+      "bounding_box": {
+        "left": 0.453125,
+        "top": 0.484375,
+        "right": 0.546875,
+        "bottom": 0.546875
+      },
+      "attributes": {
+        "track_ids": [
+          "00000000-0000-4000-8000-000000000002",
+          "00000000-0000-4000-8000-000000000003",
+          "00000000-0000-4000-8000-000000000010"
+        ],
+        "origin": [
+          0.5,
+          0.5
+        ]
+      },
+      "anomaly": {
+        "feature_name": "scatter_size",
+        "value": 3,
+        "threshold": 0.95,
+        "percentile_rank": 0.95,
+        "baseline_id": "fictional-scatter-11",
+        "n": 10
+      },
+      "event_id": "b5641465d41eb0b5"
+    },
+    {
+      "camera_id": 99,
+      "object_track_id": "00000000-0000-4000-8000-000000000002",
+      "related_track_id": null,
+      "event_type": "sudden_scatter",
+      "detector": "statistical",
+      "class_type": "Human",
+      "zone_id": null,
+      "event_time": "2026-11-24T10:58:30.000000Z",
+      "schema_version": 1,
+      "config_version": "fictional-scatter-settings",
+      "bounding_box": {
+        "left": 0.453125,
+        "top": 0.484375,
+        "right": 0.546875,
+        "bottom": 0.546875
+      },
+      "attributes": {
+        "track_ids": [
+          "00000000-0000-4000-8000-000000000002",
+          "00000000-0000-4000-8000-000000000003",
+          "00000000-0000-4000-8000-000000000010"
+        ],
+        "origin": [
+          0.5,
+          0.5
+        ]
+      },
+      "anomaly": {
+        "feature_name": "scatter_size",
+        "value": 3,
+        "threshold": 0.95,
+        "percentile_rank": 0.95,
+        "baseline_id": "fictional-scatter-11",
+        "n": 10
+      },
+      "event_id": "5e43ba1b3f7cfa6b"
+    }
+  ]
+}

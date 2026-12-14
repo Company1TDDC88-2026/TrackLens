@@ -1,0 +1,47 @@
+{
+  "_comment": "Expected results of the fictional cases in tests/data/samples_data/ct5/blocked_view_calibration.json (#1288, test issue #1310). events are [camera, event_time, confirmation_time] in seconds, none for a case that is left out. states are each camera's status at every look. crash gives the events after a crash before or after the state file is replaced.",
+  "events": {
+    "moved_then_cover": [[7, 42, 48]],
+    "moved_then_clear": [[7, 30, 36]],
+    "success_open": [[7, 0, 6], [7, 38, 44]],
+    "failure_open": [[7, 0, 6], [7, 56, 62]],
+    "failure_closed": [[7, 0, 6], [7, 48, 54]],
+    "retry": [[7, 72, 78]],
+    "pending_failure": [[7, 36, 42]],
+    "pending_success": [[7, 36, 42]],
+    "recovering": [[7, 0, 6], [7, 58, 64]],
+    "no_reference": [[7, 72, 78]],
+    "settings_changed": [[7, 46, 54]],
+    "settings_identical": [[7, 0, 6]],
+    "settings_open": [[7, 0, 6], [7, 88, 96]],
+    "settings_open_manual": [[7, 0, 6], [7, 38, 46]],
+    "newer_request": [[7, 50, 56]],
+    "two_cameras": [[9, 0, 6]],
+    "restart": [[7, 50, 56]],
+    "restart_failure": [[7, 50, 56]]
+  },
+  "crash": {
+    "before": [[7, 0, 6], [7, 68, 74]],
+    "after": [[7, 0, 6], [7, 38, 44]]
+  },
+  "states": {
+    "fifteen": [{"7": "calibrating"}, {"7": "ready"}],
+    "invalid_missing": [{"7": "calibrating"}, {"7": "ready"}],
+    "invalid_unreadable": [{"7": "calibrating"}, {"7": "ready"}],
+    "invalid_repeated": [{"7": "calibrating"}, {"7": "ready"}],
+    "invalid_stale": [{"7": "calibrating"}, {"7": "ready"}],
+    "success_open": [{"7": "ready"}],
+    "failure_open": [{"7": "insufficient_reference"}],
+    "failure_closed": [{"7": "insufficient_reference"}],
+    "retry": [{"7": "insufficient_reference"}, {"7": "calibrating"}, {"7": "ready"}],
+    "disabled": [{"7": "no_reference"}, {"7": "ready"}],
+    "unsaved": [{"7": "no_reference"}, {"7": "ready"}],
+    "no_reference": [{"7": "insufficient_reference"}, {"7": "ready"}],
+    "settings_changed": [{"7": "calibrating"}, {"7": "ready"}],
+    "newer_request": [{"7": "calibrating"}, {"7": "ready"}],
+    "two_cameras": [{"7": "calibrating", "9": "ready"}, {"7": "ready", "9": "ready"}],
+    "states": [{"7": "no_reference"}, {"7": "calibrating"}, {"7": "insufficient_reference"}, {"7": "calibrating"}, {"7": "ready"}],
+    "restart": [{"7": "calibrating"}, {"7": "ready"}],
+    "restart_failure": [{"7": "insufficient_reference"}]
+  }
+}

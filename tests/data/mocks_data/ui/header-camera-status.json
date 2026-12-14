@@ -1,0 +1,63 @@
+{
+  "_comment": "The camera status in the header (#837, FR-049, FR-020). Fictional GET /health/cameras answers in camera-health.json's shape (#324, #600); now is camera-health.json's. all_parts: camera 1 delivers every part, camera 2's metadata and video stopped while its frames deliver. many_cameras: four cameras for the 375 px layout. database_down and camera_status_down answer GET /health and GET /health/cameras. The shell polls /health/cameras every 3 s after the previous check, so the gaps lie between min_gap_ms and max_gap_ms over watch_ms. stale_timeout_ms is how long to wait for 'No update for' after the API stops answering (shown after 5 s).",
+  "texts": {
+    "api_offline": "Camera status unknown: API offline",
+    "database_offline": "Database offline",
+    "camera_status_offline": "Camera status offline",
+    "old_pill": "All systems OK",
+    "description": "Events in monitored areas",
+    "metadata_delivering": "Metadata delivering.",
+    "frames_delivering": "Frames delivering.",
+    "video_delivering": "Video delivering."
+  },
+  "database_down": { "status": 503, "body": { "detail": "database unreachable" } },
+  "camera_status_down": { "status": 503, "body": { "detail": "camera status unreachable" } },
+  "all_parts": [
+    {
+      "camera_id": 1,
+      "metadata": { "ok": true, "since": "2026-10-07T08:00:00Z", "reason": null, "http_status": null },
+      "frames": { "ok": true, "since": "2026-10-07T08:00:00Z", "reason": null, "http_status": null },
+      "video": { "ok": true, "age_s": 1.2 }
+    },
+    {
+      "camera_id": 2,
+      "metadata": { "ok": false, "since": "2026-10-07T11:58:00Z", "reason": "heartbeat", "http_status": null },
+      "frames": { "ok": true, "since": "2026-10-07T08:00:00Z", "reason": null, "http_status": null },
+      "video": { "ok": false, "age_s": 90.0 }
+    }
+  ],
+  "camera_2_stopped_texts": [
+    "Metadata stopped",
+    "the connection went silent",
+    "No new events from this camera",
+    "Video stopped",
+    "New events from this camera get no video; recorded clips still play"
+  ],
+  "many_cameras": [
+    {
+      "camera_id": 1,
+      "metadata": { "ok": true, "since": "2026-10-07T08:00:00Z", "reason": null, "http_status": null },
+      "video": { "ok": true, "age_s": 1.2 }
+    },
+    {
+      "camera_id": 2,
+      "metadata": { "ok": false, "since": "2026-10-07T11:58:00Z", "reason": "closed", "http_status": null },
+      "video": { "ok": true, "age_s": 0.8 }
+    },
+    {
+      "camera_id": 3,
+      "metadata": { "ok": false, "since": "2026-10-07T11:58:00Z", "reason": "refused", "http_status": 401 },
+      "video": { "ok": false, "age_s": null }
+    },
+    {
+      "camera_id": 4,
+      "metadata": { "ok": true, "since": "2026-10-07T08:00:00Z", "reason": null, "http_status": null },
+      "video": { "ok": true, "age_s": 0.5 }
+    }
+  ],
+  "narrow": { "width": 375, "height": 812 },
+  "min_gap_ms": 2500,
+  "max_gap_ms": 4500,
+  "watch_ms": 7000,
+  "stale_timeout_ms": 10000
+}

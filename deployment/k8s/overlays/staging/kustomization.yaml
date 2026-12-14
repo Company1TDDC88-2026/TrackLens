@@ -1,0 +1,37 @@
+# Staging, the only environment (#316): every main pipeline deploys here. It
+# never connects to the camera (scripts/deploy.sh refuses capture and the
+# buffer).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# scripts/deploy.sh gives every object staging's name prefix and label (#202).
+# The host is one DNS label, so a wildcard certificate fits.
+namespace: tddc88-2026-company1
+
+resources:
+  - ../../base
+
+patches:
+  - target:
+      kind: Ingress
+      name: app
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: tddc88-company1-ht26-staging.kubernetes-public.it.liu.se
+      - op: replace
+        path: /spec/tls/0/hosts/0
+        value: tddc88-company1-ht26-staging.kubernetes-public.it.liu.se
+  - patch: |-
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata:
+        name: app
+      spec:
+        template:
+          spec:
+            containers:
+              - name: api
+                env:
+                  - name: TESTING_PAGE_ENABLED
+                    value: "1"

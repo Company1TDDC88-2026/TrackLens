@@ -1,0 +1,279 @@
+{
+  "_comment": "Synthetic frame sequences for the Overcrowding tests of #838-#845 (test issues #892-#899). All ids are fictional (R3, #467). t is seconds after origin; at is an absolute UTC time. A step is a frame ({t|at, camera, people | detections | count, ended}), a fill (one frame per interval from 'from', with 'value' x 'times' or 'values' people), {reset: camera} or {configure: changes to settings}. people are Human detections of named tracks; count gives that many generated Human tracks. camera defaults to a. The origin is 10:00 in Europe/Stockholm. event (#846, test issue #960) is a decided event of #844 for overcrowding_event, with named people, and the schema_version and two config_versions to pass with it; the sequence published is written to the frame buffer for the level 2 test. The restart_ sequences (#847, test issue #961) are written to the frame buffer in batches, a sequence and its _after (restart_one_high is followed by restart_one_high_after, or by restart_crash_step and restart_crash_after), with a restart of the frame rules process between them. baseline_copy (#841) fills hour 10 to min_samples and adds one sample in hour 11, for the baseline copy for readers.",
+  "settings": {
+    "interval_seconds": 10,
+    "percentile": 95,
+    "min_samples": 30,
+    "timezone": "Europe/Stockholm"
+  },
+  "origin": "2026-11-10T09:00:00.000000Z",
+  "image": {"width": 1920, "height": 1080},
+  "cameras": {"a": 21, "b": 22},
+  "tracks": {
+    "p1": "00000000-0000-4000-8000-00000000c201",
+    "p2": "00000000-0000-4000-8000-00000000c202",
+    "p3": "00000000-0000-4000-8000-00000000c203",
+    "q1": "00000000-0000-4000-8000-00000000c211",
+    "q2": "00000000-0000-4000-8000-00000000c212",
+    "v1": "00000000-0000-4000-8000-00000000c221",
+    "u1": "00000000-0000-4000-8000-00000000c231"
+  },
+  "boxes": {
+    "p1": {"left": 0.25, "top": 0.5, "right": 0.375, "bottom": 0.875},
+    "p2": {"left": 0.125, "top": 0.25, "right": 0.25, "bottom": 0.625},
+    "p3": {"left": 0.5, "top": 0.375, "right": 0.625, "bottom": 0.75},
+    "q1": {"left": 0.0, "top": 0.0, "right": 0.125, "bottom": 0.5},
+    "q2": {"left": 0.75, "top": 0.5, "right": 0.875, "bottom": 1.0},
+    "v1": {"left": 0.5, "top": 0.5, "right": 1.0, "bottom": 0.75},
+    "u1": {"left": 0.0, "top": 0.75, "right": 0.125, "bottom": 1.0},
+    "generated": {"left": 0.125, "top": 0.125, "right": 0.25, "bottom": 0.5}
+  },
+  "sequences": {
+    "two_frames_one_interval": [
+      {"t": 0, "people": ["p1"]},
+      {"t": 4, "people": ["p1", "p2"]}
+    ],
+    "frame_on_boundary": [
+      {"t": 0, "people": ["p1"]},
+      {"t": 9.999999, "people": ["p1", "p2", "p3"]},
+      {"t": 10, "people": ["p1", "p2"]}
+    ],
+    "empty_frame_observation": [
+      {"t": 0, "detections": []},
+      {"t": 5, "people": ["p1"]}
+    ],
+    "two_cameras": [
+      {"t": 0, "camera": "a", "people": ["p1"]},
+      {"t": 3, "camera": "b", "people": ["q1", "q2"]},
+      {"t": 6, "camera": "a", "people": ["p1", "p2"]},
+      {"t": 12, "camera": "b", "people": ["q1"]},
+      {"t": 12, "camera": "a", "detections": []}
+    ],
+    "count_human_now": [
+      {"t": 0, "detections": [["p1", "Human"]]}
+    ],
+    "count_human_earlier": [
+      {"t": 0, "detections": [["p1", "Human"]]},
+      {"t": 10, "detections": [["p1", null]]}
+    ],
+    "count_never_human": [
+      {"t": 0, "detections": [["v1", "Vehicle"], ["u1", null]]}
+    ],
+    "count_duplicate_id": [
+      {"t": 0, "detections": [["p1", "Human"], ["p1", "Human"]]}
+    ],
+    "count_empty_frame": [
+      {"t": 0, "detections": []}
+    ],
+    "human_seen_between_observations": [
+      {"t": 0, "detections": [["p1", null]]},
+      {"t": 4, "detections": [["p1", "Human"]]},
+      {"t": 10, "detections": [["p1", null]]}
+    ],
+    "ended_track_forgotten": [
+      {"t": 0, "detections": [["p1", "Human"]]},
+      {"t": 4, "detections": [], "ended": ["p1"]},
+      {"t": 10, "detections": [["p1", null]]}
+    ],
+    "memory_per_camera_and_reset": [
+      {"t": 0, "camera": "a", "detections": [["p1", "Human"]]},
+      {"t": 0, "camera": "b", "detections": [["p1", null]]},
+      {"reset": "a"},
+      {"t": 10, "camera": "a", "detections": [["p1", null]]}
+    ],
+    "ids_and_boxes": [
+      {"t": 0, "detections": [["p2", "Human"]]},
+      {"t": 10, "detections": [["p3", "Human"], ["p1", "Human"], ["v1", "Vehicle"], ["p2", null]]}
+    ],
+    "missing_interval": [
+      {"t": 0, "people": ["p1"]},
+      {"t": 20, "people": ["p1", "p2"]}
+    ],
+    "frame_next_to_gap": [
+      {"t": 0, "people": ["p1"]},
+      {"t": 8, "people": ["p1"]},
+      {"t": 14, "people": ["p1", "p2"]},
+      {"t": 20, "people": ["p1"]}
+    ],
+    "zero_counts": [
+      {"t": 0, "detections": []},
+      {"t": 10, "detections": []}
+    ],
+    "across_midnight": [
+      {"at": "2026-11-10T22:59:50.000000Z", "people": ["p1"]},
+      {"at": "2026-11-10T23:00:00.000000Z", "people": ["p1"]}
+    ],
+    "dst_autumn": [
+      {"at": "2026-10-25T00:59:50.000000Z", "people": ["p1"]},
+      {"at": "2026-10-25T01:00:00.000000Z", "people": ["p1"]},
+      {"at": "2026-10-25T01:59:50.000000Z", "people": ["p1"]},
+      {"at": "2026-10-25T02:00:00.000000Z", "people": ["p1"]}
+    ],
+    "dst_spring": [
+      {"at": "2026-03-29T00:59:50.000000Z", "people": ["p1"]},
+      {"at": "2026-03-29T01:00:00.000000Z", "people": ["p1"]}
+    ],
+    "learn_some": [
+      {"t": 0, "people": ["p1"]},
+      {"t": 10, "people": ["p1", "p2"]}
+    ],
+    "below_min_samples": [
+      {"fill": {"from": 0, "value": 1, "times": 29}},
+      {"t": 290, "count": 9},
+      {"t": 300, "count": 9}
+    ],
+    "at_min_samples": [
+      {"fill": {"from": 0, "value": 1, "times": 30}},
+      {"t": 300, "count": 2},
+      {"t": 310, "count": 1}
+    ],
+    "not_ready_between_highs": [
+      {"fill": {"at": "2026-11-09T10:00:00.000000Z", "value": 1, "times": 29}},
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 3590, "count": 3},
+      {"t": 3600, "count": 3},
+      {"t": 3610, "count": 3}
+    ],
+    "threshold_equal_and_above": [
+      {"fill": {"from": 0, "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]}},
+      {"t": 300, "count": 28},
+      {"t": 310, "count": 29}
+    ],
+    "threshold_before_adding": [
+      {"fill": {"from": 0, "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10]}},
+      {"t": 300, "count": 1}
+    ],
+    "high_high": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 1000, "count": 3},
+      {"t": 1010, "count": 4}
+    ],
+    "high_low_high": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 1000, "count": 3},
+      {"t": 1010, "count": 1},
+      {"t": 1020, "count": 3}
+    ],
+    "high_missing_high": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 1000, "count": 3},
+      {"t": 1020, "count": 3}
+    ],
+    "high_x3": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 1000, "count": 3},
+      {"t": 1010, "count": 3},
+      {"t": 1020, "count": 3}
+    ],
+    "high_x5": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 1000, "count": 3},
+      {"t": 1010, "count": 3},
+      {"t": 1020, "count": 3},
+      {"t": 1030, "count": 3},
+      {"t": 1040, "count": 3}
+    ],
+    "high_high_low_high_high": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 1000, "count": 3},
+      {"t": 1010, "count": 3},
+      {"t": 1020, "count": 1},
+      {"t": 1030, "count": 3},
+      {"t": 1040, "count": 3}
+    ],
+    "high_high_missing_high_high": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 1000, "count": 3},
+      {"t": 1010, "count": 3},
+      {"t": 1030, "count": 3},
+      {"t": 1040, "count": 3}
+    ],
+    "not_ready_keeps_event": [
+      {"fill": {"at": "2026-11-09T10:00:00.000000Z", "value": 1, "times": 29}},
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 3580, "count": 3},
+      {"t": 3590, "count": 3},
+      {"t": 3600, "count": 1},
+      {"t": 3610, "count": 3},
+      {"t": 3620, "count": 3}
+    ],
+    "reset_ends_event": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 1000, "count": 3},
+      {"t": 1010, "count": 3},
+      {"t": 1020, "count": 3},
+      {"reset": "a"},
+      {"t": 1030, "count": 3},
+      {"t": 1040, "count": 3}
+    ],
+    "published": [
+      {"fill": {"from": 0, "value": 1, "times": 30}},
+      {"t": 300, "people": ["p1", "p2", "p3"]},
+      {"t": 310, "people": ["p1", "p2", "p3"]},
+      {"t": 320, "detections": []}
+    ],
+    "restart_active": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 1000, "count": 3},
+      {"t": 1010, "count": 3},
+      {"t": 1020, "count": 3}
+    ],
+    "restart_active_after": [
+      {"t": 1040, "count": 3},
+      {"t": 1050, "count": 3},
+      {"t": 1060, "count": 1},
+      {"t": 1070, "count": 9},
+      {"t": 1080, "count": 9},
+      {"t": 1090, "count": 1}
+    ],
+    "restart_one_high": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 1000, "count": 3}
+    ],
+    "restart_one_high_after": [
+      {"t": 1010, "count": 3},
+      {"t": 1020, "count": 1}
+    ],
+    "restart_memory": [
+      {"fill": {"from": 0, "value": 1, "times": 100}},
+      {"t": 995, "people": ["p1", "p2", "p3"]}
+    ],
+    "restart_memory_after": [
+      {"t": 1000, "detections": [["p1", null], ["p2", null], ["p3", null]]},
+      {"t": 1010, "detections": [["p1", null], ["p2", null], ["p3", null]]},
+      {"t": 1020, "detections": []}
+    ],
+    "restart_crash_step": [
+      {"t": 1010, "count": 3},
+      {"t": 1020, "count": 3},
+      {"t": 1030, "count": 1}
+    ],
+    "restart_crash_after": [
+      {"t": 1040, "count": 9},
+      {"t": 1050, "count": 9},
+      {"t": 1060, "count": 1}
+    ],
+    "baseline_copy": [
+      {"fill": {"from": 0, "value": 2, "times": 30}},
+      {"t": 3600, "people": ["p1"]}
+    ],
+    "switch_again": [
+      {"t": 1100, "count": 1},
+      {"t": 1110, "count": 9},
+      {"t": 1120, "count": 9},
+      {"t": 1130, "count": 1}
+    ]
+  },
+  "event": {
+    "decision": {
+      "camera": "a",
+      "t": 1000,
+      "count": 3,
+      "threshold": 1,
+      "people": ["p1", "p2", "p3"],
+      "baseline_id": "0c2e0c2e0c2e0c2e"
+    },
+    "schema_version": 1,
+    "config_versions": ["a1b2c3d4e5f60718", "8f7e6d5c4b3a2910"]
+  }
+}

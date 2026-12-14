@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+[ "${PANDOC_FAIL:-0}" = 0 ] || exit 17
+inputs=$(mktemp)
+trap 'rm -f "$inputs"' EXIT
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -o) shift; output=$1 ;;
+    *.md) cat "$1" >> "$inputs" ;;
+  esac
+  shift
+done
+cp "$inputs" "$output"

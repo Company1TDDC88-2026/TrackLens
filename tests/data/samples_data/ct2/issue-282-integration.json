@@ -1,0 +1,135 @@
+{
+  "initial_configurations": {
+    "1": {
+      "wrong_direction": {
+        "grid_resolution": {
+          "rows": 3,
+          "columns": 4
+        },
+        "source_cells": [
+          {
+            "row": 1,
+            "column": 0
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 3
+          }
+        ]
+      },
+      "forbidden_zone": {
+        "grid_resolution": {
+          "rows": 2,
+          "columns": 4
+        },
+        "forbidden_cells": [
+          {
+            "row": 1,
+            "column": 3
+          }
+        ]
+      },
+      "long_dwell": {
+        "max_seconds": 10
+      }
+    },
+    "2": {
+      "wrong_direction": {
+        "grid_resolution": {
+          "rows": 2,
+          "columns": 2
+        },
+        "source_cells": [
+          {
+            "row": 0,
+            "column": 1
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 0,
+            "column": 0
+          }
+        ]
+      },
+      "forbidden_zone": {
+        "grid_resolution": {
+          "rows": 4,
+          "columns": 4
+        },
+        "forbidden_cells": [
+          {
+            "row": 0,
+            "column": 0
+          },
+          {
+            "row": 0,
+            "column": 1
+          }
+        ]
+      },
+      "long_dwell": {
+        "max_seconds": 20
+      }
+    }
+  },
+  "record": {
+    "record_type": "track_completed",
+    "schema_version": 1,
+    "record_id": "d04afbbf2b29c165",
+    "camera_id": 1,
+    "published_at": "2026-10-14T09:00:10.250000Z",
+    "source_topic": "com.axis.scene.object_track.v1",
+    "raw_ref": "fictional-adr16.jsonl:1",
+    "payload": {
+      "track_id": "00000000-0000-4000-8000-000000002820",
+      "class_type": "Human",
+      "start_time": "2026-10-14T09:00:00.000000Z",
+      "end_time": "2026-10-14T09:00:10.250000Z",
+      "duration_s": 10.3,
+      "path": [
+        {
+          "t": "2026-10-14T09:00:00.000000Z",
+          "box": {
+            "left": 0.05,
+            "top": 0.5499999999999999,
+            "right": 0.15000000000000002,
+            "bottom": 0.65
+          }
+        },
+        {
+          "t": "2026-10-14T09:00:09.500000Z",
+          "box": {
+            "left": 0.45,
+            "top": 0.5499999999999999,
+            "right": 0.55,
+            "bottom": 0.65
+          }
+        },
+        {
+          "t": "2026-10-14T09:00:10.250000Z",
+          "box": {
+            "left": 0.85,
+            "top": 0.5499999999999999,
+            "right": 0.9500000000000001,
+            "bottom": 0.65
+          }
+        }
+      ]
+    }
+  },
+  "initial_versions": {
+    "1": {
+      "wrong_direction": "8322acc333213cf6",
+      "forbidden_zone": "b3ad6b0df976982e",
+      "long_dwell": "e73391e03cd7514b"
+    },
+    "2": {
+      "wrong_direction": "5e70b62fc90bf70b",
+      "forbidden_zone": "505325f99a53dcf3",
+      "long_dwell": "ead3978982defcdc"
+    }
+  }
+}

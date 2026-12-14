@@ -1,0 +1,1 @@
+{"settings": {"interval_seconds": {"default": 10, "allowed": {"min": 1}},

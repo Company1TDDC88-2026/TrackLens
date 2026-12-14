@@ -1,0 +1,12 @@
+{
+  "values": {
+    "minimum_class_score": 0.65,
+    "bag_frame_count": 2,
+    "bag_window": 4,
+    "no_bag_time": 2,
+    "minimum_time_seen": 1,
+    "meeting_margin": 0.5,
+    "handover_window": 60,
+    "max_gap_seconds": 60
+  }
+}

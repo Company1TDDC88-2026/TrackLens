@@ -1,0 +1,10 @@
+{
+  "_comment": "The facts FR-195 (#737) and #919 require the High speed help texts to state, as case-insensitive regular expressions per setting; every pattern of a setting must match its help text. Used by tests/python/level2/ct5/test_ct5_high_speed_configuration.py (47-CT5-113) and tests/frontend/level2/high-speed-settings.spec.js (47-CT5-123).",
+  "facts": {
+    "rule_enabled": ["live", "confirm"],
+    "speed_limit": ["box heights per second", "height", "near|far|distance", "camera"],
+    "t_speed": ["second", "stay|held|hold|sustain"],
+    "statistical_enabled": ["completed track|track (has )?(ended|completes)|track completion"],
+    "percentile": ["percentile", "P95", "accuracy", "guarantee", "alert rate", "\\bnot\\b|neither"]
+  }
+}

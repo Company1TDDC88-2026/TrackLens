@@ -1,0 +1,55 @@
+{
+  "minimum_size": [
+    [
+      "A",
+      "B",
+      "C"
+    ]
+  ],
+  "maximal": [
+    [
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  ],
+  "separate": [
+    [
+      "A",
+      "B",
+      "C"
+    ],
+    [
+      "D",
+      "E",
+      "F"
+    ]
+  ],
+  "circle": {
+    "members": [
+      [
+        "A",
+        "B",
+        "C"
+      ]
+    ],
+    "centre": [
+      0.5,
+      0.5
+    ]
+  },
+  "evidence": {
+    "all_inside": false,
+    "all_on_boundary": false,
+    "one_outside": true,
+    "all_outside": true
+  },
+  "coincident": [
+    [
+      "A",
+      "B",
+      "C"
+    ]
+  ]
+}

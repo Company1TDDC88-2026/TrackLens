@@ -1,0 +1,273 @@
+{
+  "_comment": "Fictional events for the Events filters (#294, #268). Times are UTC; the browser runs in UTC.",
+  "now": "2026-10-07T12:00:00Z",
+  "history": [
+    {
+      "event_id": "cam1-wrong-0900",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-a",
+      "event_type": "wrong_direction",
+      "event_time": "2026-10-07T09:00:00.000000Z",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": null,
+      "detector": "rule",
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test"
+    },
+    {
+      "event_id": "cam2-wrong-1000",
+      "camera_id": 2,
+      "object_track_id": "fictional-track-b",
+      "event_type": "wrong_direction",
+      "event_time": "2026-10-07T10:00:00.000000Z",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": null,
+      "detector": "rule",
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test"
+    },
+    {
+      "event_id": "cam1-zone-1100",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-c",
+      "event_type": "forbidden_zone",
+      "event_time": "2026-10-07T11:00:00.000000Z",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": null,
+      "detector": "rule",
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test"
+    },
+    {
+      "event_id": "cam2-dwell-stat-1130",
+      "camera_id": 2,
+      "object_track_id": "fictional-track-d",
+      "event_type": "long_dwell",
+      "event_time": "2026-10-07T11:30:00.000000Z",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "duration_s": 412.6
+      },
+      "anomaly": {
+        "feature_name": "duration_s",
+        "value": 412.6,
+        "score_type": "percentile_rank",
+        "score": 0.993,
+        "threshold": 0.99,
+        "percentile_rank": 0.993,
+        "baseline_id": "0123456789abcdef",
+        "baseline_sample_count": 640,
+        "hours_pooled": [
+          10,
+          11,
+          12
+        ],
+        "fallback_applied": false,
+        "typical_duration_s": 38.0,
+        "truncated": false,
+        "reason": "Stayed 6 min 53 s. Between 10:00 and 13:00, 99.3% of 640 stays were shorter; the typical stay is 38 s."
+      },
+      "detector": "statistical",
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test"
+    },
+    {
+      "event_id": "cam2-dwell-rule-1145",
+      "camera_id": 2,
+      "object_track_id": "fictional-track-e",
+      "event_type": "long_dwell",
+      "event_time": "2026-10-07T11:45:00.000000Z",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "duration_s": 412.6,
+        "limit_s": 300
+      },
+      "anomaly": null,
+      "detector": "rule",
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test"
+    },
+    {
+      "event_id": "cam1-dwell-stat-1150",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-f",
+      "event_type": "long_dwell",
+      "event_time": "2026-10-07T11:50:00.000000Z",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "duration_s": 412.6
+      },
+      "anomaly": {
+        "feature_name": "duration_s",
+        "value": 412.6,
+        "score_type": "percentile_rank",
+        "score": 0.993,
+        "threshold": 0.99,
+        "percentile_rank": 0.993,
+        "baseline_id": "0123456789abcdef",
+        "baseline_sample_count": 640,
+        "hours_pooled": [
+          10,
+          11,
+          12
+        ],
+        "fallback_applied": false,
+        "typical_duration_s": 38.0,
+        "truncated": false,
+        "reason": "Stayed 6 min 53 s. Between 10:00 and 13:00, 99.3% of 640 stays were shorter; the typical stay is 38 s."
+      },
+      "detector": "statistical",
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test"
+    }
+  ],
+  "arrivals": {
+    "matching": {
+      "event_id": "cam1-wrong-1155",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-g",
+      "event_type": "wrong_direction",
+      "event_time": "2026-10-07T11:55:00.000000Z",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": null,
+      "detector": "rule",
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test"
+    },
+    "other": {
+      "event_id": "cam2-zone-1156",
+      "camera_id": 2,
+      "object_track_id": "fictional-track-h",
+      "event_type": "forbidden_zone",
+      "event_time": "2026-10-07T11:56:00.000000Z",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": null,
+      "detector": "rule",
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test"
+    }
+  },
+  "interval": {
+    "from": "2026-10-07T09:30",
+    "to": "2026-10-07T11:30",
+    "start": "2026-10-07T09:30:00Z",
+    "end": "2026-10-07T11:30:00Z"
+  }
+}

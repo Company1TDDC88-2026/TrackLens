@@ -1,0 +1,123 @@
+{
+  "speed_unit": "box heights per second",
+  "segments": {
+    "horizontal": 0.10000000000000003,
+    "vertical_landscape": 0.05625000000000002,
+    "vertical_same_ratio": 0.056250000000000015,
+    "vertical_portrait": 0.17777777777777784,
+    "vertical_square": 0.10000000000000003,
+    "diagonal_landscape": 0.10816653826391973
+  },
+  "centres": {
+    "growing_around_same_centre": 0.0,
+    "one_edge_moves": 0.1
+  },
+  "uneven": {
+    "segment_speeds": [
+      0.3,
+      0.2,
+      0.25
+    ],
+    "speed": 3.5555555555555554,
+    "window_start_offset": 0.4
+  },
+  "exact": {
+    "speed": 1.4222222222222223,
+    "window_start_offset": 0
+  },
+  "highest": {
+    "speed": 0.8888888888888888,
+    "window_start_offset": 3
+  },
+  "ties": {
+    "speed": 0.4444444444444444,
+    "window_start_offset": 1
+  },
+  "valid_track": {
+    "speed": 1.7777777777777777,
+    "window_start_offset": 0
+  },
+  "non_increasing": {
+    "repeated_time": {
+      "speed": 1.4222222222222223,
+      "window_start_offset": 1
+    },
+    "step_back": {
+      "speed": 1.4222222222222223,
+      "window_start_offset": 0.5
+    },
+    "short_portions": null
+  },
+  "gap": {
+    "allowed": {
+      "segment_speed": 0.015625,
+      "speed": 0.2222222222222222,
+      "window_start_offset": 0
+    },
+    "too_long": null
+  },
+  "bridging": {
+    "fast_halves": null,
+    "slow_tail": {
+      "speed": 0.4444444444444444,
+      "window_start_offset": 5
+    }
+  },
+  "classes": {
+    "a": "Human",
+    "a_offsets": [
+      1,
+      2,
+      3
+    ],
+    "b": "Vehicle",
+    "b_offsets": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "isolation": [
+    {
+      "camera_id": 1,
+      "track": "x",
+      "class_type": "Human",
+      "offsets": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "camera_id": 1,
+      "track": "y",
+      "class_type": "Human",
+      "offsets": [
+        0,
+        2
+      ]
+    },
+    {
+      "camera_id": 2,
+      "track": "x",
+      "class_type": "Vehicle",
+      "offsets": [
+        1,
+        3
+      ]
+    }
+  ],
+  "hour": {
+    "speed": 1.4222222222222223,
+    "window_start": "2026-11-10T10:00:01+00:00",
+    "hours": {
+      "Europe/Stockholm": 11,
+      "UTC": 10
+    }
+  },
+  "equivalent": {
+    "speed": 1.4222222222222223,
+    "window_start_offset": 1
+  }
+}

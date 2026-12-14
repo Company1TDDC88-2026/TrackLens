@@ -1,0 +1,13 @@
+{
+  "_comment": "#1146 (FR-260): PUT /cameras/{id}/rules/overcrowding bodies. Only enabled is saved; the detector settings stay in config/defaults/overcrowding.json.",
+  "camera_id": 1,
+  "other_camera_id": 2,
+  "enable": {"enabled": true},
+  "disable": {"enabled": false},
+  "invalid": [
+    {"name": "not-a-boolean", "body": {"enabled": "yes"}, "field": "enabled"},
+    {"name": "missing-enabled", "body": {}, "field": "enabled"},
+    {"name": "detector-setting", "body": {"enabled": true, "percentile": 90}, "field": "percentile"}
+  ],
+  "stale_version": "0000000000000000"
+}

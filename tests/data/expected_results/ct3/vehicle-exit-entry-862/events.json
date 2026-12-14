@@ -1,0 +1,620 @@
+{
+  "case-09-first-qualified-human": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:04.000000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "case-10-person-class-drops-and-returns": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:06.500000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.52,
+          "top": 0.38,
+          "right": 0.56,
+          "bottom": 0.48
+        }
+      }
+    ]
+  ],
+  "case-11-person-score-below": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "case-11-person-score-equal": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:03.250000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.500000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "case-11-person-score-above": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:03.250000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.500000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "case-11-vehicle-score-below": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "case-11-vehicle-score-equal": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:03.250000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.500000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "case-11-vehicle-score-above": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:03.250000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.500000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "vehicle-car-class-drops": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:03.250000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.83,
+          "top": 0.37,
+          "right": 0.87,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "vehicle-truck-class-drops": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:03.250000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.83,
+          "top": 0.37,
+          "right": 0.87,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "vehicle-bus-class-drops": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:03.250000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.83,
+          "top": 0.37,
+          "right": 0.87,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "configured-confidence-person-lower": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:03.250000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.500000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "configured-confidence-person-higher": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "configured-confidence-vehicle-lower": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:03.250000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.500000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "configured-confidence-vehicle-higher": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "configured-classes-car": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "configured-classes-truck": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "event_time": "2026-11-18T09:00:03.250000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ],
+  "track-ended-before-gap": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.000000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.52,
+          "top": 0.38,
+          "right": 0.56,
+          "bottom": 0.48
+        }
+      }
+    ],
+    [],
+    [],
+    []
+  ],
+  "timeout-strictly-after-two-seconds": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.000000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.52,
+          "top": 0.38,
+          "right": 0.56,
+          "bottom": 0.48
+        }
+      }
+    ],
+    []
+  ],
+  "configured-gap-short": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.000000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.52,
+          "top": 0.38,
+          "right": 0.56,
+          "bottom": 0.48
+        }
+      }
+    ],
+    [],
+    []
+  ],
+  "configured-gap-long": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.000000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.52,
+          "top": 0.38,
+          "right": 0.56,
+          "bottom": 0.48
+        }
+      }
+    ],
+    []
+  ],
+  "classless-observations-refresh-last-seen": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:06.000000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.52,
+          "top": 0.38,
+          "right": 0.56,
+          "bottom": 0.48
+        }
+      }
+    ]
+  ],
+  "camera-person-latch-does-not-leak": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.000000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.52,
+          "top": 0.38,
+          "right": 0.56,
+          "bottom": 0.48
+        }
+      }
+    ]
+  ],
+  "camera-vehicle-latch-does-not-leak": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.000000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.52,
+          "top": 0.38,
+          "right": 0.56,
+          "bottom": 0.48
+        }
+      }
+    ]
+  ],
+  "camera-ends-do-not-cross": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.000000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.52,
+          "top": 0.38,
+          "right": 0.56,
+          "bottom": 0.48
+        }
+      }
+    ],
+    [],
+    [
+      {
+        "camera_id": 2,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T09:00:04.500000Z",
+        "object_track_id": "00000000-0862-4000-8000-000000000002",
+        "bounding_box": {
+          "left": 0.53,
+          "top": 0.37,
+          "right": 0.57,
+          "bottom": 0.47
+        }
+      }
+    ]
+  ]
+}

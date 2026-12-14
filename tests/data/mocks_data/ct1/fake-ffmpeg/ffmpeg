@@ -1,0 +1,14 @@
+#!/bin/sh
+# Stands in for ffmpeg in the video buffer tests, see README.md.
+line=$(printf '%s\037' "$@")
+printf '%s\n' "$line" >> "$FAKE_FFMPEG_LOG"  # one write, so two starts never interleave
+if [ -n "$FAKE_FFMPEG_FAIL_HOST" ]; then
+  case "$*" in
+    *"$FAKE_FFMPEG_FAIL_HOST"*) exit 1 ;;
+  esac
+fi
+trap 'exit 0' TERM INT
+# record until stopped, or until the buffer that started it is gone
+while kill -0 "$PPID" 2>/dev/null; do
+  sleep 0.1
+done

@@ -1,0 +1,333 @@
+{
+  "_comment": "Fictional answers for the High speed editor (#919, test issue #973, W-T 47-CT5-114 to 128): GET /cameras/{id}/rules/high_speed/parameters (labels, help, defaults and ranges, a route #919 adds) and camera 1's and camera 2's saved high_speed.json as GET /cameras/{id}/rules/high_speed answers it (#917). The help texts state the facts of tests/data/expected_results/ct5/high_speed_help_facts.json.",
+  "camera_id": 1,
+  "parameters": {
+    "classes": [
+      "Vehicle",
+      "Human"
+    ],
+    "parameters": {
+      "rule_enabled": {
+        "default": false,
+        "label": "Rule detection",
+        "help": "Rule detection runs live, on frames: an alert comes as soon as the speed is confirmed, without waiting for the track to end.",
+        "editable": true
+      },
+      "speed_limit": {
+        "default": null,
+        "label": "High speed threshold",
+        "help": "The threshold in box heights per second: the distance moved divided by the height of the object's own box, so the same real speed reads the same near and far from the camera.",
+        "editable": true,
+        "min_exclusive": 0
+      },
+      "t_speed": {
+        "default": 2,
+        "label": "Confirmation time",
+        "help": "How many seconds the speed must be held above the limit, without interruption, before an alert. Shared by both methods for this class.",
+        "editable": true,
+        "min": 0.5,
+        "max": 10
+      },
+      "statistical_enabled": {
+        "default": false,
+        "label": "Statistical detection",
+        "help": "Statistical detection scores each completed track after the track has ended, against this camera's baseline for its class and hour.",
+        "editable": true
+      },
+      "percentile": {
+        "default": 95,
+        "label": "Statistical sensitivity",
+        "help": "Tracks faster than this percentile of the baseline are flagged. P95 is not detection accuracy and not a guaranteed alert rate.",
+        "editable": true,
+        "min": 90,
+        "max": 99
+      },
+      "n_min": {
+        "default": 50,
+        "label": "Minimum baseline tracks",
+        "help": "Fewer completed tracks than this in a camera/class/hour group give no statistical events yet (shown as Insufficient baseline).",
+        "editable": false,
+        "min": 10,
+        "max": 1000
+      },
+      "timezone": {
+        "default": "Europe/Stockholm",
+        "label": "Time zone",
+        "help": "Local time zone used to group completed tracks by hour of day for the statistical baseline.",
+        "editable": false
+      }
+    }
+  },
+  "changed_parameters": {
+    "classes": [
+      "Vehicle",
+      "Human"
+    ],
+    "parameters": {
+      "rule_enabled": {
+        "default": false,
+        "label": "Rule detection",
+        "help": "Rule detection runs live, on frames: an alert comes as soon as the speed is confirmed, without waiting for the track to end.",
+        "editable": true
+      },
+      "speed_limit": {
+        "default": null,
+        "label": "High speed threshold",
+        "help": "The threshold in box heights per second: the distance moved divided by the height of the object's own box, so the same real speed reads the same near and far from the camera.",
+        "editable": true,
+        "min_exclusive": 0
+      },
+      "t_speed": {
+        "default": 2,
+        "label": "Hold time",
+        "help": "Hold time: how many seconds the speed must stay above the limit before an alert (up to 8 s here).",
+        "editable": true,
+        "min": 0.5,
+        "max": 8
+      },
+      "statistical_enabled": {
+        "default": false,
+        "label": "Statistical detection",
+        "help": "Statistical detection scores each completed track after the track has ended, against this camera's baseline for its class and hour.",
+        "editable": true
+      },
+      "percentile": {
+        "default": 95,
+        "label": "Statistical sensitivity",
+        "help": "Tracks faster than this percentile of the baseline are flagged. P95 is not detection accuracy and not a guaranteed alert rate.",
+        "editable": true,
+        "min": 92,
+        "max": 99
+      },
+      "n_min": {
+        "default": 50,
+        "label": "Minimum baseline tracks",
+        "help": "Fewer completed tracks than this in a camera/class/hour group give no statistical events yet (shown as Insufficient baseline).",
+        "editable": false,
+        "min": 10,
+        "max": 1000
+      },
+      "timezone": {
+        "default": "Europe/Stockholm",
+        "label": "Time zone",
+        "help": "Local time zone used to group completed tracks by hour of day for the statistical baseline.",
+        "editable": false
+      }
+    }
+  },
+  "saved": {
+    "version": "hs-919-1",
+    "camera_id": 1,
+    "Vehicle": {
+      "rule_enabled": true,
+      "speed_limit": 0.25,
+      "t_speed": 2,
+      "statistical_enabled": false,
+      "percentile": 95
+    },
+    "Human": {
+      "rule_enabled": false,
+      "speed_limit": 0.2,
+      "t_speed": 3,
+      "statistical_enabled": true,
+      "percentile": 97
+    },
+    "n_min": 10,
+    "timezone": "UTC"
+  },
+  "camera_2": {
+    "version": "hs-919-2",
+    "camera_id": 2,
+    "Vehicle": {
+      "rule_enabled": true,
+      "speed_limit": 0.6,
+      "t_speed": 4,
+      "statistical_enabled": true,
+      "percentile": 90
+    },
+    "Human": {
+      "rule_enabled": true,
+      "speed_limit": 0.3,
+      "t_speed": 5,
+      "statistical_enabled": false,
+      "percentile": 99
+    },
+    "n_min": 20,
+    "timezone": "UTC"
+  },
+  "all_off": {
+    "version": "hs-919-off",
+    "camera_id": 1,
+    "Vehicle": {
+      "rule_enabled": false,
+      "speed_limit": 0.4,
+      "t_speed": 2,
+      "statistical_enabled": false,
+      "percentile": 95
+    },
+    "Human": {
+      "rule_enabled": false,
+      "speed_limit": 0.2,
+      "t_speed": 3,
+      "statistical_enabled": false,
+      "percentile": 95
+    },
+    "n_min": 10,
+    "timezone": "UTC"
+  },
+  "edit": {
+    "class": "Vehicle",
+    "setting": "speed_limit",
+    "value": 0.55
+  },
+  "threshold": {
+    "_comment": "#1246: the threshold is shown as saved, in box heights per second. cleared is camera 1's file as the service answers it after clearing a limit saved in image units.",
+    "loaded": "0.25",
+    "edited": "0.8",
+    "saved_limit": 0.8,
+    "hint": "At 1 box height/s, an object moves the height of its own bounding box in one second.",
+    "cleared_message": "The unit has changed to box heights/s. High speed is off until you save a new threshold.",
+    "cleared": {
+      "version": "hs-before-1246",
+      "camera_id": 1,
+      "Vehicle": {"rule_enabled": false, "speed_limit": null, "t_speed": 2, "statistical_enabled": true, "percentile": 95},
+      "Human": {"rule_enabled": false, "speed_limit": null, "t_speed": 3, "statistical_enabled": false, "percentile": 95},
+      "n_min": 10,
+      "timezone": "UTC"
+    }
+  },
+  "boundaries": [
+    {
+      "class": "Vehicle",
+      "setting": "speed_limit",
+      "value": 0.0001
+    },
+    {
+      "class": "Human",
+      "setting": "t_speed",
+      "value": 0.5
+    },
+    {
+      "class": "Vehicle",
+      "setting": "t_speed",
+      "value": 10
+    },
+    {
+      "class": "Human",
+      "setting": "percentile",
+      "value": 90
+    },
+    {
+      "class": "Vehicle",
+      "setting": "percentile",
+      "value": 99
+    }
+  ],
+  "invalid": [
+    {
+      "class": "Vehicle",
+      "setting": "speed_limit",
+      "value": "0",
+      "bounds": [
+        "0"
+      ]
+    },
+    {
+      "class": "Vehicle",
+      "setting": "speed_limit",
+      "value": "-1",
+      "bounds": [
+        "0"
+      ]
+    },
+    {
+      "class": "Human",
+      "setting": "speed_limit",
+      "value": "",
+      "bounds": [
+        "0"
+      ]
+    },
+    {
+      "class": "Vehicle",
+      "setting": "t_speed",
+      "value": "0.49",
+      "bounds": [
+        "0.5",
+        "10"
+      ]
+    },
+    {
+      "class": "Human",
+      "setting": "t_speed",
+      "value": "10.01",
+      "bounds": [
+        "0.5",
+        "10"
+      ]
+    },
+    {
+      "class": "Vehicle",
+      "setting": "percentile",
+      "value": "89.99",
+      "bounds": [
+        "90",
+        "99"
+      ]
+    },
+    {
+      "class": "Human",
+      "setting": "percentile",
+      "value": "99.01",
+      "bounds": [
+        "90",
+        "99"
+      ]
+    }
+  ],
+  "changed_checks": {
+    "blocked": [
+      [
+        "t_speed",
+        "9"
+      ],
+      [
+        "percentile",
+        "91"
+      ]
+    ],
+    "saved": [
+      [
+        "t_speed",
+        8
+      ],
+      [
+        "percentile",
+        92
+      ]
+    ]
+  },
+  "views": {
+    "rule": [
+      "rule_enabled",
+      "speed_limit",
+      "t_speed"
+    ],
+    "statistical": [
+      "statistical_enabled",
+      "percentile"
+    ]
+  },
+  "markers": {
+    "rule": "live after confirmation",
+    "statistical": "completed[- ]track processing"
+  },
+  "units": {
+    "speed_limit": "box heights/s",
+    "t_speed": "seconds"
+  },
+  "headings": {
+    "rule": "High speed configuration",
+    "statistical": "Statistical High speed configuration"
+  }
+}

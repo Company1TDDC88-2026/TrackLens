@@ -1,0 +1,148 @@
+{
+  "start": "2026-11-23T12:00:00.000000Z",
+  "image": {"width": 1920, "height": 1080},
+  "tracks": {
+    "giver": "00000000-1009-4000-8000-000000000010",
+    "receiver": "00000000-1009-4000-8000-000000000020",
+    "other_giver": "00000000-1009-4000-8000-000000000005"
+  },
+  "boxes": {
+    "giver-away": {"left": 0.15625, "top": 0.3125, "right": 0.34375, "bottom": 0.6875},
+    "receiver-away": {"left": 0.6875, "top": 0.375, "right": 0.8125, "bottom": 0.625},
+    "giver-meets": {"left": 0.34375, "top": 0.3125, "right": 0.53125, "bottom": 0.6875},
+    "receiver-meets": {"left": 0.4375, "top": 0.375, "right": 0.5625, "bottom": 0.625},
+    "receiver-fifth": {"left": 0.5, "top": 0.375, "right": 0.625, "bottom": 0.625},
+    "large": {"left": 0.25, "top": 0.25, "right": 0.5, "bottom": 0.625},
+    "right-inside": {"left": 0.58984375, "top": 0.375, "right": 0.65234375, "bottom": 0.5},
+    "right-edge": {"left": 0.59375, "top": 0.375, "right": 0.65625, "bottom": 0.5},
+    "right-outside": {"left": 0.59765625, "top": 0.375, "right": 0.66015625, "bottom": 0.5},
+    "bottom-inside": {"left": 0.34375, "top": 0.74609375, "right": 0.40625, "bottom": 0.87109375},
+    "bottom-edge": {"left": 0.34375, "top": 0.75, "right": 0.40625, "bottom": 0.875},
+    "bottom-outside": {"left": 0.34375, "top": 0.75390625, "right": 0.40625, "bottom": 0.87890625},
+    "other-away": {"left": 0.8125, "top": 0.0625, "right": 0.9375, "bottom": 0.3125},
+    "near-x": {"left": 0.46875, "top": 0.3125, "right": 0.65625, "bottom": 0.6875},
+    "farther-x": {"left": 0.53125, "top": 0.3125, "right": 0.71875, "bottom": 0.6875},
+    "farther-y": {"left": 0.40625, "top": 0.40625, "right": 0.59375, "bottom": 0.78125},
+    "near-y": {"left": 0.40625, "top": 0.34375, "right": 0.59375, "bottom": 0.71875}
+  },
+  "scenarios": {
+    "right-inside": {
+      "at": [0, 1, 2, 3, 3.9, 4, 4.2],
+      "meeting": 4,
+      "persons": {
+        "giver": {"seen": [0, 4.2], "boxes": [[0, "giver-away"], [4, "large"]], "bag_at": []},
+        "receiver": {"seen": [0, 4.2], "boxes": [[0, "receiver-away"], [4, "right-inside"]], "bag_at": []}
+      }
+    },
+    "right-edge": {
+      "at": [0, 1, 2, 3, 3.9, 4, 4.2],
+      "meeting": 4,
+      "persons": {
+        "giver": {"seen": [0, 4.2], "boxes": [[0, "giver-away"], [4, "large"]], "bag_at": []},
+        "receiver": {"seen": [0, 4.2], "boxes": [[0, "receiver-away"], [4, "right-edge"]], "bag_at": []}
+      }
+    },
+    "right-edge-swapped": {
+      "at": [0, 1, 2, 3, 3.9, 4, 4.2],
+      "meeting": 4,
+      "persons": {
+        "receiver": {"seen": [0, 4.2], "boxes": [[0, "receiver-away"], [4, "large"]], "bag_at": []},
+        "giver": {"seen": [0, 4.2], "boxes": [[0, "giver-away"], [4, "right-edge"]], "bag_at": []}
+      }
+    },
+    "right-outside": {
+      "at": [0, 1, 2, 3, 3.9, 4, 4.2],
+      "meeting": 4,
+      "persons": {
+        "giver": {"seen": [0, 4.2], "boxes": [[0, "giver-away"], [4, "large"]], "bag_at": []},
+        "receiver": {"seen": [0, 4.2], "boxes": [[0, "receiver-away"], [4, "right-outside"]], "bag_at": []}
+      }
+    },
+    "bottom-inside": {
+      "at": [0, 1, 2, 3, 3.9, 4, 4.2],
+      "meeting": 4,
+      "persons": {
+        "giver": {"seen": [0, 4.2], "boxes": [[0, "giver-away"], [4, "large"]], "bag_at": []},
+        "receiver": {"seen": [0, 4.2], "boxes": [[0, "receiver-away"], [4, "bottom-inside"]], "bag_at": []}
+      }
+    },
+    "bottom-edge": {
+      "at": [0, 1, 2, 3, 3.9, 4, 4.2],
+      "meeting": 4,
+      "persons": {
+        "giver": {"seen": [0, 4.2], "boxes": [[0, "giver-away"], [4, "large"]], "bag_at": []},
+        "receiver": {"seen": [0, 4.2], "boxes": [[0, "receiver-away"], [4, "bottom-edge"]], "bag_at": []}
+      }
+    },
+    "bottom-edge-swapped": {
+      "at": [0, 1, 2, 3, 3.9, 4, 4.2],
+      "meeting": 4,
+      "persons": {
+        "receiver": {"seen": [0, 4.2], "boxes": [[0, "receiver-away"], [4, "large"]], "bag_at": []},
+        "giver": {"seen": [0, 4.2], "boxes": [[0, "giver-away"], [4, "bottom-edge"]], "bag_at": []}
+      }
+    },
+    "bottom-outside": {
+      "at": [0, 1, 2, 3, 3.9, 4, 4.2],
+      "meeting": 4,
+      "persons": {
+        "giver": {"seen": [0, 4.2], "boxes": [[0, "giver-away"], [4, "large"]], "bag_at": []},
+        "receiver": {"seen": [0, 4.2], "boxes": [[0, "receiver-away"], [4, "bottom-outside"]], "bag_at": []}
+      }
+    },
+    "never-meet": {
+      "at": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 3.9, 4, 4.2, 4.5, 4.8, 5.1, 5.3, 5.5, 5.9, 6, 7, 8, 9, 10, 11, 12, 12.5, 12.8, 13.1, 13.5, 13.9, 14.1, 15],
+      "meeting": 4,
+      "persons": {
+        "giver": {
+          "seen": [0, 15],
+          "boxes": [[0, "giver-away"], [4, "giver-meets"], [5.3, "giver-away"]],
+          "bag_at": [2.5, 3, 3.5, 3.9, 4]
+        },
+        "receiver": {"seen": [0, 15], "boxes": [[0, "receiver-away"]], "bag_at": [4.2, 4.5, 4.8, 5.1, 5.3]}
+      }
+    },
+    "nearest": {
+      "at": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 3.9, 4, 4.2, 4.5, 4.8, 5.1, 5.3, 5.5, 5.9, 6, 7, 8, 9, 10, 11, 12, 12.5, 12.8, 13.1, 13.5, 13.9, 14.1, 15],
+      "meeting": 4,
+      "persons": {
+        "giver": {
+          "seen": [0, 15],
+          "boxes": [[0, "giver-away"], [4, "near-x"], [4.2, "farther-x"], [5.3, "giver-away"]],
+          "bag_at": [2.5, 3, 3.5, 3.9, 4]
+        },
+        "receiver": {
+          "seen": [0, 15],
+          "boxes": [[0, "receiver-away"], [4, "receiver-meets"], [5.3, "receiver-fifth"]],
+          "bag_at": [4.2, 4.5, 4.8, 5.1, 5.3]
+        },
+        "other_giver": {
+          "seen": [0, 15],
+          "boxes": [[0, "other-away"], [4.2, "farther-y"], [4.5, "near-y"], [5.3, "other-away"]],
+          "bag_at": [2.5, 3, 3.5, 3.9, 4]
+        }
+      }
+    },
+    "tie": {
+      "at": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 3.9, 4, 4.2, 4.5, 4.8, 5.1, 5.3, 5.5, 5.9, 6, 7, 8, 9, 10, 11, 12, 12.5, 12.8, 13.1, 13.5, 13.9, 14.1, 15],
+      "meeting": 4,
+      "persons": {
+        "giver": {
+          "seen": [0, 15],
+          "boxes": [[0, "giver-away"], [4, "giver-meets"], [5.3, "giver-away"]],
+          "bag_at": [2.5, 3, 3.5, 3.9, 4]
+        },
+        "receiver": {
+          "seen": [0, 15],
+          "boxes": [[0, "receiver-away"], [4, "receiver-meets"], [5.3, "receiver-fifth"]],
+          "bag_at": [4.2, 4.5, 4.8, 5.1, 5.3]
+        },
+        "other_giver": {
+          "seen": [0, 15],
+          "boxes": [[0, "other-away"], [4, "near-x"], [5.3, "other-away"]],
+          "bag_at": [2.5, 3, 3.5, 3.9, 4]
+        }
+      }
+    }
+  }
+}

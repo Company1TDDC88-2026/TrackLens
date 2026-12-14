@@ -1,0 +1,1 @@
+{"record_type": "rejection", "schema_version": 1, "camera_id": 3, "host": "camera-3.example.invalid", "published_at": "2026-10-01T08:10:00.000000Z", "reason": "box_out_of_range", "source": "fictional:1"}

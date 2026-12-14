@@ -1,0 +1,38 @@
+{
+  "_comment": "Fictional cameras for the FR-085 insufficient-baseline warning (#518, W-T 46-371-377). Each entry gives the camera's n_min and, per detector, whether it is enabled and its baseline's sample count n (null: no baseline). tests/frontend/level2/statistics.spec.js builds both GET /cameras/{id}/statistics and GET /cameras/{id}/baselines (#527) from the same entry, so the two answers always agree.",
+  "camera_1": {
+    "n_min": 50,
+    "direction": { "enabled": true, "n": 38 },
+    "dwell": { "enabled": true, "n": 120 }
+  },
+  "camera_2": {
+    "n_min": 80,
+    "direction": { "enabled": true, "n": 80 },
+    "dwell": { "enabled": true, "n": 70 }
+  },
+  "both_below": {
+    "n_min": 50,
+    "direction": { "enabled": true, "n": 38 },
+    "dwell": { "enabled": true, "n": 20 }
+  },
+  "direction_above": {
+    "n_min": 50,
+    "direction": { "enabled": true, "n": 51 },
+    "dwell": { "enabled": true, "n": 20 }
+  },
+  "dwell_equal": {
+    "n_min": 50,
+    "direction": { "enabled": true, "n": 38 },
+    "dwell": { "enabled": true, "n": 50 }
+  },
+  "no_dwell_baseline": {
+    "n_min": 50,
+    "direction": { "enabled": true, "n": 38 },
+    "dwell": { "enabled": true, "n": null }
+  },
+  "dwell_off": {
+    "n_min": 50,
+    "direction": { "enabled": true, "n": 38 },
+    "dwell": { "enabled": false, "n": 10 }
+  }
+}

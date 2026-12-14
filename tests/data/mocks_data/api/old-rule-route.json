@@ -1,0 +1,8 @@
+{
+  "camera_id": 7,
+  "rule": {
+    "grid_resolution": {"rows": 6, "columns": 8},
+    "source_cells": [{"row": 2, "column": 3}],
+    "destination_cells": [{"row": 4, "column": 6}]
+  }
+}

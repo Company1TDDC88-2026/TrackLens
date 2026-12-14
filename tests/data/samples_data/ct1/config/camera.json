@@ -1,0 +1,22 @@
+{
+  "version": "cfg-test-1",
+  "camera_id": 7,
+  "host": "mock-camera.invalid",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.frame.v1",
+    "com.axis.scene.object_track.v1"
+  ],
+  "zones": [
+    {
+      "zone_id": "whole_frame",
+      "polygon": [[0, 0], [1, 0], [1, 1], [0, 1]],
+      "intended_direction_degrees": 135,
+      "direction_tolerance_degrees": 45
+    }
+  ],
+  "thresholds": {
+    "min_track_duration_s": 1.0,
+    "wrong_way_min_distance": 0.1
+  }
+}

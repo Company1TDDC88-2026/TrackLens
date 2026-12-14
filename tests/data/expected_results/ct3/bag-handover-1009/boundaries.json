@@ -1,0 +1,41 @@
+{
+  "latch": [
+    [0, "is_person", false],
+    [0.5, "is_person", true],
+    [4.5, "ended", false],
+    [4.6, "ended", true]
+  ],
+  "possession": [[2, "has_bag", false], [2.1, "has_bag", true]],
+  "possession-outside": [[2, "has_bag", false], [2.1, "has_bag", false]],
+  "giver-gap": [[3, "ended", false], [3.1, "ended", true]],
+  "receiver-two-seconds": [[5.3, "pending", "gained", 4.2]],
+  "receiver-one-second": [[5.3, "pending", "gained", 4.2]],
+  "receiver-under-one-second": [[14.1, "lost", "none", null]],
+  "receiver-already-carrying": [[14.1, "lost", "none", null]],
+  "handover": [
+    [4.2, "pending", "pending", null],
+    [5.3, "pending", "gained", 4.2],
+    [5.9, "pending", "gained", 4.2],
+    [6, "lost", "gained", 4.2]
+  ],
+  "giver-leaves": [
+    [5.3, "pending", "gained", 4.2],
+    [5.5, "lost", "gained", 4.2]
+  ],
+  "giver-leaves-early": [[14.1, "none", "gained", 4.2]],
+  "occlusion": [
+    [5.1, "pending", "pending", null],
+    [5.5, "pending", "gained", 4.2],
+    [14.1, "none", "gained", 4.2]
+  ],
+  "neither-carries": [
+    [4.2, "pending", "pending", null],
+    [13.9, "pending", "pending", null],
+    [14.1, "none", "none", null]
+  ],
+  "window-inside": [
+    [13.5, "lost", "pending", null],
+    [13.9, "lost", "gained", 12.5]
+  ],
+  "window-outside": [[14.1, "lost", "none", null]]
+}

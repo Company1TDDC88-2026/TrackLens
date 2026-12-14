@@ -1,0 +1,12 @@
+{
+  "overlapping_maximal_groups": {
+    "r_gather": 0.125,
+    "n_min_group": 3,
+    "positions": {
+      "D": [0.625, 0.5],
+      "B": [0.375, 0.5],
+      "A": [0.25, 0.5],
+      "C": [0.5, 0.5]
+    }
+  }
+}

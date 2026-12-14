@@ -1,0 +1,170 @@
+{
+  "_comment": "Fictional Camera obstruction settings for #1170 (test issue #1186, W-T 48-CT5-93 to 104). configuration is a valid saved body with the keys of #1169's tests; baseline_reset is #1169's Reset baseline and stays null here. The valid and invalid values follow tests/data/expected_results/ct5/obstruction_defaults.json. above_cap pairs are each valid alone but window_seconds × k_windows is over 540 s; at_cap is exactly 540 s.",
+  "camera": 7,
+  "other_camera": 9,
+  "namespace": "obstruction-test",
+  "configuration": {
+    "enabled": true,
+    "window_seconds": 60,
+    "k_windows": 3,
+    "a_min": 1,
+    "lower_percentile": 10,
+    "n_min_baseline": 30,
+    "timezone": "Europe/Stockholm",
+    "baseline_reset": null
+  },
+  "valid_values": {
+    "enabled": [
+      false,
+      true
+    ],
+    "window_seconds": [
+      10,
+      60,
+      180
+    ],
+    "k_windows": [
+      1,
+      3,
+      9
+    ],
+    "a_min": [
+      1,
+      2.5,
+      100
+    ],
+    "lower_percentile": [
+      5,
+      12.5,
+      25
+    ],
+    "n_min_baseline": [
+      10,
+      30,
+      1000
+    ],
+    "timezone": [
+      "Europe/Stockholm",
+      "UTC",
+      "America/New_York"
+    ]
+  },
+  "at_cap": [
+    {
+      "window_seconds": 180,
+      "k_windows": 3
+    },
+    {
+      "window_seconds": 60,
+      "k_windows": 9
+    },
+    {
+      "window_seconds": 54,
+      "k_windows": 10
+    }
+  ],
+  "above_cap": [
+    {
+      "window_seconds": 60,
+      "k_windows": 10
+    },
+    {
+      "window_seconds": 180,
+      "k_windows": 4
+    },
+    {
+      "window_seconds": 55,
+      "k_windows": 10
+    }
+  ],
+  "cap_field": "k_windows",
+  "invalid_values": {
+    "enabled": [
+      0,
+      1,
+      "true",
+      null
+    ],
+    "window_seconds": [
+      9,
+      181,
+      60.5,
+      true,
+      "60",
+      null
+    ],
+    "k_windows": [
+      0,
+      11,
+      2.5,
+      true,
+      "3",
+      null
+    ],
+    "a_min": [
+      0,
+      0.99,
+      100.01,
+      true,
+      "1",
+      null
+    ],
+    "lower_percentile": [
+      4.99,
+      25.01,
+      0,
+      true,
+      "10",
+      null
+    ],
+    "n_min_baseline": [
+      9,
+      1001,
+      30.5,
+      true,
+      "30",
+      null
+    ],
+    "timezone": [
+      "Mars/Olympus_Mons",
+      "",
+      "../UTC",
+      true,
+      1,
+      null
+    ]
+  },
+  "nonfinite_values": [
+    "nan",
+    "inf",
+    "-inf"
+  ],
+  "numeric_settings": [
+    "window_seconds",
+    "k_windows",
+    "a_min",
+    "lower_percentile",
+    "n_min_baseline"
+  ],
+  "unknown_field": {
+    "speed_limit": 0.4
+  },
+  "change": {
+    "window_seconds": 30,
+    "k_windows": 5,
+    "a_min": 2
+  },
+  "other_configuration": {
+    "enabled": true
+  },
+  "changed_defaults": {
+    "window_seconds": {
+      "default": 30,
+      "allowed": {
+        "min": 30,
+        "max": 45
+      }
+    }
+  },
+  "other_type": "vehicle_exit_entry"
+}

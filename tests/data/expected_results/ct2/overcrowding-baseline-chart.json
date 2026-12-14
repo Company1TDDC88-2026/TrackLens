@@ -1,0 +1,46 @@
+{
+  "_comment": "#1229 (test issue #1230): GET /cameras/1/baselines/overcrowding/distribution?hour= for the learn batch of tests/data/samples_data/ct2/overcrowding-baseline/cases.json, worked out by hand. n_min and percentile are min_samples and percentile of config/defaults/overcrowding.json. Hour 10: 40 samples, the sample at rank ceil(95 * 40 / 100) = 38 is 4, so 5, 6 and 7 are flagged and 4 is not (FR-257); 6 has no samples and is still a bin. Hour 9: 3 samples, below 30 (FR-256), so threshold and every flagged are null. baseline_id is not listed: it is the status entry's.",
+  "status": {
+    "feature": "overcrowding",
+    "source": "learned",
+    "timezone": "Europe/Stockholm",
+    "n_min": 30,
+    "counts_by_hour": [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "at_now": {"hour": 10, "n": 40, "active": true},
+    "at_earlier_now": {"hour": 9, "n": 3, "active": false}
+  },
+  "distribution": {
+    "10": {
+      "hour": 10,
+      "n": 40,
+      "n_min": 30,
+      "active": true,
+      "percentile": 95,
+      "threshold": 4,
+      "bins": [
+        {"people": 0, "count": 8, "flagged": false},
+        {"people": 1, "count": 12, "flagged": false},
+        {"people": 2, "count": 10, "flagged": false},
+        {"people": 3, "count": 6, "flagged": false},
+        {"people": 4, "count": 2, "flagged": false},
+        {"people": 5, "count": 1, "flagged": true},
+        {"people": 6, "count": 0, "flagged": true},
+        {"people": 7, "count": 1, "flagged": true}
+      ]
+    },
+    "9": {
+      "hour": 9,
+      "n": 3,
+      "n_min": 30,
+      "active": false,
+      "percentile": 95,
+      "threshold": null,
+      "bins": [
+        {"people": 0, "count": 1, "flagged": null},
+        {"people": 1, "count": 0, "flagged": null},
+        {"people": 2, "count": 1, "flagged": null},
+        {"people": 3, "count": 1, "flagged": null}
+      ]
+    }
+  }
+}

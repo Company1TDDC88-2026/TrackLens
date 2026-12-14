@@ -1,0 +1,1711 @@
+{
+  "groups": {
+    "edge_exit": [
+      "exit-left-inside",
+      "exit-right-inside",
+      "exit-top-inside",
+      "exit-bottom-inside"
+    ],
+    "configured_margin": [
+      "margin-exit-lowered",
+      "margin-exit-raised-reject",
+      "margin-exit-raised-accept",
+      "margin-exit-zero",
+      "margin-entry-lowered",
+      "margin-entry-raised-reject",
+      "margin-entry-raised-accept",
+      "margin-entry-zero",
+      "margin-second-lowered",
+      "margin-second-raised-reject",
+      "margin-second-raised-accept",
+      "margin-second-zero"
+    ],
+    "edge_entry": [
+      "entry-left-inside",
+      "entry-right-inside",
+      "entry-top-inside",
+      "entry-bottom-inside"
+    ],
+    "edge_second": [
+      "second-left-inside",
+      "second-right-inside",
+      "second-top-inside",
+      "second-bottom-inside"
+    ],
+    "exit_anchor": [
+      "exit-edge-then-interior",
+      "exit-interior-then-edge"
+    ],
+    "entry_anchor": [
+      "entry-edge-then-interior",
+      "entry-interior-then-edge"
+    ],
+    "both": [
+      "exit-then-entry"
+    ],
+    "once_exit": [
+      "exit-repeated-qualifications"
+    ],
+    "once_entry": [
+      "entry-then-second-path",
+      "second-path-twice",
+      "second-then-ordinary"
+    ],
+    "people": [
+      "different-people-exit",
+      "different-people-entry"
+    ],
+    "camera_match": [
+      "split-camera-exit",
+      "split-camera-entry",
+      "split-camera-second"
+    ],
+    "camera_ids": [
+      "same-ids-two-cameras"
+    ],
+    "reset_history": [
+      "reset-exit-config_version",
+      "reset-exit-backwards_time",
+      "reset-exit-missing_buffer",
+      "reset-entry-config_version",
+      "reset-entry-backwards_time",
+      "reset-entry-missing_buffer",
+      "reset-both-config_version",
+      "reset-both-backwards_time",
+      "reset-both-missing_buffer",
+      "reset-two-cameras-config_version",
+      "reset-two-cameras-backwards_time",
+      "reset-two-cameras-missing_buffer"
+    ],
+    "restart_history": [
+      "restart-exit-checkpoint",
+      "restart-entry-checkpoint",
+      "restart-both-checkpoint",
+      "restart-two-cameras-checkpoint"
+    ],
+    "restored_reset": [
+      "restart-reset-exit-config_version",
+      "restart-reset-exit-backwards_time",
+      "restart-reset-exit-missing_buffer",
+      "restart-reset-entry-config_version",
+      "restart-reset-entry-backwards_time",
+      "restart-reset-entry-missing_buffer",
+      "restart-reset-both-config_version",
+      "restart-reset-both-backwards_time",
+      "restart-reset-both-missing_buffer",
+      "restart-reset-two-cameras-config_version",
+      "restart-reset-two-cameras-backwards_time",
+      "restart-reset-two-cameras-missing_buffer"
+    ],
+    "restored_other_type": [
+      "restored-exit-allows-entry"
+    ]
+  },
+  "scenarios": {
+    "exit-left-outside": {
+      "description": "exit: person centre (0.0625, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "exit-left-inside": {
+      "description": "exit: person centre (0.03125, 0.5), vehicle centre (0.125, 0.5); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "exit-left-outside"
+    },
+    "exit-right-outside": {
+      "description": "exit: person centre (0.9375, 0.5), vehicle centre (0.875, 0.5); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "exit-right-inside": {
+      "description": "exit: person centre (0.96875, 0.5), vehicle centre (0.875, 0.5); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "exit-right-outside"
+    },
+    "exit-top-outside": {
+      "description": "exit: person centre (0.5, 0.0625), vehicle centre (0.5, 0.125); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "exit-top-inside": {
+      "description": "exit: person centre (0.5, 0.03125), vehicle centre (0.5, 0.125); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "exit-top-outside"
+    },
+    "exit-bottom-outside": {
+      "description": "exit: person centre (0.5, 0.9375), vehicle centre (0.5, 0.875); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "exit-bottom-inside": {
+      "description": "exit: person centre (0.5, 0.96875), vehicle centre (0.5, 0.875); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "exit-bottom-outside"
+    },
+    "margin-exit-lowered": {
+      "description": "exit: person centre (0.03125, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {
+        "edge_margin": 0.01
+      },
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "margin-exit-raised-reject": {
+      "description": "exit: person centre (0.0625, 0.5), vehicle centre (0.125, 0.5); expected no event.",
+      "configuration_overrides": {
+        "edge_margin": 0.1
+      },
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "margin-exit-raised-accept"
+    },
+    "margin-exit-raised-accept": {
+      "description": "exit: person centre (0.125, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {
+        "edge_margin": 0.1
+      },
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "margin-exit-zero": {
+      "description": "exit: person centre (0.015625, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {
+        "edge_margin": 0
+      },
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "entry-left-outside": {
+      "description": "entry: person centre (0.0625, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "entry-left-inside": {
+      "description": "entry: person centre (0.03125, 0.5), vehicle centre (0.125, 0.5); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "entry-left-outside"
+    },
+    "entry-right-outside": {
+      "description": "entry: person centre (0.9375, 0.5), vehicle centre (0.875, 0.5); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "entry-right-inside": {
+      "description": "entry: person centre (0.96875, 0.5), vehicle centre (0.875, 0.5); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "entry-right-outside"
+    },
+    "entry-top-outside": {
+      "description": "entry: person centre (0.5, 0.0625), vehicle centre (0.5, 0.125); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "entry-top-inside": {
+      "description": "entry: person centre (0.5, 0.03125), vehicle centre (0.5, 0.125); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "entry-top-outside"
+    },
+    "entry-bottom-outside": {
+      "description": "entry: person centre (0.5, 0.9375), vehicle centre (0.5, 0.875); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "entry-bottom-inside": {
+      "description": "entry: person centre (0.5, 0.96875), vehicle centre (0.5, 0.875); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "entry-bottom-outside"
+    },
+    "margin-entry-lowered": {
+      "description": "entry: person centre (0.03125, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {
+        "edge_margin": 0.01
+      },
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "margin-entry-raised-reject": {
+      "description": "entry: person centre (0.0625, 0.5), vehicle centre (0.125, 0.5); expected no event.",
+      "configuration_overrides": {
+        "edge_margin": 0.1
+      },
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "margin-entry-raised-accept"
+    },
+    "margin-entry-raised-accept": {
+      "description": "entry: person centre (0.125, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {
+        "edge_margin": 0.1
+      },
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "margin-entry-zero": {
+      "description": "entry: person centre (0.015625, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {
+        "edge_margin": 0
+      },
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "second-left-outside": {
+      "description": "second: person centre (0.0625, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "second-left-inside": {
+      "description": "second: person centre (0.03125, 0.5), vehicle centre (0.125, 0.5); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "second-left-outside"
+    },
+    "second-right-outside": {
+      "description": "second: person centre (0.9375, 0.5), vehicle centre (0.875, 0.5); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "second-right-inside": {
+      "description": "second: person centre (0.96875, 0.5), vehicle centre (0.875, 0.5); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "second-right-outside"
+    },
+    "second-top-outside": {
+      "description": "second: person centre (0.5, 0.0625), vehicle centre (0.5, 0.125); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "second-top-inside": {
+      "description": "second: person centre (0.5, 0.03125), vehicle centre (0.5, 0.125); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "second-top-outside"
+    },
+    "second-bottom-outside": {
+      "description": "second: person centre (0.5, 0.9375), vehicle centre (0.5, 0.875); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "second-bottom-inside": {
+      "description": "second: person centre (0.5, 0.96875), vehicle centre (0.5, 0.875); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "second-bottom-outside"
+    },
+    "margin-second-lowered": {
+      "description": "second: person centre (0.03125, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {
+        "edge_margin": 0.01
+      },
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "margin-second-raised-reject": {
+      "description": "second: person centre (0.0625, 0.5), vehicle centre (0.125, 0.5); expected no event.",
+      "configuration_overrides": {
+        "edge_margin": 0.1
+      },
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "margin-second-raised-accept"
+    },
+    "margin-second-raised-accept": {
+      "description": "second: person centre (0.125, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {
+        "edge_margin": 0.1
+      },
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "margin-second-zero": {
+      "description": "second: person centre (0.015625, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {
+        "edge_margin": 0
+      },
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "exit-edge-then-interior": {
+      "description": "exit: person centre (0.03125, 0.5), vehicle centre (0.125, 0.5); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "exit-left-outside"
+    },
+    "exit-interior-then-edge": {
+      "description": "exit: person centre (0.125, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "entry-edge-then-interior": {
+      "description": "entry: person centre (0.125, 0.5), vehicle centre (0.125, 0.5); expected one event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "entry-interior-then-edge": {
+      "description": "entry: person centre (0.03125, 0.5), vehicle centre (0.125, 0.5); expected no event.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "entry-left-outside"
+    },
+    "exit-then-entry": {
+      "description": "One person qualifies repeatedly during a continuous track, then ends twice; exit and entry are independent and emitted once each.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 14
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "exit-repeated-qualifications": {
+      "description": "Repeated qualifying frames and two vehicle candidates cannot multiply an exit.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 14
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "entry-then-second-path": {
+      "description": "Repeated TrackEnded, absence timeout and a new vehicle moving from the person's last position give no second entry.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 16
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "second-path-twice"
+    },
+    "second-path-twice": {
+      "description": "Two new vehicle tracks driving off from the same ended person produce one second-path entry total.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 18
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "second-then-ordinary": {
+      "description": "An entry through the second path prevents a later ordinary entry for the same camera/person ID.",
+      "configuration_overrides": {},
+      "phases": {
+        "first": 15,
+        "again": 12
+      },
+      "steps": [
+        {
+          "phase": "first"
+        },
+        {
+          "phase": "again"
+        }
+      ]
+    },
+    "different-people-exit": {
+      "description": "The same car can produce the same event type for another person.",
+      "configuration_overrides": {},
+      "phases": {
+        "first": 12,
+        "second": 12
+      },
+      "steps": [
+        {
+          "phase": "first"
+        },
+        {
+          "phase": "second"
+        }
+      ]
+    },
+    "different-people-entry": {
+      "description": "The same car can produce the same event type for another person.",
+      "configuration_overrides": {},
+      "phases": {
+        "first": 12,
+        "second": 12
+      },
+      "steps": [
+        {
+          "phase": "first"
+        },
+        {
+          "phase": "second"
+        }
+      ]
+    },
+    "same-camera-exit": {
+      "description": "",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "split-camera-exit": {
+      "description": "Vehicle is on camera 1, person on camera 2; identical coordinates cannot cross cameras.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 24
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "same-camera-exit"
+    },
+    "same-camera-entry": {
+      "description": "",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 12
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "split-camera-entry": {
+      "description": "Vehicle is on camera 1, person on camera 2; identical coordinates cannot cross cameras.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 24
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "same-camera-entry"
+    },
+    "same-camera-second": {
+      "description": "",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 15
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "split-camera-second": {
+      "description": "Vehicle is on camera 1, person on camera 2; identical coordinates cannot cross cameras.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 30
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ],
+      "positive_control": "same-camera-second"
+    },
+    "same-ids-two-cameras": {
+      "description": "Identical person and vehicle UUIDs emit one exit and one entry on each camera.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 28
+      },
+      "steps": [
+        {
+          "phase": "full"
+        }
+      ]
+    },
+    "reset-exit-config_version": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "config_version",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": true
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": true
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": true
+        }
+      ]
+    },
+    "reset-exit-backwards_time": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "backwards_time",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "reset-exit-missing_buffer": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "missing_buffer",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-exit-checkpoint": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-reset-exit-config_version": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "config_version",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": true
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": true
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": true
+        }
+      ]
+    },
+    "restart-reset-exit-backwards_time": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "backwards_time",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-reset-exit-missing_buffer": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "missing_buffer",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "reset-entry-config_version": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "config_version",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": true
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": true
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": true
+        }
+      ]
+    },
+    "reset-entry-backwards_time": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "backwards_time",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "reset-entry-missing_buffer": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "missing_buffer",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-entry-checkpoint": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-reset-entry-config_version": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "config_version",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": true
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": true
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": true
+        }
+      ]
+    },
+    "restart-reset-entry-backwards_time": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "backwards_time",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-reset-entry-missing_buffer": {
+      "description": "Emit, reset/restore, requalify same person (suppressed), then accept a new person and the same UUID on camera 2.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 12,
+        "repeat": 12,
+        "new-person": 12,
+        "other-camera": 12
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "missing_buffer",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "reset-both-config_version": {
+      "description": "A single checkpoint/reset must preserve exit AND entry history for the same person; fresh people and other cameras still emit both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 14,
+        "repeat": 14,
+        "new-person": 14,
+        "other-camera": 14
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "config_version",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": true
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": true
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": true
+        }
+      ]
+    },
+    "reset-both-backwards_time": {
+      "description": "A single checkpoint/reset must preserve exit AND entry history for the same person; fresh people and other cameras still emit both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 14,
+        "repeat": 14,
+        "new-person": 14,
+        "other-camera": 14
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "backwards_time",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "reset-both-missing_buffer": {
+      "description": "A single checkpoint/reset must preserve exit AND entry history for the same person; fresh people and other cameras still emit both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 14,
+        "repeat": 14,
+        "new-person": 14,
+        "other-camera": 14
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "missing_buffer",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-both-checkpoint": {
+      "description": "A single checkpoint/reset must preserve exit AND entry history for the same person; fresh people and other cameras still emit both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 14,
+        "repeat": 14,
+        "new-person": 14,
+        "other-camera": 14
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-reset-both-config_version": {
+      "description": "A single checkpoint/reset must preserve exit AND entry history for the same person; fresh people and other cameras still emit both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 14,
+        "repeat": 14,
+        "new-person": 14,
+        "other-camera": 14
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "config_version",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": true
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": true
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": true
+        }
+      ]
+    },
+    "restart-reset-both-backwards_time": {
+      "description": "A single checkpoint/reset must preserve exit AND entry history for the same person; fresh people and other cameras still emit both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 14,
+        "repeat": 14,
+        "new-person": 14,
+        "other-camera": 14
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "backwards_time",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-reset-both-missing_buffer": {
+      "description": "A single checkpoint/reset must preserve exit AND entry history for the same person; fresh people and other cameras still emit both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 14,
+        "repeat": 14,
+        "new-person": 14,
+        "other-camera": 14
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "missing_buffer",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        },
+        {
+          "phase": "other-camera",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "reset-two-cameras-config_version": {
+      "description": "Emit both types on both cameras before reset/restore. Requalification on both is suppressed; a fresh person still emits on both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 28,
+        "repeat": 28,
+        "new-person": 28
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "config_version",
+          "camera_id": 1
+        },
+        {
+          "reset": "config_version",
+          "camera_id": 2
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": true
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": true
+        }
+      ]
+    },
+    "reset-two-cameras-backwards_time": {
+      "description": "Emit both types on both cameras before reset/restore. Requalification on both is suppressed; a fresh person still emits on both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 28,
+        "repeat": 28,
+        "new-person": 28
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "backwards_time",
+          "camera_id": 1
+        },
+        {
+          "reset": "backwards_time",
+          "camera_id": 2
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "reset-two-cameras-missing_buffer": {
+      "description": "Emit both types on both cameras before reset/restore. Requalification on both is suppressed; a fresh person still emits on both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 28,
+        "repeat": 28,
+        "new-person": 28
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "reset": "missing_buffer",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-two-cameras-checkpoint": {
+      "description": "Emit both types on both cameras before reset/restore. Requalification on both is suppressed; a fresh person still emits on both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 28,
+        "repeat": 28,
+        "new-person": 28
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-reset-two-cameras-config_version": {
+      "description": "Emit both types on both cameras before reset/restore. Requalification on both is suppressed; a fresh person still emits on both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 28,
+        "repeat": 28,
+        "new-person": 28
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "config_version",
+          "camera_id": 1
+        },
+        {
+          "reset": "config_version",
+          "camera_id": 2
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": true
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": true
+        }
+      ]
+    },
+    "restart-reset-two-cameras-backwards_time": {
+      "description": "Emit both types on both cameras before reset/restore. Requalification on both is suppressed; a fresh person still emits on both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 28,
+        "repeat": 28,
+        "new-person": 28
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "backwards_time",
+          "camera_id": 1
+        },
+        {
+          "reset": "backwards_time",
+          "camera_id": 2
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restart-reset-two-cameras-missing_buffer": {
+      "description": "Emit both types on both cameras before reset/restore. Requalification on both is suppressed; a fresh person still emits on both.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 28,
+        "repeat": 28,
+        "new-person": 28
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "reset": "missing_buffer",
+          "camera_id": 1
+        },
+        {
+          "phase": "repeat",
+          "changed_configuration": false
+        },
+        {
+          "phase": "new-person",
+          "changed_configuration": false
+        }
+      ]
+    },
+    "restored-exit-allows-entry": {
+      "description": "Restore an exited, active person, then return and end: one first entry remains allowed.",
+      "configuration_overrides": {},
+      "phases": {
+        "before": 8,
+        "after": 6
+      },
+      "steps": [
+        {
+          "phase": "before"
+        },
+        {
+          "restart": true
+        },
+        {
+          "phase": "after"
+        }
+      ]
+    }
+  }
+}

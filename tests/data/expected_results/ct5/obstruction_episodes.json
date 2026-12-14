@@ -1,0 +1,66 @@
+{
+  "description": "Expected Camera obstruction events for tests/data/samples_data/ct5/obstruction_episodes.json (#1165, test issue #1183). An event is [the seconds after origin of the frame whose process() returns it, event_time, attributes.confirmation_time], times in seconds after origin. K = 3 and W = 10 s: event_time is the start of the first of the three qualifying windows and confirmation_time the end of the third, whose closing frame returns the event. A window counts only when it starts at or after the first frame the adapter receives with the current enabled settings version.",
+  "events": {
+    "confirm": [[330, 300, 330]],
+    "break_track": [[360, 330, 360]],
+    "break_gap": [[360, 330, 360]],
+    "break_rejected": [[360, 330, 360]],
+    "break_reader_gap": [[360, 330, 360]],
+    "break_insufficient": [],
+    "break_low_expected": [],
+    "unsaved": [],
+    "disabled": [],
+    "suppress": [[330, 300, 330]],
+    "rearm": [[330, 300, 330], [430, 400, 430]],
+    "reset_config_version": [[330, 300, 330]],
+    "reset_missing_buffer": [[330, 300, 330]],
+    "disable_pending": [[380, 350, 380]],
+    "disable_active": [[330, 300, 330]],
+    "version_pending": [[360, 330, 360]],
+    "version_active": [[330, 300, 330]],
+    "new_baseline": [],
+    "settings_then_second_episode": [[330, 300, 330], [410, 380, 410]]
+  },
+  "reuse_events": {
+    "lower_percentile": [[340, 310, 340]],
+    "a_min": [],
+    "n_min_baseline": []
+  },
+  "event": {
+    "_comment": "The event of confirm (FR-204, ADR 0022 decision 6). baseline_samples is the samples of the camera and hour when the last qualifying window is scored, before it is learned: 30 + 2.",
+    "event_type": "camera_obstruction",
+    "detector": "statistical",
+    "camera_id": 1,
+    "object_track_id": null,
+    "class_type": null,
+    "zone_id": null,
+    "related_track_id": null,
+    "schema_version": 1,
+    "bounding_box": {"left": 0, "top": 0, "right": 1, "bottom": 1},
+    "attributes": {
+      "window_s": 10,
+      "windows": 3,
+      "observed_counts": [0, 0, 0],
+      "expected_lower_percentile_count": 2,
+      "baseline_samples": 32
+    },
+    "anomaly": {
+      "feature_name": "activity_count",
+      "value": 0,
+      "threshold": 2
+    }
+  },
+  "hour": 9,
+  "readiness": {
+    "insufficient": "Insufficient baseline",
+    "low": "Low expected activity",
+    "ready": "Ready"
+  },
+  "before": {"samples": 30, "readiness": "Ready"},
+  "reuse_before": {"samples": 30, "expected": 3, "readiness": "Ready"},
+  "reuse_after": {
+    "lower_percentile": {"expected": 1, "readiness": "Ready"},
+    "a_min": {"expected": 3, "readiness": "Low expected activity"},
+    "n_min_baseline": {"expected": null, "readiness": "Insufficient baseline"}
+  }
+}

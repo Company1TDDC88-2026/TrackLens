@@ -1,0 +1,131 @@
+{
+  "records": "tests/data/simulations_data/ct3/dwell/records",
+  "probes": "tests/data/simulations_data/ct3/dwell/probes",
+  "settings": "tests/data/samples_data/ct3/config/dwell-fixture.json",
+  "baselines": {
+    "1": {
+      "sample_count": 120,
+      "per_hour": {"2": 4, "3": 3, "4": 3, "8": 4, "9": 3, "10": 3, "13": 34, "14": 33, "15": 33},
+      "skipped": {"not_human": 1, "fewer_than_two_points": 1}
+    },
+    "2": {
+      "sample_count": 30,
+      "per_hour": {"0": 2, "1": 2, "2": 2, "3": 2, "4": 2, "5": 2, "6": 1, "7": 1, "8": 1, "9": 1, "10": 1, "11": 1, "12": 1, "13": 1, "14": 1, "15": 1, "16": 1, "17": 1, "18": 1, "19": 1, "20": 1, "21": 1, "22": 1, "23": 1},
+      "skipped": {"not_human": 0, "fewer_than_two_points": 0}
+    },
+    "3": {
+      "sample_count": 640,
+      "per_hour": {"0": 20, "1": 20, "2": 20, "3": 20, "4": 20, "5": 20, "6": 30, "7": 30, "8": 30, "9": 30, "10": 30, "11": 30, "12": 30, "13": 30, "14": 30, "15": 30, "16": 30, "17": 30, "18": 30, "19": 30, "20": 30, "21": 30, "22": 20, "23": 20},
+      "skipped": {"not_human": 0, "fewer_than_two_points": 0}
+    }
+  },
+  "probes_expected": [
+    {
+      "brief_test": 1, "file": "t1-97_5s-1411.jsonl", "camera_id": 1,
+      "track_id": "5d1e8b2a-7c44-4f0e-a9b3-2e6f1c0d9a18",
+      "duration_s": 97.5, "local_hour": 14, "hours_pooled": [13, 14, 15],
+      "pooled_sample_count": 100, "fallback_applied": false, "baseline_sample_count": 100,
+      "rank_count": 97.0, "percentile_rank": 0.97, "typical_duration_s": 50.5,
+      "event": true, "truncated": false
+    },
+    {
+      "brief_test": 2, "file": "t2-50s-1411.jsonl", "camera_id": 1,
+      "track_id": "00000000-0000-4000-a000-000100000001",
+      "duration_s": 50, "local_hour": 14, "hours_pooled": [13, 14, 15],
+      "pooled_sample_count": 100, "fallback_applied": false, "baseline_sample_count": 100,
+      "rank_count": 49.5, "percentile_rank": 0.495, "typical_duration_s": 50.5,
+      "event": false, "truncated": false
+    },
+    {
+      "brief_test": 3, "file": "t3-95s-1411.jsonl", "camera_id": 1,
+      "track_id": "00000000-0000-4000-a000-000100000002",
+      "duration_s": 95, "local_hour": 14, "hours_pooled": [13, 14, 15],
+      "pooled_sample_count": 100, "fallback_applied": false, "baseline_sample_count": 100,
+      "rank_count": 94.5, "percentile_rank": 0.945, "typical_duration_s": 50.5,
+      "event": false, "truncated": false
+    },
+    {
+      "brief_test": 4, "file": "t4-0310.jsonl", "camera_id": 1,
+      "track_id": "00000000-0000-4000-a000-000100000003",
+      "duration_s": 150, "local_hour": 3, "hours_pooled": [2, 3, 4],
+      "pooled_sample_count": 10, "fallback_applied": true, "baseline_sample_count": 120,
+      "rank_count": 120.0, "percentile_rank": 1.0, "typical_duration_s": 47.5,
+      "event": true, "truncated": false
+    },
+    {
+      "brief_test": 5, "file": "t5-any.jsonl", "camera_id": 2,
+      "track_id": "00000000-0000-4000-a000-000200000001",
+      "duration_s": 500, "local_hour": 14, "hours_pooled": [13, 14, 15],
+      "pooled_sample_count": 3, "fallback_applied": true, "baseline_sample_count": 30,
+      "insufficient": true, "event": false
+    },
+    {
+      "brief_test": 6, "file": "t6-2330.jsonl", "camera_id": 3,
+      "track_id": "00000000-0000-4000-a000-000300000001",
+      "duration_s": 45, "local_hour": 23, "hours_pooled": [22, 23, 0],
+      "pooled_sample_count": 60, "fallback_applied": false, "baseline_sample_count": 60,
+      "rank_count": 60.0, "percentile_rank": 1.0, "typical_duration_s": 17.0,
+      "event": true, "truncated": false
+    },
+    {
+      "brief_test": 7, "file": "t7-dst.jsonl", "camera_id": 3,
+      "track_id": "00000000-0000-4000-a000-000300000002",
+      "duration_s": 20, "local_hour": 0, "hours_pooled": [23, 0, 1],
+      "pooled_sample_count": 60, "fallback_applied": false, "baseline_sample_count": 60,
+      "rank_count": 37.5, "percentile_rank": 0.625, "typical_duration_s": 17.0,
+      "event": false, "truncated": false
+    },
+    {
+      "brief_test": 7, "file": "t7-dst.jsonl", "camera_id": 3,
+      "track_id": "00000000-0000-4000-a000-000300000003",
+      "duration_s": 20, "local_hour": 23, "hours_pooled": [22, 23, 0],
+      "pooled_sample_count": 60, "fallback_applied": false, "baseline_sample_count": 60,
+      "rank_count": 37.5, "percentile_rank": 0.625, "typical_duration_s": 17.0,
+      "event": false, "truncated": false
+    },
+    {
+      "brief_test": 8, "file": "t8-600s.jsonl", "camera_id": 1,
+      "track_id": "00000000-0000-4000-a000-000100000004",
+      "duration_s": 600, "local_hour": 14, "hours_pooled": [13, 14, 15],
+      "pooled_sample_count": 100, "fallback_applied": false, "baseline_sample_count": 100,
+      "rank_count": 100.0, "percentile_rank": 1.0, "typical_duration_s": 50.5,
+      "event": true, "truncated": true
+    },
+    {
+      "brief_test": 9, "file": "t9-skipped.jsonl", "camera_id": 1,
+      "track_id": "00000000-0000-4000-a000-000100000005",
+      "skipped": "not_human", "event": false
+    },
+    {
+      "brief_test": 9, "file": "t9-skipped.jsonl", "camera_id": 1,
+      "track_id": "00000000-0000-4000-a000-000100000006",
+      "skipped": "fewer_than_two_points", "event": false
+    }
+  ],
+  "event_brief_test_1": {
+    "camera_id": 1,
+    "object_track_id": "5d1e8b2a-7c44-4f0e-a9b3-2e6f1c0d9a18",
+    "event_type": "long_dwell",
+    "detector": "statistical",
+    "event_time": "2026-10-12T12:12:37.500000Z",
+    "class_type": "Human",
+    "bounding_box": {"left": 0.41, "top": 0.3, "right": 0.47, "bottom": 0.52},
+    "zone_id": null,
+    "attributes": {"duration_s": 97.5, "frame_track_ids": []},
+    "anomaly": {
+      "feature_name": "duration_s",
+      "value": 97.5,
+      "score_type": "percentile_rank",
+      "score": 0.97,
+      "threshold": 0.95,
+      "percentile_rank": 0.97,
+      "baseline_sample_count": 100,
+      "hours_pooled": [13, 14, 15],
+      "fallback_applied": false,
+      "typical_duration_s": 50.5,
+      "truncated": false,
+      "reason": "Stayed 97.5 s from 14:11. 97% of the 100 stays between 13:00 and 16:00 were shorter; a typical stay is 50.5 s."
+    },
+    "schema_version": 1
+  }
+}

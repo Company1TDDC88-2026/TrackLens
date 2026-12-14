@@ -1,0 +1,203 @@
+{
+  "groups": {
+    "first_human": [
+      "case-09-first-qualified-human"
+    ],
+    "person_dropout": [
+      "case-10-person-class-drops-and-returns"
+    ],
+    "minimum_confidence": [
+      "case-11-person-score-below",
+      "case-11-person-score-equal",
+      "case-11-person-score-above",
+      "case-11-vehicle-score-below",
+      "case-11-vehicle-score-equal",
+      "case-11-vehicle-score-above"
+    ],
+    "vehicle_dropout": [
+      "vehicle-car-class-drops",
+      "vehicle-truck-class-drops",
+      "vehicle-bus-class-drops"
+    ],
+    "configured_confidence": [
+      "configured-confidence-person-lower",
+      "configured-confidence-person-higher",
+      "configured-confidence-vehicle-lower",
+      "configured-confidence-vehicle-higher"
+    ],
+    "configured_classes": [
+      "configured-classes-car",
+      "configured-classes-truck"
+    ],
+    "explicit_end": [
+      "track-ended-before-gap"
+    ],
+    "gap_boundary": [
+      "timeout-strictly-after-two-seconds"
+    ],
+    "configured_gap": [
+      "configured-gap-short",
+      "configured-gap-long"
+    ],
+    "classless_last_seen": [
+      "classless-observations-refresh-last-seen"
+    ],
+    "camera_scope": [
+      "camera-person-latch-does-not-leak",
+      "camera-vehicle-latch-does-not-leak",
+      "camera-ends-do-not-cross"
+    ]
+  },
+  "scenarios": {
+    "case-09-first-qualified-human": {
+      "description": "No-class and low-score frames do not backdate the first Human detection at exactly .75.",
+      "configuration_overrides": {},
+      "frame_count": 10
+    },
+    "case-10-person-class-drops-and-returns": {
+      "description": "The classless interval produces no entry; explicit end after class returns gives one entry.",
+      "configuration_overrides": {},
+      "frame_count": 13
+    },
+    "case-11-person-score-below": {
+      "description": "person confidence 0.749999: default threshold is inclusive at .75.",
+      "configuration_overrides": {},
+      "frame_count": 7,
+      "positive_control": "case-11-person-score-equal"
+    },
+    "case-11-person-score-equal": {
+      "description": "person confidence 0.75: default threshold is inclusive at .75.",
+      "configuration_overrides": {},
+      "frame_count": 7
+    },
+    "case-11-person-score-above": {
+      "description": "person confidence 0.750001: default threshold is inclusive at .75.",
+      "configuration_overrides": {},
+      "frame_count": 7
+    },
+    "case-11-vehicle-score-below": {
+      "description": "vehicle confidence 0.749999: default threshold is inclusive at .75.",
+      "configuration_overrides": {},
+      "frame_count": 7,
+      "positive_control": "case-11-vehicle-score-equal"
+    },
+    "case-11-vehicle-score-equal": {
+      "description": "vehicle confidence 0.75: default threshold is inclusive at .75.",
+      "configuration_overrides": {},
+      "frame_count": 7
+    },
+    "case-11-vehicle-score-above": {
+      "description": "vehicle confidence 0.750001: default threshold is inclusive at .75.",
+      "configuration_overrides": {},
+      "frame_count": 7
+    },
+    "vehicle-car-class-drops": {
+      "description": "The first qualifying Car latches; classless boxes move elsewhere then stop for over 2 s.",
+      "configuration_overrides": {},
+      "frame_count": 6
+    },
+    "vehicle-truck-class-drops": {
+      "description": "The first qualifying Truck latches; classless boxes move elsewhere then stop for over 2 s.",
+      "configuration_overrides": {},
+      "frame_count": 6
+    },
+    "vehicle-bus-class-drops": {
+      "description": "The first qualifying Bus latches; classless boxes move elsewhere then stop for over 2 s.",
+      "configuration_overrides": {},
+      "frame_count": 6
+    },
+    "configured-confidence-person-lower": {
+      "description": "person score 0.5 with configured minimum 0.5; other role score 1.0.",
+      "configuration_overrides": {
+        "minimum_class_score": 0.5
+      },
+      "frame_count": 7
+    },
+    "configured-confidence-person-higher": {
+      "description": "person score 0.75 with configured minimum 0.9; other role score 1.0.",
+      "configuration_overrides": {
+        "minimum_class_score": 0.9
+      },
+      "frame_count": 7,
+      "positive_control": "configured-confidence-person-lower"
+    },
+    "configured-confidence-vehicle-lower": {
+      "description": "vehicle score 0.5 with configured minimum 0.5; other role score 1.0.",
+      "configuration_overrides": {
+        "minimum_class_score": 0.5
+      },
+      "frame_count": 7
+    },
+    "configured-confidence-vehicle-higher": {
+      "description": "vehicle score 0.75 with configured minimum 0.9; other role score 1.0.",
+      "configuration_overrides": {
+        "minimum_class_score": 0.9
+      },
+      "frame_count": 7,
+      "positive_control": "configured-confidence-vehicle-lower"
+    },
+    "configured-classes-car": {
+      "description": "Only Truck is configured; observed Car must follow that list.",
+      "configuration_overrides": {
+        "vehicle_classes": [
+          "Truck"
+        ]
+      },
+      "frame_count": 6,
+      "positive_control": "configured-classes-truck"
+    },
+    "configured-classes-truck": {
+      "description": "Only Truck is configured; observed Truck must follow that list.",
+      "configuration_overrides": {
+        "vehicle_classes": [
+          "Truck"
+        ]
+      },
+      "frame_count": 6
+    },
+    "track-ended-before-gap": {
+      "description": "TrackEnded ends immediately with only .25 s absence; the later timeout does not defer the entry.",
+      "configuration_overrides": {},
+      "frame_count": 10
+    },
+    "timeout-strictly-after-two-seconds": {
+      "description": "Exactly 2 s since the last person detection is alive; 2 s plus one microsecond ends the track.",
+      "configuration_overrides": {},
+      "frame_count": 10
+    },
+    "configured-gap-short": {
+      "description": "Configured gap 0.5 s is inclusive at equality and ends one microsecond later.",
+      "configuration_overrides": {
+        "max_gap_seconds": 0.5
+      },
+      "frame_count": 10
+    },
+    "configured-gap-long": {
+      "description": "Configured gap 3 s is inclusive at equality and ends one microsecond later.",
+      "configuration_overrides": {
+        "max_gap_seconds": 3
+      },
+      "frame_count": 10
+    },
+    "classless-observations-refresh-last-seen": {
+      "description": "Classless observations refresh absence and supply the last person time and box at the timeout.",
+      "configuration_overrides": {},
+      "frame_count": 11
+    },
+    "camera-person-latch-does-not-leak": {
+      "description": "Camera 2 unclassified person does not borrow the same-ID camera 1 latch or end its person.",
+      "configuration_overrides": {},
+      "frame_count": 14
+    },
+    "camera-vehicle-latch-does-not-leak": {
+      "description": "Camera 2 unclassified vehicle does not borrow the same-ID camera 1 latch or end its person.",
+      "configuration_overrides": {},
+      "frame_count": 14
+    },
+    "camera-ends-do-not-cross": {
+      "description": "Ending camera 1 person does not remove camera 2 same-ID person; each emits at its own last box.",
+      "configuration_overrides": {},
+      "frame_count": 15
+    }
+  }
+}

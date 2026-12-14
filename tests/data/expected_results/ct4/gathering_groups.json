@@ -1,0 +1,6 @@
+{
+  "overlapping_maximal_groups": [
+    ["A", "B", "C"],
+    ["B", "C", "D"]
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "missing_source_cells",
+    "body": "{\"grid_resolution\": {\"rows\": 3, \"columns\": 4}, \"destination_cells\": [{\"row\": 2, \"column\": 3}]}"
+  },
+  {
+    "name": "empty_source_cells",
+    "body": "{\"grid_resolution\": {\"rows\": 3, \"columns\": 4}, \"source_cells\": [], \"destination_cells\": [{\"row\": 2, \"column\": 3}]}"
+  },
+  {
+    "name": "missing_destination_cells",
+    "body": "{\"grid_resolution\": {\"rows\": 3, \"columns\": 4}, \"source_cells\": [{\"row\": 0, \"column\": 1}, {\"row\": 1, \"column\": 1}]}"
+  },
+  {
+    "name": "empty_destination_cells",
+    "body": "{\"grid_resolution\": {\"rows\": 3, \"columns\": 4}, \"source_cells\": [{\"row\": 0, \"column\": 1}, {\"row\": 1, \"column\": 1}], \"destination_cells\": []}"
+  },
+  {
+    "name": "missing_resolution",
+    "body": "{\"source_cells\": [{\"row\": 0, \"column\": 1}, {\"row\": 1, \"column\": 1}], \"destination_cells\": [{\"row\": 2, \"column\": 3}]}"
+  },
+  {
+    "name": "invalid_resolution_type",
+    "body": "{\"grid_resolution\": {\"rows\": {}, \"columns\": 4}, \"source_cells\": [{\"row\": 0, \"column\": 1}, {\"row\": 1, \"column\": 1}], \"destination_cells\": [{\"row\": 2, \"column\": 3}]}"
+  },
+  {
+    "name": "invalid_cell_type",
+    "body": "{\"grid_resolution\": {\"rows\": 3, \"columns\": 4}, \"source_cells\": [{\"row\": {}, \"column\": 1}], \"destination_cells\": [{\"row\": 2, \"column\": 3}]}"
+  },
+  {
+    "name": "invalid_cells_type",
+    "body": "{\"grid_resolution\": {\"rows\": 3, \"columns\": 4}, \"source_cells\": [{\"row\": 0, \"column\": 1}, {\"row\": 1, \"column\": 1}], \"destination_cells\": {}}"
+  },
+  {
+    "name": "missing_cell_column",
+    "body": "{\"grid_resolution\": {\"rows\": 3, \"columns\": 4}, \"source_cells\": [{\"row\": 0}], \"destination_cells\": [{\"row\": 2, \"column\": 3}]}"
+  },
+  {
+    "name": "null",
+    "body": "null"
+  },
+  {
+    "name": "array",
+    "body": "[]"
+  },
+  {
+    "name": "malformed_json",
+    "body": "{\"grid_resolution\":"
+  }
+]

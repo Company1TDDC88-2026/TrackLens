@@ -1,0 +1,31 @@
+{
+  "_comment": "Rule states in the Admin Event list (#697, FR-115). states are the texts each Event radio has as its description (aria-describedby). mixed gives camera 1 one state per event: Wrong way saved with cells, Forbidden zone saved without cells, Long dwell not saved, Tailgating enabled without cells, Man down only its defaults (built from admin-rules.json and enabled-rules.json). failing are the reads answered with read_error while the others load. statistical_views are the events that also have a Statistical view. camera_2 has only its Wrong way saved. Viewports: three columns on a laptop, one column at 600 px or less.",
+  "states": {
+    "loading": "Loading…",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "not_configured": "Not configured",
+    "man_down_default": "Default (not saved)",
+    "no_area": "Enabled, no area",
+    "not_loaded": "Not loaded"
+  },
+  "mixed": {
+    "wrong_direction": "enabled",
+    "forbidden_zone": "disabled",
+    "long_dwell": "not_configured",
+    "tailgating": "no_area",
+    "man_down": "man_down_default"
+  },
+  "failing": ["wrong_direction", "man_down"],
+  "read_error": {"status": 500, "body": {"error": "internal_error"}},
+  "statistical_views": ["wrong_direction", "long_dwell"],
+  "camera_2": {
+    "wrong_direction": "enabled",
+    "forbidden_zone": "not_configured",
+    "long_dwell": "not_configured",
+    "tailgating": "not_configured",
+    "man_down": "not_configured"
+  },
+  "three_columns": {"width": 1280, "height": 800},
+  "one_column": [{"width": 600, "height": 800}, {"width": 390, "height": 844}]
+}

@@ -1,0 +1,27 @@
+{
+  "_comment": "Fictional unsaved edits for #673's tests in camera-select.spec.js. The saved settings they edit are admin-rules.json's saved rules, enabled-rules.json's tailgating and man_down and statistics.json's get. Cells are zero-based and not in the saved rule.",
+  "edits": {
+    "wrong_way_a": {
+      "row": 3,
+      "column": 3
+    },
+    "forbidden_cell": {
+      "row": 0,
+      "column": 0
+    },
+    "tailgating_cell": {
+      "row": 0,
+      "column": 0
+    },
+    "minutes": "9",
+    "lying_confirmation_duration": "18",
+    "alpha": "0.05",
+    "dwell_percentile": "0.9"
+  },
+  "failed_statistics_save": {
+    "status": 500,
+    "body": {
+      "error": "internal_error"
+    }
+  }
+}

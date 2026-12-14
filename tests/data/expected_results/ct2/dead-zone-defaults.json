@@ -1,0 +1,11 @@
+{
+  "values": {
+    "timezone": "Europe/Stockholm",
+    "min_coverage": 0.9,
+    "min_observed_dates": 7,
+    "max_presence_share": 0.05
+  },
+  "integer_settings": ["min_observed_dates"],
+  "share_settings": ["min_coverage", "max_presence_share"],
+  "timezone_from": ["statistics", "gathering"]
+}

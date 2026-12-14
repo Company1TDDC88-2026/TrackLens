@@ -1,0 +1,26 @@
+{
+  "description": "Independent expected direction-demo results: 99 right-to-left training passages and one left-to-right passage; evaluation tracks are separate.",
+  "camera_id": 1,
+  "dataset_id": "camera-1-right-to-left-demo-v1",
+  "from": "2026-11-04T08",
+  "to": "2026-11-04T09",
+  "training_file": "2026-11-04T08.jsonl",
+  "evaluation_file": "2026-11-04T09.jsonl",
+  "n": 100,
+  "k": 8,
+  "counts": [1, 0, 0, 49, 50, 0, 0, 0],
+  "alpha": 0.02,
+  "n_min": 50,
+  "right_to_left": {
+    "track_id": "00000000-0000-4000-b200-000000000101",
+    "heading": 180.0,
+    "probability": 0.5,
+    "flagged": false
+  },
+  "left_to_right": {
+    "track_id": "00000000-0000-4000-b200-000000000102",
+    "heading": 0.0,
+    "probability": 0.01,
+    "flagged": true
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "42-37": {
+    "name": "snapshot_replacement_is_atomic",
+    "old_events": [
+      0
+    ],
+    "new_events": [
+      0,
+      1
+    ],
+    "pause": "immediately before and immediately after replace of micro_event/wrong_direction.rule.jsonl",
+    "checks": [
+      "replacement destination matched exactly",
+      "observation hook hit",
+      "reader sees complete old JSONL before replace",
+      "reader sees complete new JSONL after replace",
+      "no truncated or appended intermediate final file"
+    ]
+  },
+  "42-38": {
+    "name": "failed_publication_preserves_snapshot",
+    "old_events": [
+      0
+    ],
+    "new_events": [
+      0,
+      1
+    ],
+    "inject": [
+      "temporary snapshot write",
+      "temporary snapshot flush",
+      "temporary snapshot file fsync",
+      "snapshot replace before actual replacement"
+    ],
+    "checks": [
+      "injection matches snapshot destination or its .tmp, never watch_state.json",
+      "injection hit must be proven",
+      "published snapshot bytes unchanged and parseable",
+      "restart publishes both events once"
+    ]
+  },
+  "42-76": {
+    "name": "snapshot_publication_flushes_and_syncs_in_order",
+    "old_events": [
+      0
+    ],
+    "new_events": [
+      0,
+      1
+    ],
+    "checks": [
+      "real I/O delegates to underlying implementation",
+      "snapshot .tmp is in destination folder",
+      "flush precedes file fsync",
+      "file fsync precedes final snapshot replace",
+      "directory fsync follows replace",
+      "directory fd resolves to snapshot folder",
+      "all observations match snapshot destination, not checkpoint"
+    ]
+  },
+  "42-77": {
+    "name": "restart_after_publish_before_checkpoint_does_not_duplicate",
+    "old_events": [
+      0
+    ],
+    "new_events": [
+      0,
+      1
+    ],
+    "inject": "stop after real successful snapshot replace and before watch_state.json checkpoint publication",
+    "checks": [
+      "snapshot replacement destination matched and successful",
+      "crash point hit before checkpoint advance",
+      "new snapshot already contains both complete events",
+      "restart in a new process with unchanged rule and records",
+      "at-least-once redelivery leaves each event exactly once",
+      "previous event identity unchanged"
+    ]
+  }
+}

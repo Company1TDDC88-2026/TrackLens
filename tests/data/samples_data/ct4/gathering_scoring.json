@@ -1,0 +1,6 @@
+{
+  "_comment": "Synthetic, already selected and ready samples for the pure scoring calculation in #878. Readiness gates and learning are outside this calculation test.",
+  "baseline_sizes": [3, 3, 4, 4, 5],
+  "group_size": 5,
+  "n_min_group": 3
+}

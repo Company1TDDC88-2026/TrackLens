@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "suite": "smoke",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "measuredAt": "2026-11-05T02:01:10+00:00",
+  "metrics": [
+    {
+      "goal": "Pipeline",
+      "name": "Nightly pipeline ran",
+      "value": 1,
+      "unit": "",
+      "target": "1",
+      "met": true,
+      "requirement": "Test plan: testing on main"
+    }
+  ]
+}

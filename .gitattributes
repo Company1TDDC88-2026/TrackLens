@@ -1,0 +1,3 @@
+**/changelog.md merge=union
+**/testreport.md merge=union
+tests/data/expected_results/ct3/statistical-run-one-camera.jsonl text eol=lf

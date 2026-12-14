@@ -1,0 +1,12 @@
+{
+  "name": "company1-browser-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:ui": "playwright test --project=mock",
+    "test:deployed": "playwright test --project=replay"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

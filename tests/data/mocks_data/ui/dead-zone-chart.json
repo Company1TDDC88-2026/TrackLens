@@ -1,0 +1,674 @@
+{
+  "_comment": "#1284 (FR-184, FR-290, FR-291, test issue #1313): GET /cameras/{id}/baselines/dead_zone/distribution as the proposed contract in tests/python/level2/ct2/test_ct2_dead_zone_chart.py answers it, built from that test's hand-worked answers. camera_1 has a ready 0 % hour (2), 1 of 20 qualifying (3), 1 of 19 not (4), 6 and 3 observed dates (1, 5) and missing hours (7 to 23). next_hour is camera 1 after 01:00 local. now is 23:30 UTC (00:30 in Stockholm). qualifying, insufficient and missing list hours of camera_1.",
+  "now": "2026-12-06T23:30:00Z",
+  "next_hour_now": "2026-12-07T00:00:00Z",
+  "event": "Dead Zone",
+  "detector": "Statistical",
+  "camera_1": {
+    "camera_id": 1,
+    "baseline_id": "dz1284c1a0b1c2d3e4f5a6b7c8d9e0f1",
+    "timezone": "Europe/Stockholm",
+    "reference_date": "2026-12-07",
+    "current_hour": 0,
+    "min_observed_dates": 7,
+    "max_presence_share": 0.05,
+    "detector_enabled": false,
+    "hours": [
+      {
+        "hour": 0,
+        "observed_dates": 7,
+        "presence_dates": 0,
+        "presence_share": 0.0,
+        "readiness": "ready",
+        "qualifies": true
+      },
+      {
+        "hour": 1,
+        "observed_dates": 6,
+        "presence_dates": 0,
+        "presence_share": 0.0,
+        "readiness": "insufficient",
+        "qualifies": false
+      },
+      {
+        "hour": 2,
+        "observed_dates": 7,
+        "presence_dates": 0,
+        "presence_share": 0.0,
+        "readiness": "ready",
+        "qualifies": true
+      },
+      {
+        "hour": 3,
+        "observed_dates": 20,
+        "presence_dates": 1,
+        "presence_share": 0.05,
+        "readiness": "ready",
+        "qualifies": true
+      },
+      {
+        "hour": 4,
+        "observed_dates": 19,
+        "presence_dates": 1,
+        "presence_share": 0.05263157894736842,
+        "readiness": "ready",
+        "qualifies": false
+      },
+      {
+        "hour": 5,
+        "observed_dates": 3,
+        "presence_dates": 0,
+        "presence_share": 0.0,
+        "readiness": "insufficient",
+        "qualifies": false
+      },
+      {
+        "hour": 6,
+        "observed_dates": 8,
+        "presence_dates": 1,
+        "presence_share": 0.125,
+        "readiness": "ready",
+        "qualifies": false
+      },
+      {
+        "hour": 7,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 8,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 9,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 10,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 11,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 12,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 13,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 14,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 15,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 16,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 17,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 18,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 19,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 20,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 21,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 22,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 23,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      }
+    ]
+  },
+  "camera_2": {
+    "camera_id": 2,
+    "baseline_id": "dz1284c2f0e1d2c3b4a5968778695a4b",
+    "timezone": "UTC",
+    "reference_date": "2026-12-06",
+    "current_hour": 23,
+    "min_observed_dates": 7,
+    "max_presence_share": 0.05,
+    "detector_enabled": false,
+    "hours": [
+      {
+        "hour": 0,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 1,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 2,
+        "observed_dates": 6,
+        "presence_dates": 0,
+        "presence_share": 0.0,
+        "readiness": "insufficient",
+        "qualifies": false
+      },
+      {
+        "hour": 3,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 4,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 5,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 6,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 7,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 8,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 9,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 10,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 11,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 12,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 13,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 14,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 15,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 16,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 17,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 18,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 19,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 20,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 21,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 22,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 23,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      }
+    ]
+  },
+  "next_hour": {
+    "camera_id": 1,
+    "baseline_id": "dz1284c1a0b1c2d3e4f5a6b7c8d9e0f1",
+    "timezone": "Europe/Stockholm",
+    "reference_date": "2026-12-07",
+    "current_hour": 1,
+    "min_observed_dates": 7,
+    "max_presence_share": 0.05,
+    "detector_enabled": false,
+    "hours": [
+      {
+        "hour": 0,
+        "observed_dates": 7,
+        "presence_dates": 0,
+        "presence_share": 0.0,
+        "readiness": "ready",
+        "qualifies": true
+      },
+      {
+        "hour": 1,
+        "observed_dates": 6,
+        "presence_dates": 0,
+        "presence_share": 0.0,
+        "readiness": "insufficient",
+        "qualifies": false
+      },
+      {
+        "hour": 2,
+        "observed_dates": 7,
+        "presence_dates": 0,
+        "presence_share": 0.0,
+        "readiness": "ready",
+        "qualifies": true
+      },
+      {
+        "hour": 3,
+        "observed_dates": 20,
+        "presence_dates": 1,
+        "presence_share": 0.05,
+        "readiness": "ready",
+        "qualifies": true
+      },
+      {
+        "hour": 4,
+        "observed_dates": 19,
+        "presence_dates": 1,
+        "presence_share": 0.05263157894736842,
+        "readiness": "ready",
+        "qualifies": false
+      },
+      {
+        "hour": 5,
+        "observed_dates": 3,
+        "presence_dates": 0,
+        "presence_share": 0.0,
+        "readiness": "insufficient",
+        "qualifies": false
+      },
+      {
+        "hour": 6,
+        "observed_dates": 8,
+        "presence_dates": 1,
+        "presence_share": 0.125,
+        "readiness": "ready",
+        "qualifies": false
+      },
+      {
+        "hour": 7,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 8,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 9,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 10,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 11,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 12,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 13,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 14,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 15,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 16,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 17,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 18,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 19,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 20,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 21,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 22,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      },
+      {
+        "hour": 23,
+        "observed_dates": 0,
+        "presence_dates": 0,
+        "presence_share": null,
+        "readiness": "missing",
+        "qualifies": false
+      }
+    ]
+  },
+  "malformed": {
+    "camera_id": 1,
+    "baseline_id": "dz1284c1a0b1c2d3e4f5a6b7c8d9e0f1",
+    "timezone": "Europe/Stockholm"
+  },
+  "errors": {
+    "not_found": {
+      "status": 404,
+      "body": {
+        "error": "baseline_not_found",
+        "camera_id": 1,
+        "feature": "dead_zone"
+      }
+    },
+    "unavailable": {
+      "status": 503,
+      "body": {
+        "error": "baseline_unavailable",
+        "camera_id": 1,
+        "feature": "dead_zone"
+      }
+    }
+  },
+  "qualifying": [
+    0,
+    2,
+    3
+  ],
+  "ready_not_qualifying": [
+    4,
+    6
+  ],
+  "insufficient": [
+    {
+      "hour": 1,
+      "available": 6,
+      "required": 7
+    },
+    {
+      "hour": 5,
+      "available": 3,
+      "required": 7
+    }
+  ],
+  "missing": [
+    7,
+    8,
+    23
+  ],
+  "saved_enabled": {
+    "version": "dzn1284a",
+    "camera_id": 1,
+    "enabled": true,
+    "saved": true
+  }
+}

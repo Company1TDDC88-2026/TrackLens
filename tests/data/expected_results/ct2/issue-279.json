@@ -1,0 +1,31 @@
+{
+  "provenance": "Accepted ADR 0016, source 16ed9b11c809c4fe141cdf672b077aeeff13429c; fixed expectations independent of production functions. Contract-first TDD under the user's direction.",
+  "expected": {
+    "saved_max_seconds": [
+      1,
+      599,
+      600
+    ],
+    "invalid_http_status": 422,
+    "invalid_save": "saved value, bytes and version unchanged; field reason present, envelope pending CT1",
+    "cross_type_image_overlap": "allowed; grids independent",
+    "same_wrong_direction_cell_in_both_sets": "rejected",
+    "disabled_grid": "file remains, empty lists/grid restored, detector disabled",
+    "long_dwell_disabled_state": "none; absent/deleted file stops detection",
+    "initial_versions": {
+      "1": {
+        "wrong_direction": "8322acc333213cf6",
+        "forbidden_zone": "b3ad6b0df976982e",
+        "long_dwell": "e73391e03cd7514b"
+      },
+      "2": {
+        "wrong_direction": "5e70b62fc90bf70b",
+        "forbidden_zone": "505325f99a53dcf3",
+        "long_dwell": "ead3978982defcdc"
+      }
+    },
+    "unrelated_rules": "exact bytes and versions preserved",
+    "legacy_migration": "not a migration test; destructive cutover remains outside this test delivery",
+    "minutes_seconds_validation": "UI-owned; not supplied to store or API; conversion examples only"
+  }
+}

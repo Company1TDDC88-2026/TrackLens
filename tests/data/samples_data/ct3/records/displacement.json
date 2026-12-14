@@ -1,0 +1,241 @@
+{
+  "still": {
+    "record_type": "track_completed",
+    "schema_version": 1,
+    "record_id": "9518f468045930da",
+    "camera_id": 1,
+    "published_at": "2026-09-25T13:10:03.000000Z",
+    "source_topic": "com.axis.scene.object_track.v1",
+    "payload": {
+      "track_id": "00000000-0000-4000-8000-000000000021",
+      "start_time": "2026-09-25T13:10:00.000000Z",
+      "end_time": "2026-09-25T13:10:01.000000Z",
+      "duration_s": 1,
+      "class_type": "Human",
+      "class_score": 0.9,
+      "classes": [
+        {
+          "type": "Human",
+          "score": 0.9,
+          "attributes": {}
+        }
+      ],
+      "path": [
+        {
+          "t": "2026-09-25T13:10:00.000000Z",
+          "box": {
+            "left": 0.35,
+            "top": 0.4,
+            "right": 0.45,
+            "bottom": 0.6
+          }
+        },
+        {
+          "t": "2026-09-25T13:10:01.000000Z",
+          "box": {
+            "left": 0.4,
+            "top": 0.4,
+            "right": 0.5,
+            "bottom": 0.6
+          }
+        }
+      ],
+      "frame_track_ids": [
+        "00000000-0000-4000-8000-000000000022"
+      ]
+    }
+  },
+  "at-d-min": {
+    "record_type": "track_completed",
+    "schema_version": 1,
+    "record_id": "129a046be0f53015",
+    "camera_id": 1,
+    "published_at": "2026-09-25T13:10:13.000000Z",
+    "source_topic": "com.axis.scene.object_track.v1",
+    "payload": {
+      "track_id": "00000000-0000-4000-8000-000000000023",
+      "start_time": "2026-09-25T13:10:10.000000Z",
+      "end_time": "2026-09-25T13:10:11.000000Z",
+      "duration_s": 1,
+      "class_type": "Human",
+      "class_score": 0.9,
+      "classes": [
+        {
+          "type": "Human",
+          "score": 0.9,
+          "attributes": {}
+        }
+      ],
+      "path": [
+        {
+          "t": "2026-09-25T13:10:10.000000Z",
+          "box": {
+            "left": 0.2,
+            "top": 0.4,
+            "right": 0.3,
+            "bottom": 0.6
+          }
+        },
+        {
+          "t": "2026-09-25T13:10:11.000000Z",
+          "box": {
+            "left": 0.45,
+            "top": 0.4,
+            "right": 0.55,
+            "bottom": 0.6
+          }
+        }
+      ],
+      "frame_track_ids": [
+        "00000000-0000-4000-8000-000000000024"
+      ]
+    }
+  },
+  "across": {
+    "record_type": "track_completed",
+    "schema_version": 1,
+    "record_id": "dd5247e2adc4cf40",
+    "camera_id": 1,
+    "published_at": "2026-09-25T13:10:24.000000Z",
+    "source_topic": "com.axis.scene.object_track.v1",
+    "payload": {
+      "track_id": "00000000-0000-4000-8000-000000000025",
+      "start_time": "2026-09-25T13:10:20.000000Z",
+      "end_time": "2026-09-25T13:10:22.000000Z",
+      "duration_s": 2,
+      "class_type": "Human",
+      "class_score": 0.9,
+      "classes": [
+        {
+          "type": "Human",
+          "score": 0.9,
+          "attributes": {}
+        }
+      ],
+      "path": [
+        {
+          "t": "2026-09-25T13:10:20.000000Z",
+          "box": {
+            "left": 0.1,
+            "top": 0.4,
+            "right": 0.3,
+            "bottom": 0.6
+          }
+        },
+        {
+          "t": "2026-09-25T13:10:21.000000Z",
+          "box": {
+            "left": 0.4,
+            "top": 0.4,
+            "right": 0.6,
+            "bottom": 0.6
+          }
+        },
+        {
+          "t": "2026-09-25T13:10:22.000000Z",
+          "box": {
+            "left": 0.7,
+            "top": 0.4,
+            "right": 0.9,
+            "bottom": 0.6
+          }
+        }
+      ],
+      "frame_track_ids": [
+        "00000000-0000-4000-8000-000000000026"
+      ]
+    }
+  },
+  "out-and-back": {
+    "record_type": "track_completed",
+    "schema_version": 1,
+    "record_id": "57822cd06f89c80e",
+    "camera_id": 1,
+    "published_at": "2026-09-25T13:10:34.000000Z",
+    "source_topic": "com.axis.scene.object_track.v1",
+    "payload": {
+      "track_id": "00000000-0000-4000-8000-000000000027",
+      "start_time": "2026-09-25T13:10:30.000000Z",
+      "end_time": "2026-09-25T13:10:32.000000Z",
+      "duration_s": 2,
+      "class_type": "Human",
+      "class_score": 0.9,
+      "classes": [
+        {
+          "type": "Human",
+          "score": 0.9,
+          "attributes": {}
+        }
+      ],
+      "path": [
+        {
+          "t": "2026-09-25T13:10:30.000000Z",
+          "box": {
+            "left": 0.15,
+            "top": 0.4,
+            "right": 0.25,
+            "bottom": 0.6
+          }
+        },
+        {
+          "t": "2026-09-25T13:10:31.000000Z",
+          "box": {
+            "left": 0.75,
+            "top": 0.4,
+            "right": 0.85,
+            "bottom": 0.6
+          }
+        },
+        {
+          "t": "2026-09-25T13:10:32.000000Z",
+          "box": {
+            "left": 0.25,
+            "top": 0.4,
+            "right": 0.35,
+            "bottom": 0.6
+          }
+        }
+      ],
+      "frame_track_ids": [
+        "00000000-0000-4000-8000-000000000028"
+      ]
+    }
+  },
+  "single-point": {
+    "record_type": "track_completed",
+    "schema_version": 1,
+    "record_id": "287bdf2302659b23",
+    "camera_id": 1,
+    "published_at": "2026-09-25T13:10:42.000000Z",
+    "source_topic": "com.axis.scene.object_track.v1",
+    "payload": {
+      "track_id": "00000000-0000-4000-8000-000000000029",
+      "start_time": "2026-09-25T13:10:40.000000Z",
+      "end_time": "2026-09-25T13:10:40.000000Z",
+      "duration_s": 0,
+      "class_type": "Human",
+      "class_score": 0.9,
+      "classes": [
+        {
+          "type": "Human",
+          "score": 0.9,
+          "attributes": {}
+        }
+      ],
+      "path": [
+        {
+          "t": "2026-09-25T13:10:40.000000Z",
+          "box": {
+            "left": 0.4,
+            "top": 0.4,
+            "right": 0.6,
+            "bottom": 0.6
+          }
+        }
+      ],
+      "frame_track_ids": [
+        "00000000-0000-4000-8000-000000000030"
+      ]
+    }
+  }
+}

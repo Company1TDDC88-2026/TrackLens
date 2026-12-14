@@ -1,0 +1,146 @@
+{
+  "passing-car": {
+    "emitted_at": null,
+    "events": []
+  },
+  "car-pulls-out": {
+    "emitted_at": "2026-11-18T12:00:33.500000Z",
+    "events": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T12:00:02.000000Z",
+        "object_track_id": "00000000-1178-4000-8000-000000000001",
+        "bounding_box": {
+          "left": 0.33,
+          "top": 0.48,
+          "right": 0.35,
+          "bottom": 0.52
+        },
+        "attributes": {
+          "vehicle_track_id": "00000000-1178-4000-8000-000000000101"
+        }
+      }
+    ]
+  },
+  "blip": {
+    "emitted_at": null,
+    "events": []
+  },
+  "start-speed-equal": {
+    "emitted_at": "2026-11-18T12:00:33.500000Z",
+    "events": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T12:00:02.000000Z",
+        "object_track_id": "00000000-1178-4000-8000-000000000001",
+        "bounding_box": {
+          "left": 0.12,
+          "top": 0.48,
+          "right": 0.14,
+          "bottom": 0.52
+        },
+        "attributes": {
+          "vehicle_track_id": "00000000-1178-4000-8000-000000000101"
+        }
+      }
+    ]
+  },
+  "start-speed-above-then-back": {
+    "emitted_at": null,
+    "events": []
+  },
+  "travel-equal": {
+    "emitted_at": "2026-11-18T12:00:33.500000Z",
+    "events": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T12:00:02.000000Z",
+        "object_track_id": "00000000-1178-4000-8000-000000000001",
+        "bounding_box": {
+          "left": 0.13,
+          "top": 0.48,
+          "right": 0.15,
+          "bottom": 0.52
+        },
+        "attributes": {
+          "vehicle_track_id": "00000000-1178-4000-8000-000000000101"
+        }
+      }
+    ]
+  },
+  "travel-below": {
+    "emitted_at": null,
+    "events": []
+  },
+  "travel-reached-in-first-second": {
+    "emitted_at": "2026-11-18T12:00:33.500000Z",
+    "events": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T12:00:02.000000Z",
+        "object_track_id": "00000000-1178-4000-8000-000000000001",
+        "bounding_box": {
+          "left": 0.33,
+          "top": 0.48,
+          "right": 0.35,
+          "bottom": 0.52
+        },
+        "attributes": {
+          "vehicle_track_id": "00000000-1178-4000-8000-000000000101"
+        }
+      }
+    ]
+  },
+  "redetected-still": {
+    "emitted_at": null,
+    "events": []
+  },
+  "redetected-moves": {
+    "emitted_at": "2026-11-18T12:00:33.500000Z",
+    "events": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T12:00:02.000000Z",
+        "object_track_id": "00000000-1178-4000-8000-000000000001",
+        "bounding_box": {
+          "left": 0.33,
+          "top": 0.48,
+          "right": 0.35,
+          "bottom": 0.52
+        },
+        "attributes": {
+          "vehicle_track_id": "00000000-1178-4000-8000-000000000101"
+        }
+      }
+    ]
+  },
+  "wide-vertical-start": {
+    "emitted_at": "2026-11-18T12:00:33.500000Z",
+    "events": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "event_time": "2026-11-18T12:00:02.000000Z",
+        "object_track_id": "00000000-1178-4000-8000-000000000001",
+        "bounding_box": {
+          "left": 0.49,
+          "top": 0.325,
+          "right": 0.51,
+          "bottom": 0.365
+        },
+        "attributes": {
+          "vehicle_track_id": "00000000-1178-4000-8000-000000000101"
+        }
+      }
+    ]
+  },
+  "wide-vertical-travel": {
+    "emitted_at": null,
+    "events": []
+  }
+}

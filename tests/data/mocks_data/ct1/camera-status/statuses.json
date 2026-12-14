@@ -1,0 +1,26 @@
+{
+  "connected": {
+    "connected": true,
+    "since": "2026-10-15T09:00:00.000000Z",
+    "reason": null,
+    "http_status": null
+  },
+  "refused": {
+    "connected": false,
+    "since": "2026-10-15T09:30:00.000000Z",
+    "reason": "refused",
+    "http_status": 401
+  },
+  "stopped": {
+    "connected": false,
+    "since": "2026-10-15T10:00:00.000000Z",
+    "reason": "stopped",
+    "http_status": null
+  },
+  "frame_timeout": {
+    "connected": false,
+    "since": "2026-11-10T09:30:00.000000Z",
+    "reason": "frame_timeout",
+    "http_status": null
+  }
+}

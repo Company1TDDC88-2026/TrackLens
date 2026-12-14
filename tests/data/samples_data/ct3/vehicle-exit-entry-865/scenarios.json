@@ -1,0 +1,97 @@
+{
+  "reset_causes": [
+    "config_version",
+    "backwards_time",
+    "missing_buffer"
+  ],
+  "scenarios": {
+    "payload-exit": {
+      "description": "Case 17 exit: all fields use the person first observation, not the confirmation box or published time. Diagonal centre distance differs from centre-to-edge and single-axis distances.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 11
+      }
+    },
+    "payload-entry": {
+      "description": "Case 17 entry: all fields use the person last observation, not first observation, TrackEnded time or published time.",
+      "configuration_overrides": {},
+      "phases": {
+        "full": 11
+      }
+    },
+    "reset-vehicles": {
+      "description": "Case 14: reset removes remembered stopped vehicles. After reset no vehicle is observed. Independent no-reset controls remember the vehicle at the same person times.",
+      "configuration_overrides": {},
+      "phases": {
+        "prefix": 7,
+        "forward": 4,
+        "control-forward": 11,
+        "backward": 4,
+        "control-backward": 11
+      }
+    },
+    "reset-pending-exit": {
+      "description": "Case 14: reset removes a person pending minimum exit duration. The car is observed again for over two seconds, then the same person ID appears far away for 1.5 s. max_gap_seconds=10 keeps the no-reset control candidate active and isolates person clearing from vehicle clearing.",
+      "configuration_overrides": {
+        "max_gap_seconds": 10
+      },
+      "phases": {
+        "prefix": 8,
+        "forward": 10,
+        "control-forward": 18,
+        "backward": 10,
+        "control-backward": 18
+      }
+    },
+    "reset-pending-entry": {
+      "description": "Case 14: reset removes the person last-observation state. The stopped car is observed again for more than two seconds before TrackEnded, isolating person clearing from vehicle clearing. max_gap_seconds=10 keeps the control person active.",
+      "configuration_overrides": {
+        "max_gap_seconds": 10
+      },
+      "phases": {
+        "prefix": 9,
+        "forward": 6,
+        "control-forward": 15,
+        "backward": 6,
+        "control-backward": 15
+      }
+    },
+    "reset-exit-history": {
+      "description": "Case 14 D5: reset preserves prior emitted exit history. Re-observing the same person ID cannot repeat that event; each suffix emits on a fresh detector. Entry suppression also depends on #866.",
+      "configuration_overrides": {},
+      "phases": {
+        "prefix": 11,
+        "forward": 11,
+        "backward": 11,
+        "control-forward": 11,
+        "control-backward": 11
+      }
+    },
+    "reset-entry-history": {
+      "description": "Case 14 D5: reset preserves prior emitted entry history. Re-observing the same person ID cannot repeat that event; each suffix emits on a fresh detector. Entry suppression also depends on #866.",
+      "configuration_overrides": {},
+      "phases": {
+        "prefix": 11,
+        "forward": 11,
+        "backward": 11,
+        "control-forward": 11,
+        "control-backward": 11
+      }
+    },
+    "reset-camera-scope": {
+      "description": "Case 14: both cameras use the same person and vehicle IDs. Resetting camera 1 must preserve camera 2 active person and stopped vehicle; only camera 2 emits at its own last observation.",
+      "configuration_overrides": {},
+      "phases": {
+        "prefix": 18,
+        "forward": 2,
+        "control-forward": 10,
+        "backward": 2,
+        "control-backward": 10
+      }
+    }
+  },
+  "configuration_versions": {
+    "before": "0123456789abcdef",
+    "after_config_reset": "fedcba9876543210"
+  }
+}

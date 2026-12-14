@@ -1,0 +1,28 @@
+{
+  "provenance": "Accepted ADR 0016, source 16ed9b11c809c4fe141cdf672b077aeeff13429c; fixed expectations independent of production functions. Contract-first TDD under the user's direction.",
+  "expected": {
+    "positive_control_types": [
+      "wrong_direction",
+      "forbidden_zone",
+      "long_dwell"
+    ],
+    "future_event_types_after_delete": {
+      "wrong_direction": [
+        "forbidden_zone",
+        "long_dwell"
+      ],
+      "forbidden_zone": [
+        "wrong_direction",
+        "long_dwell"
+      ],
+      "long_dwell": [
+        "wrong_direction",
+        "forbidden_zone"
+      ]
+    },
+    "selected_config": "file absent; other types/camera bytes and versions unchanged",
+    "published_event": "same prior event line/identity remains in shared snapshot after deletion, disable and rule edit",
+    "repeated_delete": "proposed 204; pending CT1 freeze",
+    "previous_rule_events": "never withdrawn during normal operation; cutover/replay from empty output is separate"
+  }
+}

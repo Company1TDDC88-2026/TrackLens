@@ -1,0 +1,12 @@
+{
+  "goal": "Fictional reliable event review",
+  "startsOn": "2026-10-14",
+  "endsOn": "2026-10-28",
+  "firstAt": "2026-10-15T12:00:00Z",
+  "secondAt": "2026-10-16T12:00:00Z",
+  "thirdAt": "2026-10-17T12:00:00Z",
+  "firstCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "secondCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "firstIssues": ["280", "320", "321"],
+  "changedIssues": ["320", "999"]
+}

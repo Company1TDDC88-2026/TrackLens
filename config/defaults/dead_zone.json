@@ -1,0 +1,32 @@
+{
+  "settings": {
+    "timezone": {
+      "default": "Europe/Stockholm",
+      "label": "Time zone",
+      "help": "Camera's local IANA time zone. Decides the local hour and date a frame belongs to."
+    },
+    "min_coverage": {
+      "default": 0.9,
+      "unit": "share (0 to 1)",
+      "label": "Minimum coverage",
+      "help": "Share of a date-hour that must be covered by frames before an hour without Human presence counts as observed."
+    },
+    "min_observed_dates": {
+      "default": 7,
+      "unit": "dates",
+      "label": "Minimum observed dates",
+      "help": "Observed prior dates of an hour needed before Dead Zone may alert in that hour."
+    },
+    "max_presence_share": {
+      "default": 0.05,
+      "unit": "share (0 to 1)",
+      "label": "Maximum presence share",
+      "help": "An hour is a dead zone when Humans were seen on at most this share of its observed dates."
+    },
+    "enabled": {
+      "default": false,
+      "label": "Dead Zone events",
+      "help": "Allow this camera to publish Dead Zone events. The baseline keeps learning while they are off."
+    }
+  }
+}

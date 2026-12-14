@@ -1,0 +1,18 @@
+{
+  "_comment": "Expected Man down events of the runtime tests (#553), as camera, track name and event_time in seconds after the fixture origin. Sequences are in samples_data/ct4/man_down.json.",
+  "g_max": [
+    {"id": "gap_2.5_resets_at_g_max_2", "max_gap_seconds": 2, "sequence": "gap_greater_resets_then_rearms", "events": [{"camera": 1, "track": "a", "event_time": 12.5}]},
+    {"id": "gap_2.5_kept_at_g_max_3", "max_gap_seconds": 3, "sequence": "gap_greater_resets_then_rearms", "events": [{"camera": 1, "track": "a", "event_time": 4.5}, {"camera": 1, "track": "a", "event_time": 12.5}]},
+    {"id": "gap_2_kept_at_g_max_2", "max_gap_seconds": 2, "sequence": "gap_equal_keeps_continuity", "events": [{"camera": 1, "track": "a", "event_time": 4}]}
+  ],
+  "between_upright_and_lying": [
+    {"id": "save_of_b_activates", "action": "save_b", "events": []},
+    {"id": "rejected_save", "action": "save_invalid", "events": [{"camera": 1, "track": "a", "event_time": 3}]},
+    {"id": "stale_save", "action": "save_stale", "events": [{"camera": 1, "track": "a", "event_time": 3}]},
+    {"id": "get", "action": "get", "events": [{"camera": 1, "track": "a", "event_time": 3}]}
+  ],
+  "pruned": [
+    {"id": "file_at_cursor_pruned", "prune": true, "events": []},
+    {"id": "nothing_pruned", "prune": false, "events": [{"camera": 1, "track": "a", "event_time": 3}]}
+  ]
+}

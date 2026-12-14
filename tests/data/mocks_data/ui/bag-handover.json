@@ -1,0 +1,133 @@
+{
+  "invalid_default_enabled": [null, 1, "yes"],
+  "stale_version": "0000000000000000",
+  "now": "2026-11-17T12:00:00Z",
+  "events": [
+    {
+      "event_id": "bag-handover-ui-event",
+      "camera_id": 1,
+      "object_track_id": "bag-receiver-ui",
+      "event_type": "bag_handover",
+      "event_time": "2026-11-17T11:10:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.54,
+        "right": 0.58,
+        "top": 0.2,
+        "bottom": 0.4
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "giver_track_id": "bag-giver-ui",
+        "meeting_time": "2026-11-17T11:10:00.000000Z"
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "a52ed834ac6be67a"
+    },
+    {
+      "event_id": "fict-vehicle-exit-1",
+      "camera_id": 1,
+      "object_track_id": "fictional-person-track",
+      "event_type": "vehicle_exit",
+      "event_time": "2026-11-17T11:10:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.54,
+        "right": 0.58,
+        "top": 0.2,
+        "bottom": 0.4
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "vehicle_track_id": "fictional-vehicle-track",
+        "distance": 0.08
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "a52ed834ac6be67a"
+    }
+  ],
+  "unsaved": {
+    "version": null,
+    "camera_id": 1,
+    "enabled": false,
+    "saved": false
+  },
+  "saved": {
+    "version": "bag-ui-v1",
+    "camera_id": 1,
+    "enabled": true,
+    "saved": true
+  },
+  "enable": {
+    "enabled": true
+  },
+  "disable": {
+    "enabled": false
+  },
+  "failure": {
+    "detail": "Fictional bag handover save failure"
+  },
+  "api_invalid": [
+    {
+      "name": "not-a-boolean",
+      "body": {
+        "enabled": "yes"
+      },
+      "field": "enabled"
+    },
+    {
+      "name": "number",
+      "body": {
+        "enabled": 1
+      },
+      "field": "enabled"
+    },
+    {
+      "name": "missing-enabled",
+      "body": {},
+      "field": "enabled"
+    },
+    {
+      "name": "threshold",
+      "body": {
+        "enabled": true,
+        "handover_window": 30
+      },
+      "field": "handover_window"
+    },
+    {
+      "name": "all-thresholds",
+      "body": {
+        "minimum_class_score": 0.75,
+        "bag_frame_count": 5,
+        "bag_window": 2,
+        "no_bag_time": 2,
+        "minimum_time_seen": 1,
+        "meeting_margin": 0.5,
+        "handover_window": 10,
+        "max_gap_seconds": 2
+      },
+      "field": "enabled"
+    }
+  ]
+}

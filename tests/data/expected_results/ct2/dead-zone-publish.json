@@ -1,0 +1,36 @@
+{
+  "_comment": "Expected Dead Zone events in dead_zone.statistical.jsonl (#1081, FR-294, #984) for the cases in tests/data/samples_data/ct2/dead_zone/publish.json. Track names are those of sequences.json; track_ids are compared sorted. The anomaly's share is flagged / observed prior dates, as a fraction; its feature_name is not pinned here (data model 01 documents it). baseline_id is the dead_zone entry's of GET /cameras/1/baselines (#1077).",
+  "event_file": "dead_zone.statistical.jsonl",
+  "event": {
+    "event_type": "dead_zone",
+    "detector": "statistical",
+    "camera_id": 1,
+    "class_type": "Human",
+    "zone_id": null,
+    "related_track_id": null,
+    "schema_version": 1
+  },
+  "cases": {
+    "share_7_0": {
+      "event_time": "2026-11-22T02:30:00.000000Z",
+      "object_track_id": "p1",
+      "track_ids": ["p1"],
+      "bounding_box": {"left": 0.25, "top": 0.5, "right": 0.375, "bottom": 0.875},
+      "anomaly": {"value": 0.0, "threshold": 0.05, "baseline_sample_count": 7, "local_hour": 3}
+    },
+    "share_20_1": {
+      "event_time": "2026-11-22T02:30:00.000000Z",
+      "object_track_id": "p1",
+      "track_ids": ["p1"],
+      "bounding_box": {"left": 0.25, "top": 0.5, "right": 0.375, "bottom": 0.875},
+      "anomaly": {"value": 0.05, "threshold": 0.05, "baseline_sample_count": 20, "local_hour": 3}
+    },
+    "several_tracks": {
+      "event_time": "2026-11-22T02:30:00.000000Z",
+      "object_track_id": "p1",
+      "track_ids": ["p1", "p2"],
+      "bounding_box": {"left": 0.125, "top": 0.25, "right": 0.375, "bottom": 0.875},
+      "anomaly": {"value": 0.0, "threshold": 0.05, "baseline_sample_count": 7, "local_hour": 3}
+    }
+  }
+}

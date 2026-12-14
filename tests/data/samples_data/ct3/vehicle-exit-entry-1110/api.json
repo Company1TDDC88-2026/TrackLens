@@ -1,0 +1,12 @@
+{
+  "camera_id": 1,
+  "other_camera_id": 2,
+  "enable": {"enabled": true},
+  "disable": {"enabled": false},
+  "invalid": [
+    {"name": "not-a-boolean", "body": {"enabled": "yes"}, "field": "enabled"},
+    {"name": "missing-enabled", "body": {}, "field": "enabled"},
+    {"name": "threshold-key", "body": {"enabled": true, "memory": 30}, "field": "memory"}
+  ],
+  "stale_version": "0000000000000000"
+}

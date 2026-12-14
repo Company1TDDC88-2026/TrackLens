@@ -1,0 +1,13 @@
+{
+  "deployment": {
+    "jobId": 10,
+    "commit": "fictional-deployed-commit",
+    "environment": "staging",
+    "url": "https://staging.example.test",
+    "finishedAt": "2026-10-16T10:00:00+00:00"
+  },
+  "trace": "deploy.sh: https://staging.example.test asks for the password, http redirects to https, and /health answers behind it\nfictional-secret",
+  "invalidTimes": [null, "not-a-date", "2026-10-16T10:00:00", 42],
+  "validTime": "2026-10-16T10:00:00+00:00",
+  "pipelineCommit": "fictional-newer-pipeline-commit"
+}

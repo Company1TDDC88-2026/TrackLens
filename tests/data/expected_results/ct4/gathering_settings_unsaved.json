@@ -1,0 +1,15 @@
+{
+  "camera_id": 7,
+  "version": null,
+  "saved": false,
+  "enabled": false,
+  "sensitivity_level": "rare",
+  "gathering_percentile": 0.98,
+  "r_gather": 0.1,
+  "t_confirm": 5,
+  "t_gap": 10,
+  "n_min_group": 3,
+  "n_min_baseline": 50,
+  "learning_window_days": 7,
+  "timezone": "Europe/Stockholm"
+}

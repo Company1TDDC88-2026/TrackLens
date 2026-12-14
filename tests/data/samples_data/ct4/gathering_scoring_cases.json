@@ -1,0 +1,51 @@
+{
+  "_comment": "Synthetic inputs for Gathering scoring (#878). The cases are the issue's agreed examples plus a minimum group size above every baseline size; readiness and paths use small n_min_baseline values for the arithmetic only.",
+  "cases": [
+    {"baseline_sizes": [3, 3, 4, 4, 5], "group_size": 5, "gathering_percentile": 0.95, "n_min_group": 3},
+    {"baseline_sizes": [3, 3, 4, 4, 5], "group_size": 6, "gathering_percentile": 0.95, "n_min_group": 3},
+    {"baseline_sizes": [3, 3, 3], "group_size": 3, "gathering_percentile": 0.98, "n_min_group": 3},
+    {"baseline_sizes": [3, 3, 4, 4, 5], "group_size": 5, "gathering_percentile": 0.9, "n_min_group": 3},
+    {"baseline_sizes": [3, 3, 4, 4, 5], "group_size": 7, "gathering_percentile": 0.5, "n_min_group": 7}
+  ],
+  "configuration": {
+    "enabled": true,
+    "r_gather": 0.1,
+    "t_confirm": 10,
+    "t_gap": 30,
+    "n_min_group": 3,
+    "n_min_baseline": 5,
+    "gathering_percentile": 0.9,
+    "learning_window_days": 30,
+    "timezone": "Europe/Stockholm"
+  },
+  "readiness": [
+    {"name": "empty", "sizes": []},
+    {"name": "one_below_minimum", "sizes": [3, 3, 4, 4]},
+    {"name": "exact_minimum", "sizes": [3, 3, 4, 4, 5]}
+  ],
+  "group": {"camera_id": 1, "moment": "2026-11-18T13:30:00.000000Z", "track_ids": ["a", "b", "c", "d", "e"], "size": 5, "common_point": [0.5, 0.5]},
+  "frame_buckets": [
+    {"date": "2026-11-17", "hour": 14, "size_counts": {"3": 2, "4": 2, "5": 1}},
+    {"date": "2026-11-17", "hour": 15, "size_counts": {"9": 10}}
+  ],
+  "track_baseline_groups": [
+    {"camera_id": 1, "moment": "2026-11-17T13:01:00.000000Z", "track_ids": ["p1", "p2", "p3"], "size": 3},
+    {"camera_id": 1, "moment": "2026-11-17T13:02:00.000000Z", "track_ids": ["p4", "p5", "p6"], "size": 3},
+    {"camera_id": 1, "moment": "2026-11-17T13:03:00.000000Z", "track_ids": ["p1", "p2", "p3", "p4"], "size": 4},
+    {"camera_id": 1, "moment": "2026-11-17T13:04:00.000000Z", "track_ids": ["p5", "p6", "p7", "p8"], "size": 4},
+    {"camera_id": 1, "moment": "2026-11-17T13:05:00.000000Z", "track_ids": ["p1", "p2", "p3", "p4", "p5"], "size": 5},
+    {"camera_id": 1, "moment": "2026-11-17T14:05:00.000000Z", "track_ids": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9"], "size": 9}
+  ],
+  "track_record": {
+    "record_id": "0000000000000878",
+    "camera_id": 1,
+    "payload": {
+      "track_id": "00000000-0000-4000-8000-000000000878",
+      "start_time": "2026-11-18T13:40:00.000000Z",
+      "end_time": "2026-11-18T13:45:00.000000Z",
+      "class_type": "Human",
+      "path": [{"t": "2026-11-18T13:45:00.000000Z", "box": {"left": 0.1, "top": 0.1, "right": 0.2, "bottom": 0.3}}]
+    }
+  },
+  "records_file": "2026-11-18T13.jsonl"
+}

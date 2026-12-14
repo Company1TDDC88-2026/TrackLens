@@ -1,0 +1,446 @@
+{
+  "payload-exit": {
+    "full": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:03.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ]
+  },
+  "payload-entry": {
+    "full": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:04.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ]
+  },
+  "reset-vehicles": {
+    "prefix": [],
+    "forward": [],
+    "control-forward": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:34.000000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ],
+    "backward": [],
+    "control-backward": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:10.000000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ]
+  },
+  "reset-pending-exit": {
+    "prefix": [],
+    "forward": [],
+    "control-forward": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:33.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ],
+    "backward": [],
+    "control-backward": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:09.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ]
+  },
+  "reset-pending-entry": {
+    "prefix": [],
+    "forward": [],
+    "control-forward": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:34.000000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ],
+    "backward": [],
+    "control-backward": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:09.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ]
+  },
+  "reset-exit-history": {
+    "prefix": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:33.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ],
+    "forward": [],
+    "backward": [],
+    "control-forward": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:43.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ],
+    "control-backward": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_exit",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:13.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ]
+  },
+  "reset-entry-history": {
+    "prefix": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:34.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ],
+    "forward": [],
+    "backward": [],
+    "control-forward": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:44.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ],
+    "control-backward": [
+      {
+        "camera_id": 1,
+        "event_type": "vehicle_entry",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:14.500000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ]
+  },
+  "reset-camera-scope": {
+    "prefix": [],
+    "forward": [
+      {
+        "camera_id": 2,
+        "event_type": "vehicle_entry",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:34.000000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ],
+    "control-forward": [
+      {
+        "camera_id": 2,
+        "event_type": "vehicle_entry",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:34.000000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ],
+    "backward": [
+      {
+        "camera_id": 2,
+        "event_type": "vehicle_entry",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:34.000000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ],
+    "control-backward": [
+      {
+        "camera_id": 2,
+        "event_type": "vehicle_entry",
+        "object_track_id": "00000000-0000-4000-8000-086500000002",
+        "related_track_id": null,
+        "event_time": "2026-11-18T10:00:34.000000Z",
+        "bounding_box": {
+          "left": 0.671875,
+          "top": 0.515625,
+          "right": 0.703125,
+          "bottom": 0.578125
+        },
+        "class_type": "Human",
+        "zone_id": null,
+        "attributes": {
+          "vehicle_track_id": "00000000-0000-4000-8000-086500000001",
+          "distance": 0.19327057620082783
+        },
+        "detector": "rule",
+        "anomaly": null
+      }
+    ]
+  }
+}

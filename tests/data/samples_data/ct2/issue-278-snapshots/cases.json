@@ -1,0 +1,212 @@
+{
+  "camera": {
+    "version": "cfg-test-1",
+    "camera_id": 1,
+    "host": "snapshot-camera.invalid",
+    "channel_id": 1,
+    "capture_topics": [
+      "com.axis.scene.object_track.v1"
+    ]
+  },
+  "rule": {
+    "camera_id": 1,
+    "grid_resolution": {
+      "rows": 3,
+      "columns": 3
+    },
+    "source_cells": [
+      {
+        "row": 1,
+        "column": 0
+      }
+    ],
+    "destination_cells": [
+      {
+        "row": 1,
+        "column": 2
+      }
+    ]
+  },
+  "records": [
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "0000000000027801",
+      "camera_id": 1,
+      "published_at": "2026-10-13T09:01:01.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "snapshot-camera.invalid/com.axis.scene.object_track.v1/2026-10-13T09.jsonl:1",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000002781",
+        "start_time": "2026-10-13T09:01:00.000000Z",
+        "end_time": "2026-10-13T09:01:01.000000Z",
+        "duration_s": 1,
+        "class_type": "Human",
+        "class_score": 0.7829,
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.7829,
+            "attributes": {
+              "upper_clothing_colors": [
+                {
+                  "name": "white",
+                  "score": 0.3329
+                }
+              ],
+              "lower_clothing_colors": [
+                {
+                  "name": "black",
+                  "score": 0.3812
+                }
+              ]
+            }
+          }
+        ],
+        "path": [
+          {
+            "t": "2026-10-13T09:01:00.000000Z",
+            "box": {
+              "left": 0.1,
+              "top": 0.45,
+              "right": 0.22,
+              "bottom": 0.55
+            }
+          },
+          {
+            "t": "2026-10-13T09:01:01.000000Z",
+            "box": {
+              "left": 0.77,
+              "top": 0.45,
+              "right": 0.89,
+              "bottom": 0.55
+            }
+          }
+        ],
+        "frame_track_ids": [
+          "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+        ]
+      }
+    },
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "0000000000027802",
+      "camera_id": 1,
+      "published_at": "2026-10-13T09:02:01.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "snapshot-camera.invalid/com.axis.scene.object_track.v1/2026-10-13T09.jsonl:2",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000002782",
+        "start_time": "2026-10-13T09:02:00.000000Z",
+        "end_time": "2026-10-13T09:02:01.000000Z",
+        "duration_s": 1,
+        "class_type": "Human",
+        "class_score": 0.7829,
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.7829,
+            "attributes": {
+              "upper_clothing_colors": [
+                {
+                  "name": "white",
+                  "score": 0.3329
+                }
+              ],
+              "lower_clothing_colors": [
+                {
+                  "name": "black",
+                  "score": 0.3812
+                }
+              ]
+            }
+          }
+        ],
+        "path": [
+          {
+            "t": "2026-10-13T09:02:00.000000Z",
+            "box": {
+              "left": 0.1,
+              "top": 0.45,
+              "right": 0.22,
+              "bottom": 0.55
+            }
+          },
+          {
+            "t": "2026-10-13T09:02:01.000000Z",
+            "box": {
+              "left": 0.77,
+              "top": 0.45,
+              "right": 0.89,
+              "bottom": 0.55
+            }
+          }
+        ],
+        "frame_track_ids": [
+          "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+        ]
+      }
+    },
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "0000000000027803",
+      "camera_id": 1,
+      "published_at": "2026-10-13T10:03:01.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "snapshot-camera.invalid/com.axis.scene.object_track.v1/2026-10-13T10.jsonl:3",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000002783",
+        "start_time": "2026-10-13T10:03:00.000000Z",
+        "end_time": "2026-10-13T10:03:01.000000Z",
+        "duration_s": 1,
+        "class_type": "Human",
+        "class_score": 0.7829,
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.7829,
+            "attributes": {
+              "upper_clothing_colors": [
+                {
+                  "name": "white",
+                  "score": 0.3329
+                }
+              ],
+              "lower_clothing_colors": [
+                {
+                  "name": "black",
+                  "score": 0.3812
+                }
+              ]
+            }
+          }
+        ],
+        "path": [
+          {
+            "t": "2026-10-13T10:03:00.000000Z",
+            "box": {
+              "left": 0.1,
+              "top": 0.45,
+              "right": 0.22,
+              "bottom": 0.55
+            }
+          },
+          {
+            "t": "2026-10-13T10:03:01.000000Z",
+            "box": {
+              "left": 0.77,
+              "top": 0.45,
+              "right": 0.89,
+              "bottom": 0.55
+            }
+          }
+        ],
+        "frame_track_ids": [
+          "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+        ]
+      }
+    }
+  ]
+}

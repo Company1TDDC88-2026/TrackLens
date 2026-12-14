@@ -1,0 +1,100 @@
+{
+  "_comment": "Synthetic input for #833's tests of detector-owned event files (ADR 0021, decision 4 and the runtime contract of 2026-11-16, point 4). sequences use the frame format, tracks and boxes of frame_detectors.json: vehicle is person h leaving car v at t 0 and getting back in at t 2, ended at t 2.1; later is h well after the other sequences. existing_rule_line is a line published before #833. unfinished_line is half a line, without its newline. legacy_events are completed-track rule events for watch.publish, and legacy_existing_line a line already in wrong_direction.rule.jsonl. gathering holds one Gathering event of the completed-track path (gathering.statistical.jsonl) and one of the frame path (gathering_frames.statistical.jsonl), both event_type gathering.",
+  "unowned_configuration": {
+    "ct1_test_unowned": {"1": {"version": "unowned-v1"}}
+  },
+  "sequences": {
+    "vehicle": [
+      {"t": 0.0, "d": [["h", "Human", "car"], ["v", "Car", "car"]]},
+      {"t": 1.0, "d": [["h", "Human", "out"], ["v", "Car", "car"]]},
+      {"t": 2.0, "d": [["h", "Human", "car"], ["v", "Car", "car"]]},
+      {"t": 2.1, "d": [["v", "Car", "car"]], "ended": ["h"]}
+    ],
+    "later": [
+      {"t": 6.0, "d": [["h", "Human", "out"]]},
+      {"t": 6.1, "d": [["h", "Human", "in"]]}
+    ]
+  },
+  "existing_rule_line": "{\"event_id\": \"0000000000000833\", \"camera_id\": 2, \"event_type\": \"rule_probe\", \"detector\": \"rule\", \"note\": \"published before #833\"}",
+  "unfinished_line": "{\"event_id\": \"00000000000008",
+  "legacy_existing_line": "{\"event_id\": \"0000000000000834\", \"camera_id\": 1, \"event_type\": \"wrong_direction\", \"detector\": \"rule\", \"note\": \"published before #833\"}",
+  "legacy_events": [
+    {
+      "event_id": "8330000000000001",
+      "camera_id": 1,
+      "object_track_id": "6b0f0c4e-8330-4000-8000-000000000001",
+      "event_type": "wrong_direction",
+      "detector": "rule",
+      "event_time": "2026-11-17T09:00:05.000000Z",
+      "schema_version": 1,
+      "config_version": "cfg-833",
+      "class_type": "Human",
+      "bounding_box": {"left": 0.1, "top": 0.1, "right": 0.2, "bottom": 0.3},
+      "anomaly": null,
+      "zone_id": "whole_frame",
+      "attributes": {"heading_degrees": 270.0}
+    },
+    {
+      "event_id": "8330000000000002",
+      "camera_id": 1,
+      "object_track_id": "6b0f0c4e-8330-4000-8000-000000000002",
+      "event_type": "tailgating",
+      "detector": "rule",
+      "event_time": "2026-11-17T09:00:07.000000Z",
+      "schema_version": 1,
+      "config_version": "cfg-833",
+      "class_type": "Human",
+      "bounding_box": {"left": 0.4, "top": 0.4, "right": 0.5, "bottom": 0.6},
+      "anomaly": null,
+      "zone_id": null,
+      "attributes": {
+        "leader_track_id": "6b0f0c4e-8330-4000-8000-000000000001",
+        "time_difference_s": 2.0
+      }
+    }
+  ],
+  "gathering": {
+    "gathering.statistical.jsonl": {
+      "event_id": "8330000000000003",
+      "camera_id": 1,
+      "object_track_id": "6b0f0c4e-8330-4000-8000-000000000003",
+      "event_type": "gathering",
+      "detector": "statistical",
+      "event_time": "2026-11-17T09:00:10.000000Z",
+      "schema_version": 1,
+      "config_version": "cfg-833",
+      "class_type": "Human",
+      "bounding_box": {"left": 0.1, "top": 0.1, "right": 0.6, "bottom": 0.6},
+      "anomaly": {"group_size": 3, "threshold": 2},
+      "zone_id": null,
+      "attributes": {
+        "track_ids": [
+          "6b0f0c4e-8330-4000-8000-000000000003",
+          "6b0f0c4e-8330-4000-8000-000000000004",
+          "6b0f0c4e-8330-4000-8000-000000000005"
+        ]
+      }
+    },
+    "gathering_frames.statistical.jsonl": {
+      "event_id": "8330000000000004",
+      "camera_id": 1,
+      "object_track_id": "6b0f0c4e-8330-4000-8000-000000000006",
+      "event_type": "gathering",
+      "detector": "statistical",
+      "event_time": "2026-11-17T11:00:10.000000Z",
+      "schema_version": 1,
+      "config_version": "cfg-833",
+      "class_type": "Human",
+      "bounding_box": {"left": 0.2, "top": 0.2, "right": 0.7, "bottom": 0.7},
+      "anomaly": {"group_size": 3, "threshold": 2},
+      "zone_id": null,
+      "attributes": {
+        "track_ids": [
+          "6b0f0c4e-8330-4000-8000-000000000006",
+          "6b0f0c4e-8330-4000-8000-000000000007",
+          "6b0f0c4e-8330-4000-8000-000000000008"
+        ]
+      }
+    }
+  }
+}

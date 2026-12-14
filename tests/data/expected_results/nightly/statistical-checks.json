@@ -1,0 +1,239 @@
+{
+  "description": "W-T 49-QA-37 and 49-QA-38 (#1198): binomial intervals worked out by hand from the binomial probabilities, and the likely cause for every combination of checks A, B and C (true passed, false failed, null not available).",
+  "intervals": [
+    {
+      "n": 0,
+      "p": 0.5,
+      "level": 0.99,
+      "interval": [
+        0,
+        0
+      ],
+      "why": "no units: no count"
+    },
+    {
+      "n": 10,
+      "p": 0.0,
+      "level": 0.99,
+      "interval": [
+        0,
+        0
+      ],
+      "why": "rate 0: always 0"
+    },
+    {
+      "n": 10,
+      "p": 1.0,
+      "level": 0.99,
+      "interval": [
+        10,
+        10
+      ],
+      "why": "rate 1: always n"
+    },
+    {
+      "n": 1,
+      "p": 0.5,
+      "level": 0.99,
+      "interval": [
+        0,
+        1
+      ],
+      "why": "P(0) = 0.5"
+    },
+    {
+      "n": 10,
+      "p": 0.5,
+      "level": 0.99,
+      "interval": [
+        1,
+        9
+      ],
+      "why": "P(X <= 0) = 1/1024 < 0.005 < P(X <= 1) = 11/1024; P(X <= 8) = 1013/1024 < 0.995 <= P(X <= 9) = 1023/1024"
+    },
+    {
+      "n": 10,
+      "p": 0.5,
+      "level": 0.5,
+      "interval": [
+        4,
+        6
+      ],
+      "why": "P(X <= 3) = 176/1024 < 0.25 < P(X <= 4) = 386/1024; P(X <= 5) = 638/1024 < 0.75 <= P(X <= 6) = 848/1024"
+    },
+    {
+      "n": 4,
+      "p": 0.1,
+      "level": 0.9,
+      "interval": [
+        0,
+        2
+      ],
+      "why": "P(X <= 0) = 0.6561 > 0.05; P(X <= 1) = 0.9477 < 0.95 <= P(X <= 2) = 0.9963"
+    }
+  ],
+  "causes": [
+    [
+      true,
+      true,
+      true,
+      "none"
+    ],
+    [
+      true,
+      true,
+      false,
+      "data or settings"
+    ],
+    [
+      true,
+      true,
+      null,
+      "none"
+    ],
+    [
+      true,
+      false,
+      true,
+      "scoring code"
+    ],
+    [
+      true,
+      false,
+      false,
+      "scoring code"
+    ],
+    [
+      true,
+      false,
+      null,
+      "scoring code"
+    ],
+    [
+      true,
+      null,
+      true,
+      "none"
+    ],
+    [
+      true,
+      null,
+      false,
+      "data or settings"
+    ],
+    [
+      true,
+      null,
+      null,
+      "none"
+    ],
+    [
+      false,
+      true,
+      true,
+      "baseline-building code"
+    ],
+    [
+      false,
+      true,
+      false,
+      "baseline-building code"
+    ],
+    [
+      false,
+      true,
+      null,
+      "baseline-building code"
+    ],
+    [
+      false,
+      false,
+      true,
+      "baseline-building code"
+    ],
+    [
+      false,
+      false,
+      false,
+      "baseline-building code"
+    ],
+    [
+      false,
+      false,
+      null,
+      "baseline-building code"
+    ],
+    [
+      false,
+      null,
+      true,
+      "baseline-building code"
+    ],
+    [
+      false,
+      null,
+      false,
+      "baseline-building code"
+    ],
+    [
+      false,
+      null,
+      null,
+      "baseline-building code"
+    ],
+    [
+      null,
+      true,
+      true,
+      "none"
+    ],
+    [
+      null,
+      true,
+      false,
+      "data or settings"
+    ],
+    [
+      null,
+      true,
+      null,
+      "none"
+    ],
+    [
+      null,
+      false,
+      true,
+      "scoring code"
+    ],
+    [
+      null,
+      false,
+      false,
+      "scoring code"
+    ],
+    [
+      null,
+      false,
+      null,
+      "scoring code"
+    ],
+    [
+      null,
+      null,
+      true,
+      "none"
+    ],
+    [
+      null,
+      null,
+      false,
+      "data or settings"
+    ],
+    [
+      null,
+      null,
+      null,
+      "none"
+    ]
+  ]
+}

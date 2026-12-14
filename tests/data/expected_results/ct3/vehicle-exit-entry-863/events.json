@@ -1,0 +1,389 @@
+{
+  "rectangle-top-left": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.234475,
+        "top": 0.34385,
+        "right": 0.265725,
+        "bottom": 0.40635
+      }
+    }
+  ],
+  "rectangle-top-right": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.734275,
+        "top": 0.34385,
+        "right": 0.765525,
+        "bottom": 0.40635
+      }
+    }
+  ],
+  "rectangle-bottom-left": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.234475,
+        "top": 0.59365,
+        "right": 0.265725,
+        "bottom": 0.65615
+      }
+    }
+  ],
+  "rectangle-bottom-right": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.734275,
+        "top": 0.59365,
+        "right": 0.765525,
+        "bottom": 0.65615
+      }
+    }
+  ],
+  "side-left-inside": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.234475,
+        "top": 0.46875,
+        "right": 0.265725,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "side-left-outside": [],
+  "side-right-inside": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.734275,
+        "top": 0.46875,
+        "right": 0.765525,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "side-right-outside": [],
+  "side-top-inside": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.484375,
+        "top": 0.34385,
+        "right": 0.515625,
+        "bottom": 0.40635
+      }
+    }
+  ],
+  "side-top-outside": [],
+  "side-bottom-inside": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.484375,
+        "top": 0.59365,
+        "right": 0.515625,
+        "bottom": 0.65615
+      }
+    }
+  ],
+  "side-bottom-outside": [],
+  "scaled-width-large": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.46875,
+        "right": 0.703125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "scaled-width-small": [],
+  "scaled-height-large": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.484375,
+        "top": 0.5625,
+        "right": 0.515625,
+        "bottom": 0.625
+      }
+    }
+  ],
+  "scaled-height-small": [],
+  "margin-default": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.46875,
+        "right": 0.703125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "margin-zero": [],
+  "margin-one": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.796875,
+        "top": 0.46875,
+        "right": 0.828125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "margin-half-outside": [],
+  "case-05-parked": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.46875,
+        "right": 0.703125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "case-05-moving": [],
+  "vertical-wide": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.45125,
+        "right": 0.703125,
+        "bottom": 0.51375
+      }
+    }
+  ],
+  "vertical-square-fast": [],
+  "vertical-square-slow": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.42875,
+        "right": 0.703125,
+        "bottom": 0.49125
+      }
+    }
+  ],
+  "vertical-tall": [],
+  "movement-default-below": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.637875,
+        "top": 0.46875,
+        "right": 0.669125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "movement-default-above": [],
+  "movement-binary-below": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.6328125,
+        "top": 0.46875,
+        "right": 0.6640625,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "movement-binary-equal": [],
+  "movement-binary-above": [],
+  "movement-loose-limit": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.65625,
+        "top": 0.46875,
+        "right": 0.6875,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "movement-default-strict": [],
+  "recent-motion-parked": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.46875,
+        "right": 0.703125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "recent-motion": [],
+  "old-motion": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:05.000000Z",
+      "bounding_box": {
+        "left": 0.734375,
+        "top": 0.46875,
+        "right": 0.765625,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "old-motion-long-window": [],
+  "recent-motion-short-window": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.46875,
+        "right": 0.703125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "recent-motion-default-window": [],
+  "case-06-stopped": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:03.000000Z",
+      "bounding_box": {
+        "left": 0.796875,
+        "top": 0.46875,
+        "right": 0.828125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "case-06-moving": [],
+  "stopped-then-moving-control": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:06.000000Z",
+      "bounding_box": {
+        "left": 0.796875,
+        "top": 0.46875,
+        "right": 0.828125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "stopped-then-moving": [],
+  "latest-box-remembered": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:06.000000Z",
+      "bounding_box": {
+        "left": 0.796875,
+        "top": 0.46875,
+        "right": 0.828125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "old-box-rejected": [],
+  "case-12-before-expiry": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:01:00.500000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.46875,
+        "right": 0.703125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "case-12-after-expiry": [],
+  "memory-default-11": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:13.500000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.46875,
+        "right": 0.703125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "memory-ten-expired": [],
+  "memory-ten-retained": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:00:10.500000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.46875,
+        "right": 0.703125,
+        "bottom": 0.53125
+      }
+    }
+  ],
+  "memory-refreshed-latest-observation": [
+    {
+      "event_type": "vehicle_exit",
+      "object_track_id": "00000000-0000-4000-8000-086300000002",
+      "event_time": "2026-11-18T09:01:10.000000Z",
+      "bounding_box": {
+        "left": 0.671875,
+        "top": 0.46875,
+        "right": 0.703125,
+        "bottom": 0.53125
+      }
+    }
+  ]
+}

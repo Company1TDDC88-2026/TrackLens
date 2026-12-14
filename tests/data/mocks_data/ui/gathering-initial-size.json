@@ -1,0 +1,15 @@
+{
+  "_comment": "Fictional #1190 / FR-218 Query API event variants, applied to the frame/track templates in gathering-events.json. No later growth is expected.",
+  "track_ids": {
+    "a": "00000000-0000-4000-8000-000000000001",
+    "b": "00000000-0000-4000-8000-000000000002",
+    "c": "00000000-0000-4000-8000-000000000003",
+    "d": "00000000-0000-4000-8000-000000000004"
+  },
+  "matrix": [
+    {"name": "minimum-two-actual-three", "minimum": 2, "members": "abc", "size": 3},
+    {"name": "minimum-three-actual-four", "minimum": 3, "members": "abcd", "size": 4},
+    {"name": "minimum-two-actual-four", "minimum": 2, "members": "abcd", "size": 4},
+    {"name": "minimum-three-actual-three", "minimum": 3, "members": "abc", "size": 3}
+  ]
+}

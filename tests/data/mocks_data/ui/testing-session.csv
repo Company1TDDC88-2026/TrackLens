@@ -1,0 +1,4 @@
+event_id,event_time,event_type,camera_id,detection_topic,detection_method,incident_id,clip_url
+evt-frame,2026-11-23T09:01:04Z,gathering,1,frame,statistical,,
+evt-track,2026-11-23T08:59:12Z,gathering,2,track,statistical,,
+evt-legacy,2026-11-23T09:05:12Z,wrong_direction,2,,,,

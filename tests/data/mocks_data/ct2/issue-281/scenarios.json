@@ -1,0 +1,343 @@
+{
+  "target_issue": 281,
+  "test_issue": 306,
+  "baseline": "8dbd05dd8792d1ff795845bd2b81f85cb4c45584",
+  "source_plan": "Original CT2 test plan amended by user-selected ADR 0016 and latest contract-first TDD clarification, 2026-10-15",
+  "scenario_schema": "Executable contract-first TDD cases; first observed red stage is recorded separately from later behaviour assertions",
+  "contract": {
+    "reference": "https://gitlab.liu.se/tddc88-2026/company1/-/blob/16ed9b11c809c4fe141cdf672b077aeeff13429c/docs/decisions/0016-rule-configurations-per-camera-and-type.md",
+    "source_sha": "16ed9b11c809c4fe141cdf672b077aeeff13429c",
+    "formal_document_status": "Accepted",
+    "test_scope_authorization": "User explicitly directed all packages to follow ADR 0016 on 2026-10-14; this does not change the formal ADR status or requirements files.",
+    "store": {
+      "save": "save(camera_id, type, configuration)",
+      "get": "get(camera_id, type)",
+      "delete": "delete(camera_id, type)",
+      "types": [
+        "wrong_direction",
+        "forbidden_zone",
+        "long_dwell"
+      ],
+      "path": "<RULES_DIR>/<namespace>/<camera_id>/<type>.json",
+      "version_recipe": "first 16 lowercase hex SHA256 of UTF-8 json.dumps(other file fields, sort_keys=True), as ADR 0010",
+      "legacy": "not migrated; remove during authorized cutover and re-save via Admin"
+    },
+    "api": {
+      "routes": {
+        "PUT": "PUT /cameras/{camera_id}/rules/{type}",
+        "GET": "GET /cameras/{camera_id}/rules/{type}",
+        "DELETE": "DELETE /cameras/{camera_id}/rules/{type}"
+      },
+      "put_body": "configuration without camera_id/version",
+      "warnings": "list of strings in save response; empty except long_dwell max_seconds=600",
+      "invalid_status": 422,
+      "proposed_not_frozen_statuses": {
+        "missing_get": 404,
+        "delete_including_absent": 204,
+        "unknown_type": 404
+      },
+      "error_envelope": "CT1 freeze pending: detail or errors; no exact envelope/message asserted",
+      "successful_put_status": "not explicitly fixed in ADR; CT1 confirmation pending",
+      "unconfigured_camera_status": 404
+    },
+    "detectors": {
+      "wrong_direction": "detect_configured_wrong_way(record, configuration)",
+      "forbidden_zone": "detect_configured_forbidden_zone(record, configuration)",
+      "long_dwell": "detect_configured_long_dwell(record, configuration)"
+    },
+    "dispatcher": "evaluate_track(record, store)",
+    "events": {
+      "detector": "rule",
+      "anomaly": null,
+      "zone_id": null,
+      "timestamp": "YYYY-MM-DDThh:mm:ss.ffffffZ",
+      "snapshots": "<event_type>.rule.jsonl",
+      "long_dwell_attributes": [
+        "duration_s",
+        "limit_s"
+      ],
+      "forbidden_zone": "at most one event per track, first entry; attributes={} ",
+      "long_dwell_box": "last path position at or before start_time + max_seconds"
+    },
+    "history": "retain published lines after delete/disable/change; future receipts only; replay from cleared output uses current rules, not historical rules",
+    "camera_layout": "AD-19 on current main: one watcher, all configured cameras, shared snapshots containing every camera",
+    "tdd_scope_authorization": "User clarified that tests define the contracts and implementation follows, 2026-10-15. This supersedes the earlier execution prerequisite: a missing declared interface is intentional TDD contract red, not a test-delivery blocker."
+  },
+  "scenarios": [
+    {
+      "candidate_id": "42-48",
+      "original_candidate": "42-18",
+      "candidate_function": "test_42_48_delete_only_removes_selected_rule",
+      "requirements": "#281 / FR-108",
+      "status": "TDD test delivery ready for review; contract/behaviour red verified",
+      "contract_status": "User explicitly directed all packages to follow ADR 0016 on 2026-10-14; this does not change the formal ADR status or requirements files.",
+      "execution_status": "3 xfail",
+      "given": "Use issue-scoped fictional inputs and independent fixed expected data below. Real calls must reach the behaviour being checked.",
+      "action_and_observation": "DELETE /cameras/{camera_id}/rules/{type} for each type; get selected config absent, others unchanged; future matching record excludes selected type. Status codes remain proposed pending CT1 freeze.",
+      "blockers": [],
+      "test_file": "tests/python/level2/api/test_rule_configuration_delete.py",
+      "observed_cases": [
+        {
+          "case": "test_42_48_delete_only_removes_selected_rule[wrong_direction]",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.api.test_rule_configuration_delete.RuleContractNotImplemented: ADR 0016 PUT /cameras/1/rules/wrong_direction: HTTP 404"
+        },
+        {
+          "case": "test_42_48_delete_only_removes_selected_rule[forbidden_zone]",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.api.test_rule_configuration_delete.RuleContractNotImplemented: ADR 0016 PUT /cameras/1/rules/wrong_direction: HTTP 404"
+        },
+        {
+          "case": "test_42_48_delete_only_removes_selected_rule[long_dwell]",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.api.test_rule_configuration_delete.RuleContractNotImplemented: ADR 0016 PUT /cameras/1/rules/wrong_direction: HTTP 404"
+        }
+      ],
+      "implementation_gaps": [
+        "tests.python.level2.api.test_rule_configuration_delete.RuleContractNotImplemented: ADR 0016 PUT /cameras/1/rules/wrong_direction: HTTP 404"
+      ],
+      "red_stage_counts": {
+        "contract": 3
+      }
+    },
+    {
+      "candidate_id": "42-49",
+      "original_candidate": "42-19",
+      "candidate_function": "test_42_49_deleted_rule_stops_future_detection",
+      "requirements": "#281 / FR-108",
+      "status": "TDD test delivery ready for review; contract/behaviour red verified",
+      "contract_status": "User explicitly directed all packages to follow ADR 0016 on 2026-10-14; this does not change the formal ADR status or requirements files.",
+      "execution_status": "3 xfail",
+      "given": "Use issue-scoped fictional inputs and independent fixed expected data below. Real calls must reach the behaviour being checked.",
+      "action_and_observation": "Delete one type using real store; next distinct positive-control Human track triggers remaining enabled types only.",
+      "blockers": [],
+      "test_file": "tests/python/level2/ct2/test_ct2_delete.py",
+      "observed_cases": [
+        {
+          "case": "test_42_49_deleted_rule_stops_future_detection[wrong_direction]",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.ct2.test_ct2_delete.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type), delete(camera_id, type)"
+        },
+        {
+          "case": "test_42_49_deleted_rule_stops_future_detection[forbidden_zone]",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.ct2.test_ct2_delete.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type), delete(camera_id, type)"
+        },
+        {
+          "case": "test_42_49_deleted_rule_stops_future_detection[long_dwell]",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.ct2.test_ct2_delete.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type), delete(camera_id, type)"
+        }
+      ],
+      "implementation_gaps": [
+        "tests.python.level2.ct2.test_ct2_delete.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type), delete(camera_id, type)"
+      ],
+      "red_stage_counts": {
+        "contract": 3
+      }
+    },
+    {
+      "candidate_id": "42-50",
+      "original_candidate": "42-20",
+      "candidate_function": "test_42_50_deleting_rule_keeps_published_events",
+      "requirements": "#281 / FR-108 + issuesvar",
+      "status": "TDD test delivery ready for review; contract/behaviour red verified",
+      "contract_status": "User explicitly directed all packages to follow ADR 0016 on 2026-10-14; this does not change the formal ADR status or requirements files.",
+      "execution_status": "3 xfail",
+      "given": "Use issue-scoped fictional inputs and independent fixed expected data below. Real calls must reach the behaviour being checked.",
+      "action_and_observation": "Publish previous events, then delete/disable/edit a rule. Prior snapshot rows and event IDs remain, no withdrawal; only later receipts use new configuration. Cleared-output cutover is separate.",
+      "blockers": [],
+      "test_file": "tests/python/level2/ct2/test_ct2_delete.py",
+      "observed_cases": [
+        {
+          "case": "test_42_50_deleting_rule_keeps_published_events[wrong_direction]",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.ct2.test_ct2_delete.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type), delete(camera_id, type)"
+        },
+        {
+          "case": "test_42_50_deleting_rule_keeps_published_events[forbidden_zone]",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.ct2.test_ct2_delete.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type), delete(camera_id, type)"
+        },
+        {
+          "case": "test_42_50_deleting_rule_keeps_published_events[long_dwell]",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.ct2.test_ct2_delete.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type), delete(camera_id, type)"
+        }
+      ],
+      "implementation_gaps": [
+        "tests.python.level2.ct2.test_ct2_delete.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type), delete(camera_id, type)"
+      ],
+      "red_stage_counts": {
+        "contract": 3
+      }
+    }
+  ],
+  "semantic_inputs": {
+    "initial_configurations": {
+      "1": {
+        "wrong_direction": {
+          "grid_resolution": {
+            "rows": 3,
+            "columns": 4
+          },
+          "source_cells": [
+            {
+              "row": 1,
+              "column": 0
+            }
+          ],
+          "destination_cells": [
+            {
+              "row": 1,
+              "column": 3
+            }
+          ]
+        },
+        "forbidden_zone": {
+          "grid_resolution": {
+            "rows": 2,
+            "columns": 4
+          },
+          "forbidden_cells": [
+            {
+              "row": 1,
+              "column": 3
+            }
+          ]
+        },
+        "long_dwell": {
+          "max_seconds": 10
+        }
+      },
+      "2": {
+        "wrong_direction": {
+          "grid_resolution": {
+            "rows": 2,
+            "columns": 2
+          },
+          "source_cells": [
+            {
+              "row": 0,
+              "column": 1
+            }
+          ],
+          "destination_cells": [
+            {
+              "row": 0,
+              "column": 0
+            }
+          ]
+        },
+        "forbidden_zone": {
+          "grid_resolution": {
+            "rows": 4,
+            "columns": 4
+          },
+          "forbidden_cells": [
+            {
+              "row": 0,
+              "column": 0
+            },
+            {
+              "row": 0,
+              "column": 1
+            }
+          ]
+        },
+        "long_dwell": {
+          "max_seconds": 20
+        }
+      }
+    },
+    "records": [
+      {
+        "record_type": "track_completed",
+        "schema_version": 1,
+        "record_id": "04ebf77837977365",
+        "camera_id": 1,
+        "published_at": "2026-10-14T09:00:15.000000Z",
+        "source_topic": "com.axis.scene.object_track.v1",
+        "raw_ref": "fictional-adr16.jsonl:1",
+        "payload": {
+          "track_id": "00000000-0000-4000-8000-000000000afa",
+          "class_type": "Human",
+          "start_time": "2026-10-14T09:00:00.000000Z",
+          "end_time": "2026-10-14T09:00:15.000000Z",
+          "duration_s": 15.0,
+          "path": [
+            {
+              "t": "2026-10-14T09:00:00.000000Z",
+              "box": {
+                "left": 0.05,
+                "top": 0.5499999999999999,
+                "right": 0.15000000000000002,
+                "bottom": 0.65
+              }
+            },
+            {
+              "t": "2026-10-14T09:00:15.000000Z",
+              "box": {
+                "left": 0.85,
+                "top": 0.5499999999999999,
+                "right": 0.9500000000000001,
+                "bottom": 0.65
+              }
+            }
+          ]
+        }
+      },
+      {
+        "record_type": "track_completed",
+        "schema_version": 1,
+        "record_id": "0d1208e9689575e2",
+        "camera_id": 1,
+        "published_at": "2026-10-14T09:00:15.000000Z",
+        "source_topic": "com.axis.scene.object_track.v1",
+        "raw_ref": "fictional-adr16.jsonl:1",
+        "payload": {
+          "track_id": "00000000-0000-4000-8000-000000000afb",
+          "class_type": "Human",
+          "start_time": "2026-10-14T09:00:00.000000Z",
+          "end_time": "2026-10-14T09:00:15.000000Z",
+          "duration_s": 15.0,
+          "path": [
+            {
+              "t": "2026-10-14T09:00:00.000000Z",
+              "box": {
+                "left": 0.05,
+                "top": 0.5499999999999999,
+                "right": 0.15000000000000002,
+                "bottom": 0.65
+              }
+            },
+            {
+              "t": "2026-10-14T09:00:15.000000Z",
+              "box": {
+                "left": 0.85,
+                "top": 0.5499999999999999,
+                "right": 0.9500000000000001,
+                "bottom": 0.65
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "delete_types": [
+      "wrong_direction",
+      "forbidden_zone",
+      "long_dwell"
+    ]
+  },
+  "verification_base": "16ed9b11c809c4fe141cdf672b077aeeff13429c"
+}

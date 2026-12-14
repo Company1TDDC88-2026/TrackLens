@@ -1,0 +1,21 @@
+{
+  "_comment": "Fictional Admin state for #1292 (Statistical Tailgating removed, 49-CT2-19). Camera 1 has a saved rule-based tailgating rule and a proximity.json that is still on disk; Admin must neither show a Statistical view for Tailgating nor request the proximity routes in forbidden.",
+  "tailgating": {
+    "version": "tailgating-1292-v1",
+    "camera_id": 1,
+    "grid_resolution": {"rows": 3, "columns": 4},
+    "source_cells": [{"row": 0, "column": 1}],
+    "destination_cells": [{"row": 2, "column": 3}],
+    "min_delta": 0.5,
+    "max_delta": 4,
+    "enabled": true
+  },
+  "proximity": {
+    "version": "proximity-1292-v1",
+    "camera_id": 1,
+    "percentile": 0.1,
+    "n_min": 50,
+    "timezone": "Europe/Stockholm"
+  },
+  "forbidden": ["/rules/proximity", "/baselines/proximity"]
+}

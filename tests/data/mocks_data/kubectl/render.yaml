@@ -1,0 +1,185 @@
+# What the stub kubectl answers to `kubectl kustomize`: a minimal render in
+# the shape Kustomize prints. The test fills in {env}, {namespace}, {image}
+# and {postgres_password}. Every value is fictional; staging.example.test is
+# the Ingress host the check after a deploy calls.
+apiVersion: v1
+data:
+  DATABASE_URL: postgresql://tracklens@{env}-postgres:5432/tracklens
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/instance: company1-{env}
+  name: {env}-app-env-4dh8dbhtm5
+  namespace: {namespace}
+---
+apiVersion: v1
+data:
+  password: {postgres_password}
+kind: Secret
+metadata:
+  labels:
+    app.kubernetes.io/instance: company1-{env}
+  name: {env}-postgres-5b8t2c7m4f
+  namespace: {namespace}
+type: Opaque
+---
+apiVersion: v1
+data:
+  .dockerconfigjson: e30=
+kind: Secret
+metadata:
+  labels:
+    app.kubernetes.io/instance: company1-{env}
+  name: {env}-registry-pull-7f9k2m8d4c
+  namespace: {namespace}
+type: kubernetes.io/dockerconfigjson
+---
+apiVersion: v1
+data:
+  auth: ZmljdGlvbmFs
+kind: Secret
+metadata:
+  labels:
+    app.kubernetes.io/instance: company1-{env}
+  name: {env}-ui-basic-auth-7h2k9d4m6t
+  namespace: {namespace}
+type: Opaque
+---
+apiVersion: v1
+data:
+  auth: ZmljdGlvbmFs
+kind: Secret
+metadata:
+  labels:
+    app.kubernetes.io/instance: company1-{env}
+  name: {env}-uplink-basic-auth-9c4m7k2d5x
+  namespace: {namespace}
+type: Opaque
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: company1-{env}
+  name: {env}-postgres
+  namespace: {namespace}
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/instance: company1-{env}
+    app.kubernetes.io/name: postgres
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/instance: company1-{env}
+  name: {env}-app
+  namespace: {namespace}
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: company1-{env}
+      app.kubernetes.io/name: app
+  serviceName: {env}-app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: company1-{env}
+        app.kubernetes.io/name: app
+    spec:
+      containers:
+      - command:
+        - python
+        - -m
+        - company1.api.app
+        env:
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: {env}-postgres-5b8t2c7m4f
+        envFrom:
+        - configMapRef:
+            name: {env}-app-env-4dh8dbhtm5
+        image: {image}
+        name: api
+      imagePullSecrets:
+      - name: {env}-registry-pull-7f9k2m8d4c
+      volumes:
+      - name: ui-basic-auth
+        secret:
+          secretName: {env}-ui-basic-auth-7h2k9d4m6t
+      - name: uplink-basic-auth
+        secret:
+          secretName: {env}-uplink-basic-auth-9c4m7k2d5x
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/instance: company1-{env}
+  name: {env}-postgres
+  namespace: {namespace}
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: company1-{env}
+      app.kubernetes.io/name: postgres
+  serviceName: {env}-postgres
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: company1-{env}
+        app.kubernetes.io/name: postgres
+    spec:
+      containers:
+      - image: postgres:17.11@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3
+        name: postgres
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  labels:
+    app.kubernetes.io/instance: company1-{env}
+  name: {env}-postgres
+  namespace: {namespace}
+spec:
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/instance: company1-{env}
+          app.kubernetes.io/name: app
+    ports:
+    - port: 5432
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: company1-{env}
+      app.kubernetes.io/name: postgres
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  labels:
+    app.kubernetes.io/instance: company1-{env}
+  name: {env}-app
+  namespace: {namespace}
+spec:
+  ingressClassName: nginx-public
+  rules:
+  - host: staging.example.test
+    http:
+      paths:
+      - backend:
+          service:
+            name: {env}-app
+            port:
+              name: http
+        path: /
+        pathType: Prefix
+  tls:
+  - hosts:
+    - staging.example.test

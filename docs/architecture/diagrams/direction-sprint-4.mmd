@@ -1,0 +1,58 @@
+---
+config:
+  layout: elk
+  theme: neutral
+  themeVariables:
+    fontSize: 18px
+  flowchart:
+    curve: linear
+    useMaxWidth: false
+    nodeSpacing: 40
+    rankSpacing: 40
+  elk:
+    mergeEdges: false
+    nodePlacementStrategy: NETWORK_SIMPLEX
+    considerModelOrder: NODES_AND_EDGES
+---
+flowchart TB
+    UP["Upload from the lab computer<br/>runs on staging"]
+    ADMIN["Admin UI<br/>an editor for every type,<br/>statistics settings and baseline status"]
+
+    subgraph INPUT["Inputs"]
+        RAW[("Raw store")]
+        REC[("Completed tracks<br/>records")]
+        FRAMES[("Frames<br/>frame buffer, 600 s")]
+        CFG[("Configurations<br/>one file per camera and type,<br/>read by every detector")]
+    end
+
+    subgraph TRACKDET["On completed tracks"]
+        TR["Rule<br/>Wrong direction"]
+        TS["Statistical<br/>Wrong direction, Long dwell,<br/>High speed"]
+    end
+    subgraph FRP["On frames, in the frame rules process"]
+        FR["Rule<br/>Forbidden zone, Long dwell,<br/>Vehicle exit and entry, High speed,<br/>Bag handover, Tailgating, Man down"]
+        FS["Statistical<br/>Overcrowding, Camera obstruction,<br/>Gathering, Sudden scatter, Dead Zone"]
+    end
+
+    EVF[("Event files<br/>one per event type and detector")]
+    LOAD["Loader"]
+    DB[("Event store")]
+    API["Query API"]
+    OPUI["Operator UI<br/>one notification per event"]
+
+    UP -->|"raw metadata"| RAW
+    UP -->|"frames"| FRAMES
+    RAW -->|"records follower"| REC
+    REC --> TR
+    REC --> TS
+    FRAMES --> FR
+    FRAMES --> FS
+    ADMIN -->|"through the Query API"| CFG
+    TR --> EVF
+    TS --> EVF
+    FR --> EVF
+    FS --> EVF
+    EVF --> LOAD
+    LOAD --> DB
+    DB --> API
+    API --> OPUI

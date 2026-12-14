@@ -1,0 +1,70 @@
+{
+  "settings": {
+    "version": "fictional-scatter-frames-v1",
+    "enabled": true,
+    "r_origin": 0.1,
+    "t_window": 3,
+    "speed_floor": 1.4,
+    "n_min_scatter": 3,
+    "n_min_baseline": 50,
+    "learning_window_days": 5,
+    "scatter_percentile": 0.98,
+    "sensitivity_level": "rare",
+    "timezone": "Europe/Stockholm"
+  },
+  "scenario": "gap_5_0",
+  "later": {
+    "start": 13.5,
+    "end": 20,
+    "tracks": {
+      "A": {"path": [[13.5, 0.77, 0.5], [20, 0.77, 0.5]]},
+      "B": {"path": [[13.5, 0.05, 0.5], [20, 0.05, 0.5]]}
+    }
+  },
+  "seed_base": "2026-11-17T10:29:00.000000Z",
+  "size_3_value_0": [3, 0],
+  "score": {
+    "settings": {"n_min_scatter": 2, "n_min_baseline": 10},
+    "seeds": [[2, 0, 10]]
+  },
+  "rank": {"seeds": [[2, 2, 60], [3, 0, 50]], "candidate": [3, 1]},
+  "readiness": {"seeds": [[2, 0, 60], [3, 0, 49]], "candidate": [3, 0]},
+  "sample_changes": {
+    "r_origin": {"r_origin": 0.15},
+    "t_window": {"t_window": 4},
+    "speed_floor": {"speed_floor": 1.5},
+    "timezone": {"timezone": "UTC"}
+  },
+  "kept_changes": {
+    "n_min_scatter": {"n_min_scatter": 4},
+    "scatter_percentile": {"sensitivity_level": "custom", "scatter_percentile": 0.9},
+    "sensitivity_level": {"sensitivity_level": "very_rare"},
+    "n_min_baseline": {"n_min_baseline": 60},
+    "enabled": {"enabled": false},
+    "longer_window": {"learning_window_days": 7}
+  },
+  "window": {
+    "seeds": [
+      "2026-11-13T10:30:00.000000Z",
+      "2026-11-14T10:30:00.000000Z",
+      "2026-11-15T10:30:00.000000Z",
+      "2026-11-16T10:30:00.000000Z"
+    ],
+    "shorter": {"learning_window_days": 2}
+  },
+  "expiry": {
+    "settings": {"learning_window_days": 7},
+    "seeds": ["2026-12-01T08:30:00.000000Z", "2026-12-01T07:30:00.000000Z"],
+    "frame_base": "2026-12-08T09:00:00.000000Z",
+    "frame": {
+      "end": 0,
+      "tracks": {"A": {"path": [[0, 0.2, 0.5], [0, 0.2, 0.5]]}}
+    }
+  },
+  "completed_track_files": {
+    "sudden_scatter/fictional-track-baseline.json": "{\"baseline_id\": \"fictional-track-baseline\", \"input\": \"track\"}\n",
+    "sudden_scatter/fictional-track-baseline.manifest.json": "{\"baseline_id\": \"fictional-track-baseline\", \"input\": \"track\"}\n",
+    "sudden_scatter_history.json": "[{\"baseline_id\": \"fictional-track-baseline\"}]\n",
+    "sudden_scatter_settings.json": "{\"fictional\": true}\n"
+  }
+}

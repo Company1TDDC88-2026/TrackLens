@@ -1,0 +1,6 @@
+{
+  "k": 8,
+  "alpha": 0.05,
+  "d_min": Infinity,
+  "n_min": 7
+}

@@ -1,0 +1,30 @@
+{
+  "asOf": "2026-12-03T23:00:00Z",
+  "snapshots": [
+    {
+      "commit": "baseline",
+      "at": "2026-11-01T12:00:00Z",
+      "report": "| W-T ID | Test function | Requirement | Result |\n|---|---|---|---|\n| 41-1 | test_one[parameter] | FR-002 | 2 xfail |\n| 41-2 | test_two | FR-003 | xfail |\n| 41-3 | test_three | FR-002 | passed |\n| 41-4 | test_four | FR-004 | xfail |\n| 41-5 | test_five | FR-007 | xfail |"
+    },
+    {
+      "commit": "previous",
+      "at": "2026-11-25T12:00:00Z",
+      "report": "| W-T ID | Test | Requirement | Status |\n|---|---|---|---|\n| 41-1 | test_one | FR-002 | xfailed |\n| 41-2 | test_two | FR-003 | xpassed |\n| 41-3 | test_three | FR-002 | xpassed |\n| 41-4 | test_four | FR-004 | xfailed |\n| 41-5 | test_five | FR-007 | xfailed |"
+    },
+    {
+      "commit": "complete",
+      "at": "2026-11-28T12:00:00Z",
+      "report": "| W-T ID | Test | Requirement | Status |\n|---|---|---|---|\n| 41-1 | renamed_test_one | FR-002 | xpassed |\n| 41-2 | test_two | FR-003 | xpassed |\n| 41-3 | test_three | FR-002 | xpassed |\n| 41-5 | test_five | FR-007 | xfailed |\n| 41-6 | new_ready_test | FR-003 | xpassed |"
+    },
+    {
+      "commit": "reopen",
+      "at": "2026-11-29T12:00:00Z",
+      "report": "| W-T ID | Test | Requirement | Status |\n|---|---|---|---|\n| 41-1 | renamed_test_one | FR-002 | xfailed |\n| 41-2 | test_two | FR-003 | xpassed |\n| 41-3 | test_three | FR-002 | xpassed |\n| 41-5 | test_five | FR-007 | xfailed |\n| 41-6 | new_ready_test | FR-003 | xpassed |"
+    },
+    {
+      "commit": "recomplete",
+      "at": "2026-11-30T12:00:00Z",
+      "report": "| W-T ID | Test | Requirement | Status |\n|---|---|---|---|\n| 41-1 | renamed_test_one | FR-002 | xpassed |\n| 41-2 | test_two | FR-003 | xpassed |\n| 41-3 | test_three | FR-002 | xfailed |\n| 41-5 | test_five | FR-007 | xfailed |\n| 41-6 | new_ready_test | FR-003 | xpassed |"
+    }
+  ]
+}

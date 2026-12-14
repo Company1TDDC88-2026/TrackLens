@@ -1,0 +1,14 @@
+{
+  "_comment": "Hand-derived outcomes for #929. speed and threshold are in 128ths of a box height per second; window is the winning window's start in seconds after the track's start; hour is its local hour; count is the baseline class's sample count at that hour.",
+  "events": {
+    "v_above": {"class_type": "Vehicle", "speed": 22, "threshold": 20, "window": 0, "hour": 8, "count": 10},
+    "h_above": {"class_type": "Human", "speed": 12, "threshold": 10, "window": 0, "hour": 8, "count": 10},
+    "v_highest_window": {"class_type": "Vehicle", "speed": 24, "threshold": 20, "window": 2, "hour": 8, "count": 10},
+    "v_hour_edge_utc": {"class_type": "Vehicle", "speed": 8, "threshold": 6, "window": 1, "hour": 9, "count": 10},
+    "v_hour_edge_stockholm": {"class_type": "Vehicle", "speed": 8, "threshold": 6, "window": 1, "hour": 10, "count": 10}
+  },
+  "anomaly_fields": ["feature_name", "value", "threshold", "percentile", "baseline_id", "baseline_sample_count"],
+  "feature_name": "speed",
+  "statistical_file": "high_speed.statistical.jsonl",
+  "rule_file": "high_speed.rule.jsonl"
+}

@@ -1,0 +1,8 @@
+{
+  "distance_below_gap_below": true,
+  "distance_equal_gap_below": true,
+  "distance_below_gap_equal": true,
+  "distance_equal_gap_equal": true,
+  "distance_above_gap_equal": false,
+  "distance_equal_gap_above": false
+}

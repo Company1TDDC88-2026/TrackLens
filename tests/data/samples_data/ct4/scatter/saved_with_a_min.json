@@ -1,0 +1,13 @@
+{
+  "version": "fictional-before-speed-floor",
+  "enabled": true,
+  "r_origin": 0.15,
+  "t_window": 2.0,
+  "a_min": 0.12,
+  "n_min_scatter": 2,
+  "n_min_baseline": 10,
+  "learning_window_days": 7,
+  "scatter_percentile": 0.8,
+  "sensitivity_level": "custom",
+  "timezone": "Europe/Stockholm"
+}

@@ -1,0 +1,9 @@
+{
+  "version": "ct2-rule-save-camera-98103",
+  "camera_id": 98103,
+  "host": "ct2-rule-save-98103.invalid",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.object_track.v1"
+  ]
+}

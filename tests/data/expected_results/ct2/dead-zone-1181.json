@@ -1,0 +1,15 @@
+{
+  "_comment": "Expected results of the Dead Zone events switch (#1181, FR-294, #984). enabled is the defaults file's new entry. version is that of config/defaults/dead_zone.json on main before #1181 (the first 16 hex characters of the SHA-256 of the defaults as JSON with sorted keys): enabled is not part of the version, so it stays. unsaved is GET /cameras/1/rules/dead_zone without a saved setting. switch gives the event_times of camera 1 for the batches of tests/data/samples_data/ct2/dead_zone/switch.json: all_on with events always on, on_off_on with them off for the second batch only, off_on with them off for the first batch only. dead-zone-1181-main.jsonl holds the lines main published for the share_7_0 case of publish.json before #1181.",
+  "enabled": {
+    "default": false,
+    "label": "Dead Zone events",
+    "help": "Allow this camera to publish Dead Zone events. The baseline keeps learning while they are off."
+  },
+  "version": "a6a4d52431249954",
+  "unsaved": {"version": null, "camera_id": 1, "enabled": false, "saved": false},
+  "switch": {
+    "all_on": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z", "2026-11-22T02:45:00Z"],
+    "on_off_on": ["2026-11-22T02:30:00Z", "2026-11-22T02:45:00Z"],
+    "off_on": ["2026-11-22T02:31:00Z"]
+  }
+}

@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+/reports/
+/build/
+/dist/
+# Local settings with credentials, see .env.example
+.env
+
+# Raw store and video buffer write here; real recordings and video are never committed
+/data/
+clips/
+*.mp4
+
+# scripts/deploy.sh's temporary kustomization, which holds Secret values
+/deployment/k8s/.deploy.*/
+
+# macOS Finder metadata
+.DS_Store
+
+# Operator UI
+node_modules/
+/src/frontend/dist/

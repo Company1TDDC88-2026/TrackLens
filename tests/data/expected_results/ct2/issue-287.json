@@ -1,0 +1,37 @@
+{
+  "provenance": "Accepted ADR 0016, source 16ed9b11c809c4fe141cdf672b077aeeff13429c; fixed expectations independent of production functions. Contract-first TDD under the user's direction.",
+  "expected": {
+    "warning_sequence": {
+      "saved_max_seconds": [
+        599,
+        600,
+        599
+      ],
+      "warnings_empty": [
+        true,
+        false,
+        true
+      ]
+    },
+    "rejected_then_valid_sequence": {
+      "saved_max_seconds_after_attempt": [
+        599,
+        599,
+        599,
+        600
+      ],
+      "second_status": 422,
+      "valid_save_warnings_empty": [
+        true,
+        true,
+        false
+      ]
+    },
+    "warnings_schema": "list of strings; only exactly 600 warns",
+    "warning_meaning": [
+      "camera splits tracks after 10 minutes",
+      "limit may never be exceeded"
+    ],
+    "rejection": "clear field-related error, previous value/version/bytes and other camera/types retained; envelope pending CT1"
+  }
+}

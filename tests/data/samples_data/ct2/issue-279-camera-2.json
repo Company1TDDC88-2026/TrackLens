@@ -1,0 +1,9 @@
+{
+  "version": "ct2-test-camera-2",
+  "camera_id": 2,
+  "host": "ct2-camera-2.invalid",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.object_track.v1"
+  ]
+}

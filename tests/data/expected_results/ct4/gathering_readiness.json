@@ -1,0 +1,58 @@
+{
+  "status_fields": [
+    "baseline_id",
+    "n",
+    "n_min",
+    "active",
+    "built_at",
+    "data_from",
+    "data_to",
+    "input",
+    "source",
+    "counts_by_hour"
+  ],
+  "previews": [
+    {
+      "percentile": 0.9,
+      "threshold": 5,
+      "bins": [
+        {
+          "size": 3,
+          "count": 4,
+          "flagged": false
+        },
+        {
+          "size": 4,
+          "count": 4,
+          "flagged": false
+        },
+        {
+          "size": 5,
+          "count": 2,
+          "flagged": true
+        }
+      ]
+    },
+    {
+      "percentile": 0.95,
+      "threshold": 6,
+      "bins": [
+        {
+          "size": 3,
+          "count": 4,
+          "flagged": false
+        },
+        {
+          "size": 4,
+          "count": 4,
+          "flagged": false
+        },
+        {
+          "size": 5,
+          "count": 2,
+          "flagged": false
+        }
+      ]
+    }
+  ]
+}

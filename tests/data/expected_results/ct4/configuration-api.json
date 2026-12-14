@@ -1,0 +1,89 @@
+{
+  "_comment": "Fictional Man down configuration API examples for #547 (camera 1). Ratios are height / width; durations are seconds.",
+  "get_unsaved": {
+    "status": 200,
+    "body": {
+      "version": null,
+      "camera_id": 1,
+      "saved": false,
+      "enabled": false,
+      "upright_ratio_threshold": 1.5,
+      "lying_ratio_threshold": 0.8,
+      "upright_confirmation_duration": 2,
+      "lying_confirmation_duration": 5
+    }
+  },
+  "put_body": {
+    "version": null,
+    "enabled": true,
+    "upright_ratio_threshold": 2.1,
+    "lying_ratio_threshold": 0.6,
+    "upright_confirmation_duration": 3,
+    "lying_confirmation_duration": 8
+  },
+  "put_success": {
+    "status": 200,
+    "body": {
+      "version": "117942336943b53c",
+      "camera_id": 1,
+      "saved": true,
+      "enabled": true,
+      "upright_ratio_threshold": 2.1,
+      "lying_ratio_threshold": 0.6,
+      "upright_confirmation_duration": 3,
+      "lying_confirmation_duration": 8,
+      "warnings": []
+    }
+  },
+  "get_saved": {
+    "status": 200,
+    "body": {
+      "version": "117942336943b53c",
+      "camera_id": 1,
+      "saved": true,
+      "enabled": true,
+      "upright_ratio_threshold": 2.1,
+      "lying_ratio_threshold": 0.6,
+      "upright_confirmation_duration": 3,
+      "lying_confirmation_duration": 8
+    }
+  },
+  "validation_failure": {
+    "request": {
+      "version": "117942336943b53c",
+      "enabled": true,
+      "upright_ratio_threshold": 0.6,
+      "lying_ratio_threshold": 2.1,
+      "upright_confirmation_duration": 3,
+      "lying_confirmation_duration": 8
+    },
+    "status": 422,
+    "body": {
+      "errors": [
+        {
+          "field": "lying_ratio_threshold",
+          "message": "lying_ratio_threshold must be less than upright_ratio_threshold"
+        },
+        {
+          "field": "upright_ratio_threshold",
+          "message": "upright_ratio_threshold must be greater than lying_ratio_threshold"
+        }
+      ]
+    }
+  },
+  "version_conflict": {
+    "request": {
+      "version": null,
+      "enabled": false,
+      "upright_ratio_threshold": 1.8,
+      "lying_ratio_threshold": 0.7,
+      "upright_confirmation_duration": 2,
+      "lying_confirmation_duration": 5
+    },
+    "status": 409,
+    "body": {
+      "error": "version_conflict",
+      "current_version": "117942336943b53c"
+    }
+  }
+}

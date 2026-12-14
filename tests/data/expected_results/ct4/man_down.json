@@ -1,0 +1,537 @@
+{
+ "_comment": "Expected Man down detections per sequence in samples_data/ct4/man_down.json (#549). at: t of the frame whose process() returns the detection; event_time: t of the first lying observation (FR-171); config: the configuration in use. tracks: ManDownDetector.tracks(camera) after the frame at t.",
+ "upright_box_upright": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "upright_box_above_upright": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "upright_box_below_upright": {
+  "events": []
+ },
+ "upright_box_between": {
+  "events": []
+ },
+ "upright_box_on_wide_image": {
+  "events": []
+ },
+ "lying_box_lying": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "lying_box_below_lying": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "lying_box_above_lying": {
+  "events": []
+ },
+ "lying_box_between": {
+  "events": []
+ },
+ "confirm_basic": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "upright_one_second": {
+  "events": []
+ },
+ "lying_only": {
+  "events": []
+ },
+ "short_upright": {
+  "events": []
+ },
+ "discard_upright_between": {
+  "events": []
+ },
+ "discard_upright_opposite": {
+  "events": []
+ },
+ "discard_upright_restarts": {
+  "events": [
+   {
+    "at": 7.5,
+    "camera": 1,
+    "track": "a",
+    "event_time": 4.5,
+    "config": "a"
+   }
+  ]
+ },
+ "discard_lying_between": {
+  "events": [
+   {
+    "at": 8,
+    "camera": 1,
+    "track": "a",
+    "event_time": 5,
+    "config": "a"
+   }
+  ]
+ },
+ "discard_lying_opposite": {
+  "events": [
+   {
+    "at": 8,
+    "camera": 1,
+    "track": "a",
+    "event_time": 5,
+    "config": "a"
+   }
+  ]
+ },
+ "frame_time_sparse": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "frame_time_irregular": {
+  "events": [
+   {
+    "at": 5.5,
+    "camera": 1,
+    "track": "a",
+    "event_time": 2.5,
+    "config": "a"
+   }
+  ]
+ },
+ "frame_time_dense": {
+  "events": [
+   {
+    "at": 5.5,
+    "camera": 1,
+    "track": "a",
+    "event_time": 2.5,
+    "config": "a"
+   }
+  ]
+ },
+ "independent_tracks": {
+  "events": []
+ },
+ "independent_tracks_both_fire": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   },
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "b",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "independent_cameras": {
+  "events": []
+ },
+ "independent_cameras_both_fire": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   },
+   {
+    "at": 6,
+    "camera": 2,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "gap_equal_keeps_continuity": {
+  "events": [
+   {
+    "at": 7,
+    "camera": 1,
+    "track": "a",
+    "event_time": 4,
+    "config": "a"
+   }
+  ]
+ },
+ "gap_greater_resets_then_rearms": {
+  "events": [
+   {
+    "at": 15.5,
+    "camera": 1,
+    "track": "a",
+    "event_time": 12.5,
+    "config": "a"
+   }
+  ]
+ },
+ "gap_clears_pending_lying": {
+  "events": []
+ },
+ "gap_clears_pending_upright": {
+  "events": []
+ },
+ "invalid_box_does_not_refresh": {
+  "events": []
+ },
+ "valid_box_refreshes": {
+  "events": [
+   {
+    "at": 7.5,
+    "camera": 1,
+    "track": "a",
+    "event_time": 4.5,
+    "config": "a"
+   }
+  ]
+ },
+ "step_back_clears_camera": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 2,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "repeated_record_is_ignored": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "track_ended_removes_state": {
+  "events": [],
+  "tracks": [
+   {
+    "after": 2.5,
+    "camera": 1,
+    "tracks": []
+   }
+  ]
+ },
+ "many_ended_tracks_are_removed": {
+  "events": [],
+  "tracks": [
+   {
+    "after": 0,
+    "camera": 1,
+    "tracks": [
+     "m00",
+     "m01",
+     "m02",
+     "m03",
+     "m04",
+     "m05",
+     "m06",
+     "m07",
+     "m08",
+     "m09",
+     "m10",
+     "m11",
+     "m12",
+     "m13",
+     "m14",
+     "m15",
+     "m16",
+     "m17",
+     "m18",
+     "m19",
+     "m20",
+     "m21",
+     "m22",
+     "m23",
+     "m24",
+     "m25",
+     "m26",
+     "m27",
+     "m28",
+     "m29",
+     "m30",
+     "m31",
+     "m32",
+     "m33",
+     "m34",
+     "m35",
+     "m36",
+     "m37",
+     "m38",
+     "m39",
+     "m40",
+     "m41",
+     "m42",
+     "m43",
+     "m44",
+     "m45",
+     "m46",
+     "m47",
+     "m48",
+     "m49"
+    ]
+   },
+   {
+    "after": 1,
+    "camera": 1,
+    "tracks": [
+     "z"
+    ]
+   }
+  ]
+ },
+ "many_stale_tracks_are_removed": {
+  "events": [],
+  "tracks": [
+   {
+    "after": 2,
+    "camera": 1,
+    "tracks": [
+     "m00",
+     "m01",
+     "m02",
+     "m03",
+     "m04",
+     "m05",
+     "m06",
+     "m07",
+     "m08",
+     "m09",
+     "m10",
+     "m11",
+     "m12",
+     "m13",
+     "m14",
+     "m15",
+     "m16",
+     "m17",
+     "m18",
+     "m19",
+     "m20",
+     "m21",
+     "m22",
+     "m23",
+     "m24",
+     "m25",
+     "m26",
+     "m27",
+     "m28",
+     "m29",
+     "m30",
+     "m31",
+     "m32",
+     "m33",
+     "m34",
+     "m35",
+     "m36",
+     "m37",
+     "m38",
+     "m39",
+     "m40",
+     "m41",
+     "m42",
+     "m43",
+     "m44",
+     "m45",
+     "m46",
+     "m47",
+     "m48",
+     "m49",
+     "z"
+    ]
+   },
+   {
+    "after": 2.5,
+    "camera": 1,
+    "tracks": [
+     "z"
+    ]
+   }
+  ]
+ },
+ "stale_track_returns_reset": {
+  "events": [],
+  "tracks": [
+   {
+    "after": 5,
+    "camera": 1,
+    "tracks": [
+     "z"
+    ]
+   }
+  ]
+ },
+ "suppressed_then_rearmed": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   },
+   {
+    "at": 17,
+    "camera": 1,
+    "track": "a",
+    "event_time": 14,
+    "config": "a"
+   }
+  ]
+ },
+ "short_upright_does_not_rearm": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "disabled_camera": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 2,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "version_during_pending_lying": {
+  "events": []
+ },
+ "version_after_confirmed_upright": {
+  "events": []
+ },
+ "version_after_event": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   },
+   {
+    "at": 17,
+    "camera": 1,
+    "track": "a",
+    "event_time": 14,
+    "config": "b"
+   }
+  ]
+ },
+ "version_leaves_other_cameras": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 2,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "same_version_again_keeps_state": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a_again"
+   }
+  ]
+ },
+ "detection_fields": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "replayed_files_are_ignored": {
+  "events": [
+   {
+    "at": 6,
+    "camera": 1,
+    "track": "a",
+    "event_time": 3,
+    "config": "a"
+   }
+  ]
+ },
+ "two_people_lose_one_class": {"events": [{"at": 6, "camera": 1, "track": "a", "event_time": 3, "config": "a"}, {"at": 6, "camera": 1, "track": "b", "event_time": 3, "config": "a"}]},
+ "qualified_class_change_at_gap_boundary": {"events": [{"at": 7, "camera": 1, "track": "a", "event_time": 4, "config": "a"}], "tracks": [{"after": 6, "camera": 1, "tracks": ["a"]}]},
+ "qualification_is_not_shared_or_retroactive": {"events": [{"at": 6, "camera": 1, "track": "a", "event_time": 3, "config": "a"}], "tracks": [{"after": 1, "camera": 1, "tracks": ["a"]}, {"after": 2, "camera": 1, "tracks": ["a", "b"]}, {"after": 6, "camera": 2, "tracks": []}]},
+ "invalid_geometry_cannot_qualify_or_refresh": {"events": [], "tracks": [{"after": 0, "camera": 1, "tracks": ["b"]}, {"after": 4, "camera": 1, "tracks": ["b"]}, {"after": 5, "camera": 1, "tracks": []}]},
+ "qualification_cleared_by_track_ended": {"events": [{"at": 17, "camera": 1, "track": "a", "event_time": 14, "config": "a"}], "tracks": [{"after": 10, "camera": 1, "tracks": []}, {"after": 13, "camera": 1, "tracks": ["a"]}]},
+ "qualification_cleared_by_stale_gap": {"events": [{"at": 19, "camera": 1, "track": "a", "event_time": 16, "config": "a"}], "tracks": [{"after": 12, "camera": 1, "tracks": []}, {"after": 15, "camera": 1, "tracks": ["a"]}]},
+ "qualification_cleared_by_disabled": {"events": [{"at": 17, "camera": 1, "track": "a", "event_time": 14, "config": "a"}], "tracks": [{"after": 10, "camera": 1, "tracks": []}, {"after": 13, "camera": 1, "tracks": ["a"]}]},
+ "qualification_cleared_by_version_change": {"events": [{"at": 17, "camera": 1, "track": "a", "event_time": 14, "config": "b"}], "tracks": [{"after": 10, "camera": 1, "tracks": []}, {"after": 13, "camera": 1, "tracks": ["a"]}]},
+ "qualification_cleared_by_time_rollback": {"events": [{"at": 14, "camera": 1, "track": "a", "event_time": 11, "config": "a"}], "tracks": [{"after": 7, "camera": 1, "tracks": []}, {"after": 10, "camera": 1, "tracks": ["a"]}]},
+ "classification_after_frame_buffer_gap": {"events": []}
+}

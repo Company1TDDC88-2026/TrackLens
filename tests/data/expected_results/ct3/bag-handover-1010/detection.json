@@ -1,0 +1,29 @@
+{
+  "geometry": {
+    "right-inside": 4,
+    "right-edge": 4,
+    "right-edge-swapped": 4,
+    "right-outside": null,
+    "bottom-inside": 4,
+    "bottom-edge": 4,
+    "bottom-edge-swapped": 4,
+    "bottom-outside": null
+  },
+  "polling": {
+    "case": "right-edge",
+    "meeting": 4,
+    "now": [4, 4.2]
+  },
+  "results": {
+    "handover": {"giver": "giver", "meeting": 4, "first_report": 4.2, "first_result": 6},
+    "giver-leaves": {"giver": "giver", "meeting": 4, "first_report": 4.2, "first_result": 5.5},
+    "window-inside": {"giver": "giver", "meeting": 4, "first_report": 12.5, "first_result": 13.9},
+    "both-carry": null,
+    "neither-carries": null,
+    "never-meet": null,
+    "occlusion": null,
+    "window-outside": null,
+    "nearest": {"giver": "giver", "meeting": 4, "first_report": 4.2, "first_result": 6},
+    "tie": {"giver": "other_giver", "meeting": 4, "first_report": 4.2, "first_result": 6}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "asOf": "2026-11-12T12:00:00Z",
+  "snapshots": [
+    {
+      "commit": "baseline",
+      "at": "2026-11-04T12:00:00Z",
+      "report": "| W-T ID | Test | Issue | Requirement | Status |\n| 46-19 | zone distance | #538 | FR-003 | xfailed |"
+    },
+    {
+      "commit": "duplicate",
+      "at": "2026-11-09T16:00:00Z",
+      "report": "| W-T ID | Test | Issue | Requirement | Status |\n| 46-19 | test_46_19_man_down_form_renders_supplied_state_and_rule_based_method @issue-511 | #511 | FR-002 | xfailed |\n| 46-19 | zone distance | #538 | FR-003 | xfailed |\n| 46-117 | 46-117 each baseline shows its feature, count and build time @issue-512 | #512 | FR-004 | xfailed |"
+    },
+    {
+      "commit": "interim",
+      "at": "2026-11-10T13:30:00Z",
+      "report": "| W-T ID | Test | Issue | Requirement | Status |\n| 46-147 | test_46_147_man_down_form_renders_supplied_state_and_rule_based_method @issue-511 | #511 | FR-002 | xfailed |\n| 46-19 | zone distance | #538 | FR-003 | xfailed |\n| 46-143 | 46-143 each baseline shows its feature, sample count and build time @issue-512 | #512 | FR-004 | xpassed |"
+    },
+    {
+      "commit": "fixed",
+      "at": "2026-11-10T15:00:00Z",
+      "report": "| W-T ID | Test | Issue | Requirement | Status |\n| 46-248 | test_46_248_man_down_form_renders_supplied_state_and_rule_based_method @issue-511 | #511 | FR-002 | xfailed |\n| 46-19 | zone distance | #538 | FR-003 | xfailed |\n| 46-244 | 46-244 each baseline shows its feature, sample count and build time @issue-512 | #512 | FR-004 | xpassed |"
+    },
+    {
+      "commit": "complete",
+      "at": "2026-11-11T12:00:00Z",
+      "report": "| W-T ID | Test | Issue | Requirement | Status |\n| 46-248 | test_46_248_man_down_form_renders_supplied_state_and_rule_based_method @issue-511 | #511 | FR-002 | xpassed |\n| 46-19 | zone distance | #538 | FR-003 | xfailed |\n| 46-244 | 46-244 each baseline shows its feature, sample count and build time @issue-512 | #512 | FR-004 | xpassed |"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": "24dbf56a13f017a8",
+  "camera_id": 1,
+  "grid_resolution": {
+    "rows": 3,
+    "columns": 5
+  },
+  "source_cells": [
+    {
+      "row": 0,
+      "column": 1
+    },
+    {
+      "row": 0,
+      "column": 2
+    }
+  ],
+  "destination_cells": [
+    {
+      "row": 2,
+      "column": 3
+    }
+  ]
+}

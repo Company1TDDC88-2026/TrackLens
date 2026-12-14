@@ -1,0 +1,91 @@
+{
+  "_comment": "Synthetic frames for the frame-detector recovery tests of #834 (ADR 0021, decision 7 and the runtime contract of 2026-11-16, points 1 and 6). Frames use the tracks, boxes and origin of frame_detectors.json (#832): t is seconds after origin, d is [track, class, box] (d null is the camera's empty message). Each sequence is written as one frame file. ct1_test_learner decides an event at the second frame in a row with a person, so warm decides one at its line 2 and ends with one person frame in a row; next then decides at its line 1, or at its line 2 after a reset. back steps back in frame_time from warm and next. For ct1_test_exit_entry a box centre at x >= 0.5 is inside: out then in is an entry, in then out an exit, each at most once per camera and track. ct3_expected lists [file, kind, track] for camera 1 when the interruption between files is a plain restart or a reset (config_version, backwards_time, missing_buffer); camera 2 is never reset and has iso_expected. rules are saved for camera 1 in the Forbidden zone and Long dwell case. tampered_state is written over any baseline copy under BASELINE_DIR.",
+  "sequences": {
+    "warm": [
+      {"t": 0.0, "d": [["h", "Human", "out"]]},
+      {"t": 0.1, "d": [["h", "Human", "out"]]},
+      {"t": 0.2, "d": null},
+      {"t": 0.3, "d": [["h", "Human", "out"]]}
+    ],
+    "next": [
+      {"t": 1.0, "d": [["h", "Human", "out"]]},
+      {"t": 1.1, "d": [["h", "Human", "out"]]},
+      {"t": 1.2, "d": [["v", "Car", "car"]]}
+    ],
+    "back": [
+      {"t": 0.15, "d": [["h", "Human", "out"]]},
+      {"t": 0.16, "d": [["h", "Human", "out"]]},
+      {"t": 0.17, "d": [["v", "Car", "car"]]}
+    ],
+    "later": [
+      {"t": 2.0, "d": [["h2", "Human", "in"]]},
+      {"t": 2.1, "d": [["h2", "Human", "in"]]},
+      {"t": 2.2, "d": null}
+    ],
+    "last": [
+      {"t": 3.0, "d": [["h", "Human", "out"]]},
+      {"t": 3.1, "d": [["h", "Human", "out"]]},
+      {"t": 3.2, "d": null}
+    ],
+    "ct3_a": [
+      {"t": 10.0, "d": [["h", "Human", "out"], ["v", "Car", "in"], ["h2", "Human", "out"]]},
+      {"t": 10.1, "d": [["h", "Human", "in"], ["v", "Car", "out"], ["h2", "Human", "out"]]}
+    ],
+    "ct3_b": [
+      {"t": 11.0, "d": [["h", "Human", "in"], ["v", "Car", "out"], ["h2", "Human", "in"]]},
+      {"t": 11.1, "d": [["h", "Human", "out"], ["v", "Car", "in"], ["h2", "Human", "in"]]},
+      {"t": 11.2, "d": [["h", "Human", "in"], ["v", "Car", "out"], ["h2", "Human", "out"]]},
+      {"t": 11.3, "d": [["h2", "Human", "in"]]}
+    ],
+    "ct3_b_back": [
+      {"t": 5.0, "d": [["h", "Human", "in"], ["v", "Car", "out"], ["h2", "Human", "in"]]},
+      {"t": 5.1, "d": [["h", "Human", "out"], ["v", "Car", "in"], ["h2", "Human", "in"]]},
+      {"t": 5.2, "d": [["h", "Human", "in"], ["v", "Car", "out"], ["h2", "Human", "out"]]},
+      {"t": 5.3, "d": [["h2", "Human", "in"]]}
+    ],
+    "ct3_c": [
+      {"t": 12.0, "d": [["h", "Human", "out"], ["v", "Car", "in"], ["h2", "Human", "out"]]},
+      {"t": 12.1, "d": [["h", "Human", "in"], ["v", "Car", "out"], ["h2", "Human", "in"]]},
+      {"t": 12.2, "d": [["h", "Human", "out"], ["v", "Car", "in"], ["h2", "Human", "out"]]}
+    ],
+    "ct3_c_back": [
+      {"t": 1.0, "d": [["h", "Human", "out"], ["v", "Car", "in"], ["h2", "Human", "out"]]},
+      {"t": 1.1, "d": [["h", "Human", "in"], ["v", "Car", "out"], ["h2", "Human", "in"]]},
+      {"t": 1.2, "d": [["h", "Human", "out"], ["v", "Car", "in"], ["h2", "Human", "out"]]}
+    ],
+    "iso_a": [
+      {"t": 10.0, "d": [["h2", "Human", "out"]]}
+    ],
+    "iso_b": [
+      {"t": 11.0, "d": [["h2", "Human", "in"]]}
+    ],
+    "fz": [
+      {"t": 0.0, "d": [["h", "Human", "out"]]},
+      {"t": 0.1, "d": [["h", "Human", "in"]]},
+      {"t": 0.2, "d": [["h", "Human", "in"]]}
+    ],
+    "fz_more": [
+      {"t": 1.0, "d": [["h2", "Human", "in"], ["h", "Human", "out"]]},
+      {"t": 1.5, "d": [["h", "Human", "out"], ["h2", "Human", "in"]]}
+    ]
+  },
+  "ct3_expected": {
+    "restart": [
+      [0, "entry", "h"], [0, "exit", "v"],
+      [1, "entry", "h2"], [1, "exit", "h"], [1, "entry", "v"], [1, "exit", "h2"]
+    ],
+    "reset": [
+      [0, "entry", "h"], [0, "exit", "v"],
+      [1, "exit", "h"], [1, "entry", "v"], [1, "exit", "h2"], [1, "entry", "h2"]
+    ]
+  },
+  "iso_expected": [[1, "entry", "h2"]],
+  "rules": {
+    "forbidden_zone": {
+      "grid_resolution": {"rows": 4, "columns": 4},
+      "forbidden_cells": [{"row": 1, "column": 2}]
+    },
+    "long_dwell": {"max_seconds": 1}
+  },
+  "tampered_state": {"frames": 999, "baseline_id": "tampered", "learned": {}, "position": {}, "in_a_row": {}}
+}

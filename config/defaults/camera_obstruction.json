@@ -1,0 +1,49 @@
+{
+  "integer_settings": ["window_seconds", "k_windows", "n_min_baseline"],
+  "max_confirmation_seconds": 540,
+  "settings": {
+    "enabled": {
+      "default": false,
+      "label": "Enabled",
+      "help": "Turns obstruction detection on or off for this camera. Learning is off until the detector is first saved as enabled. Saving it as disabled pauses learning and keeps the baseline; saving it as enabled again resumes learning from the compatible samples already collected."
+    },
+    "window_seconds": {
+      "default": 60,
+      "allowed": {"min": 10, "max": 180},
+      "label": "Observation window (W)",
+      "unit": "s",
+      "help": "The length in seconds of each window whose distinct tracks are counted. Changing W starts a new baseline: learning restarts, since samples of another window length are not comparable. Window duration × consecutive windows may be at most 540 seconds, so the event's video clip is still inside the 590-second retention when it is confirmed."
+    },
+    "k_windows": {
+      "default": 3,
+      "allowed": {"min": 1, "max": 10},
+      "label": "Consecutive empty windows (K)",
+      "help": "The number of healthy windows in a row without any track that confirm an obstruction. W × K is the confirmation period."
+    },
+    "a_min": {
+      "default": 1,
+      "allowed": {"min": 1, "max": 100},
+      "label": "Minimum expected activity (A_min)",
+      "unit": "tracks per window",
+      "help": "Distinct tracks per window the baseline must expect for this camera and hour. Below it the hour is shown as Low expected activity and no event is raised."
+    },
+    "lower_percentile": {
+      "default": 10,
+      "allowed": {"min": 5, "max": 25},
+      "label": "Lower activity percentile",
+      "help": "The percentile of this camera and hour's window counts used as the expected activity. Changing it reuses the existing samples: the baseline is not restarted."
+    },
+    "n_min_baseline": {
+      "default": 30,
+      "allowed": {"min": 10, "max": 1000},
+      "label": "Minimum baseline count (N_activity)",
+      "unit": "windows",
+      "help": "Fewer healthy windows than this in a camera and local hour give no events yet (shown as Insufficient baseline). Changing it reuses the existing samples: the baseline is not restarted."
+    },
+    "timezone": {
+      "default": "Europe/Stockholm",
+      "label": "Time zone",
+      "help": "Local time zone used to group windows by hour of day for the baseline."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "_comment": "#1284 (test issue #1313): hand-worked chart answers for tests/data/samples_data/ct2/dead-zone-chart/copies.json with config/defaults/dead_zone.json (7 dates, 0.05). hours lists the hours that have rows; every other hour is `missing`. presence_share is presence_dates / observed_dates, null without observed dates. qualifies is ready and share <= 0.05.",
+  "min_observed_dates": 7,
+  "max_presence_share": 0.05,
+  "missing": {"observed_dates": 0, "presence_dates": 0, "readiness": "missing", "qualifies": false},
+  "camera_1_at_now": {
+    "reference_date": "2026-12-07",
+    "current_hour": 0,
+    "hours": {
+      "0": {"observed_dates": 7, "presence_dates": 0, "readiness": "ready", "qualifies": true},
+      "1": {"observed_dates": 6, "presence_dates": 0, "readiness": "insufficient", "qualifies": false},
+      "2": {"observed_dates": 7, "presence_dates": 0, "readiness": "ready", "qualifies": true},
+      "3": {"observed_dates": 20, "presence_dates": 1, "readiness": "ready", "qualifies": true},
+      "4": {"observed_dates": 19, "presence_dates": 1, "readiness": "ready", "qualifies": false},
+      "5": {"observed_dates": 3, "presence_dates": 0, "readiness": "insufficient", "qualifies": false},
+      "6": {"observed_dates": 8, "presence_dates": 1, "readiness": "ready", "qualifies": false},
+      "7": {"observed_dates": 0, "presence_dates": 0, "readiness": "missing", "qualifies": false}
+    }
+  },
+  "camera_2_at_now": {
+    "reference_date": "2026-12-06",
+    "current_hour": 23,
+    "hours": {
+      "2": {"observed_dates": 6, "presence_dates": 0, "readiness": "insufficient", "qualifies": false}
+    }
+  },
+  "camera_2_at_next_day_now": {
+    "reference_date": "2026-12-07",
+    "current_hour": 0,
+    "hours": {
+      "2": {"observed_dates": 7, "presence_dates": 0, "readiness": "ready", "qualifies": true}
+    }
+  }
+}

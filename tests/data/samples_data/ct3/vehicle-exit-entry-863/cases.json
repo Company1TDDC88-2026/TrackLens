@@ -1,0 +1,423 @@
+{
+  "groups": {
+    "rectangle_corners": [
+      "rectangle-top-left",
+      "rectangle-top-right",
+      "rectangle-bottom-left",
+      "rectangle-bottom-right"
+    ],
+    "rectangle_sides": [
+      "side-left-outside",
+      "side-right-outside",
+      "side-top-outside",
+      "side-bottom-outside"
+    ],
+    "vehicle_dimensions": [
+      "scaled-width-small",
+      "scaled-height-small"
+    ],
+    "margin_configuration": [
+      "margin-zero",
+      "margin-half-outside"
+    ],
+    "image_width_movement": [
+      "vertical-square-fast",
+      "vertical-tall"
+    ],
+    "movement_limit_configuration": [
+      "movement-binary-equal",
+      "movement-binary-above",
+      "movement-default-strict"
+    ],
+    "movement_window_configuration": [
+      "old-motion-long-window",
+      "recent-motion-default-window"
+    ],
+    "moving_disappearance": [
+      "case-06-moving",
+      "stopped-then-moving"
+    ],
+    "memory_configuration": [
+      "memory-ten-expired",
+      "memory-ten-retained",
+      "memory-refreshed-latest-observation"
+    ]
+  },
+  "cases": {
+    "rectangle-top-left": {
+      "frames": "rectangle-top-left.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre just inside both sides of an expanded non-square vehicle box."
+    },
+    "rectangle-top-right": {
+      "frames": "rectangle-top-right.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre just inside both sides of an expanded non-square vehicle box."
+    },
+    "rectangle-bottom-left": {
+      "frames": "rectangle-bottom-left.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre just inside both sides of an expanded non-square vehicle box."
+    },
+    "rectangle-bottom-right": {
+      "frames": "rectangle-bottom-right.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre just inside both sides of an expanded non-square vehicle box."
+    },
+    "side-left-inside": {
+      "frames": "side-left-inside.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre .0001 inside this expanded rectangle side; person box crosses side."
+    },
+    "side-left-outside": {
+      "frames": "side-left-outside.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre .0001 outside this side even though the person's box overlaps it.",
+      "control": "side-left-inside"
+    },
+    "side-right-inside": {
+      "frames": "side-right-inside.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre .0001 inside this expanded rectangle side; person box crosses side."
+    },
+    "side-right-outside": {
+      "frames": "side-right-outside.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre .0001 outside this side even though the person's box overlaps it.",
+      "control": "side-right-inside"
+    },
+    "side-top-inside": {
+      "frames": "side-top-inside.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre .0001 inside this expanded rectangle side; person box crosses side."
+    },
+    "side-top-outside": {
+      "frames": "side-top-outside.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre .0001 outside this side even though the person's box overlaps it.",
+      "control": "side-top-inside"
+    },
+    "side-bottom-inside": {
+      "frames": "side-bottom-inside.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre .0001 inside this expanded rectangle side; person box crosses side."
+    },
+    "side-bottom-outside": {
+      "frames": "side-bottom-outside.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0.5
+      },
+      "description": "Centre .0001 outside this side even though the person's box overlaps it.",
+      "control": "side-bottom-inside"
+    },
+    "scaled-width-large": {
+      "frames": "scaled-width-large.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "The default vehicle width expands far enough to contain this centre."
+    },
+    "scaled-width-small": {
+      "frames": "scaled-width-small.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Halving vehicle width excludes the same person centre.",
+      "control": "scaled-width-large"
+    },
+    "scaled-height-large": {
+      "frames": "scaled-height-large.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "The default vehicle height expands far enough to contain this centre."
+    },
+    "scaled-height-small": {
+      "frames": "scaled-height-small.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Halving vehicle height excludes the same person centre.",
+      "control": "scaled-height-large"
+    },
+    "margin-default": {
+      "frames": "margin-default.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Default margin .5 includes a person outside the car box."
+    },
+    "margin-zero": {
+      "frames": "margin-zero.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 0
+      },
+      "description": "Margin zero excludes the same centre.",
+      "control": "margin-default"
+    },
+    "margin-one": {
+      "frames": "margin-one.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "next_to_margin": 1
+      },
+      "description": "Margin one includes a centre beyond the default expanded box."
+    },
+    "margin-half-outside": {
+      "frames": "margin-half-outside.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Default margin .5 excludes the centre accepted at margin one.",
+      "control": "margin-one"
+    },
+    "case-05-parked": {
+      "frames": "case-05-parked.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Positive control for case 5: car stopped, person appears next to it."
+    },
+    "case-05-moving": {
+      "frames": "case-05-moving.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Case 5: car keeps moving .0625 image widths per two-second window.",
+      "control": "case-05-parked"
+    },
+    "vertical-wide": {
+      "frames": "vertical-wide.jsonl",
+      "camera": "camera-wide.json",
+      "configuration": {},
+      "description": "Monotonic vertical displacement 0.03 normalised heights in 2s; image wide."
+    },
+    "vertical-square-fast": {
+      "frames": "vertical-square-fast.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Monotonic vertical displacement 0.03 normalised heights in 2s; image square.",
+      "control": "vertical-wide"
+    },
+    "vertical-square-slow": {
+      "frames": "vertical-square-slow.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Monotonic vertical displacement 0.015 normalised heights in 2s; image square."
+    },
+    "vertical-tall": {
+      "frames": "vertical-tall.jsonl",
+      "camera": "camera-tall.json",
+      "configuration": {},
+      "description": "Monotonic vertical displacement 0.015 normalised heights in 2s; image tall.",
+      "control": "vertical-square-slow"
+    },
+    "movement-default-below": {
+      "frames": "movement-default-below.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Horizontal displacement 0.019 image widths in 2s, compared with default .02."
+    },
+    "movement-default-above": {
+      "frames": "movement-default-above.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Horizontal displacement 0.021 image widths in 2s, compared with default .02.",
+      "control": "movement-default-below"
+    },
+    "movement-binary-below": {
+      "frames": "movement-binary-below.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "stopped_movement_limit": 0.03125
+      },
+      "description": "Exactly representable displacement 0.015625, strict movement limit 0.03125."
+    },
+    "movement-binary-equal": {
+      "frames": "movement-binary-equal.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "stopped_movement_limit": 0.03125
+      },
+      "description": "Exactly representable displacement 0.03125, strict movement limit 0.03125.",
+      "control": "movement-binary-below"
+    },
+    "movement-binary-above": {
+      "frames": "movement-binary-above.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "stopped_movement_limit": 0.03125
+      },
+      "description": "Exactly representable displacement 0.046875, strict movement limit 0.03125.",
+      "control": "movement-binary-below"
+    },
+    "movement-loose-limit": {
+      "frames": "movement-loose-limit.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "stopped_movement_limit": 0.0625
+      },
+      "description": "Exactly representable displacement 0.03125, strict movement limit 0.0625."
+    },
+    "movement-default-strict": {
+      "frames": "movement-default-strict.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "stopped_movement_limit": 0.02
+      },
+      "description": "Exactly representable displacement 0.03125, strict movement limit 0.02.",
+      "control": "movement-loose-limit"
+    },
+    "recent-motion-parked": {
+      "frames": "recent-motion-parked.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Stationary positive control for recent motion."
+    },
+    "recent-motion": {
+      "frames": "recent-motion.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Motion at 2s lies in first observation's [1,3] window although latest two observations agree.",
+      "control": "recent-motion-parked"
+    },
+    "old-motion": {
+      "frames": "old-motion.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Early motion is outside [3,5] at first Human observation, so car is stopped."
+    },
+    "old-motion-long-window": {
+      "frames": "old-motion-long-window.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "stopped_window": 4
+      },
+      "description": "Changing movement window to four seconds includes that early motion.",
+      "control": "old-motion"
+    },
+    "recent-motion-short-window": {
+      "frames": "recent-motion-short-window.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "stopped_window": 1
+      },
+      "description": "One-second movement window is already stationary at first Human observation."
+    },
+    "recent-motion-default-window": {
+      "frames": "recent-motion-default-window.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Default two-second window still includes motion at 1.5s.",
+      "control": "recent-motion-short-window"
+    },
+    "case-06-stopped": {
+      "frames": "case-06-stopped.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Stopped car disappears, and person appears at its last box .5s later."
+    },
+    "case-06-moving": {
+      "frames": "case-06-moving.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Case 6: car drives away, moving when last seen, person appears at its last box.",
+      "control": "case-06-stopped"
+    },
+    "stopped-then-moving-control": {
+      "frames": "stopped-then-moving-control.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Car stayed stopped through its last observation."
+    },
+    "stopped-then-moving": {
+      "frames": "stopped-then-moving.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Earlier stopped state must be replaced by moving state at last observation.",
+      "control": "stopped-then-moving-control"
+    },
+    "latest-box-remembered": {
+      "frames": "latest-box-remembered.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Car moved from .25 to .625, stopped for three seconds, then disappeared; latest box qualifies."
+    },
+    "old-box-rejected": {
+      "frames": "old-box-rejected.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Person at the car's old box is outside its remembered latest box.",
+      "control": "latest-box-remembered"
+    },
+    "case-12-before-expiry": {
+      "frames": "case-12-before-expiry.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Stopped car unseen 58s at first Human observation and 59.5s at confirmation end."
+    },
+    "case-12-after-expiry": {
+      "frames": "case-12-after-expiry.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Case 12: stopped car unseen 61s before person appears, beyond default memory60.",
+      "control": "case-12-before-expiry"
+    },
+    "memory-default-11": {
+      "frames": "memory-default-11.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Default memory60 remembers car unseen 11s."
+    },
+    "memory-ten-expired": {
+      "frames": "memory-ten-expired.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "memory": 10
+      },
+      "description": "The same car is forgotten after 11s when configured memory is 10.",
+      "control": "memory-default-11"
+    },
+    "memory-ten-retained": {
+      "frames": "memory-ten-retained.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {
+        "memory": 10
+      },
+      "description": "Configured memory10 retains stopped car unseen8s through 9.5s at confirmation end."
+    },
+    "memory-refreshed-latest-observation": {
+      "frames": "memory-refreshed-latest-observation.jsonl",
+      "camera": "camera-square.json",
+      "configuration": {},
+      "description": "Car first seen70s ago, but last seen50s ago: later observations refresh memory."
+    }
+  }
+}

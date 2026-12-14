@@ -1,0 +1,12 @@
+{
+  "partial": {
+    "status": "partial",
+    "path": "clips/first.mp4",
+    "start_time": "2026-09-25T13:09:15.001000Z"
+  },
+  "complete": {
+    "status": "ready",
+    "path": "clips/first.mp4",
+    "start_time": "2026-09-25T13:09:15.000000Z"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "_comment": "#1284 (FR-184, FR-289 to FR-291, test issue #1313): fictional Dead Zone baseline copies, written as <BASELINE_DIR>/<camera_id>/dead_zone/baseline.json in the frame adapter's copy format. Each hours entry gives `observed` fully covered, observed date-hours of that local hour on consecutive dates ending at `last` (default: the day before reference_date), the most recent `human` of them with Human presence; `extra` rows are added as written. now is 23:30 UTC on 6 December: 00:30 on 7 December in Europe/Stockholm, 23:30 on 6 December in UTC. next_day_now is one hour later.",
+  "now": "2026-12-06T23:30:00+00:00",
+  "next_day_now": "2026-12-07T00:30:00+00:00",
+  "full_coverage": 360,
+  "copies": {
+    "1": {
+      "camera_id": 1,
+      "baseline_id": "dz1284c1a0b1c2d3e4f5a6b7c8d9e0f1",
+      "timezone": "Europe/Stockholm",
+      "reference_date": "2026-12-07",
+      "hours": [
+        {"hour": 0, "observed": 7, "human": 0, "extra": [
+          {"date": "2026-12-07", "hour": 0, "human": true, "coverage": 40, "observed": true}
+        ]},
+        {"hour": 1, "observed": 6, "human": 0},
+        {"hour": 2, "observed": 7, "human": 0},
+        {"hour": 3, "observed": 20, "human": 1},
+        {"hour": 4, "observed": 19, "human": 1},
+        {"hour": 5, "observed": 3, "human": 0, "extra": [
+          {"date": "2026-11-20", "hour": 5, "human": false, "coverage": 100, "observed": false},
+          {"date": "2026-11-21", "hour": 5, "human": false, "coverage": 120, "observed": false},
+          {"date": "2026-11-22", "hour": 5, "human": false, "coverage": 0, "observed": false},
+          {"date": "2026-11-23", "hour": 5, "human": false, "coverage": 300, "observed": false},
+          {"date": "2026-11-24", "hour": 5, "human": false, "coverage": 360, "observed": null}
+        ]},
+        {"hour": 6, "observed": 8, "human": 1},
+        {"hour": 7, "observed": 0, "human": 0, "extra": [
+          {"date": "2026-12-01", "hour": 7, "human": false, "coverage": 10, "observed": false},
+          {"date": "2026-12-02", "hour": 7, "human": false, "coverage": 20, "observed": false}
+        ]}
+      ]
+    },
+    "2": {
+      "camera_id": 2,
+      "baseline_id": "dz1284c2f0e1d2c3b4a5968778695a4b",
+      "timezone": "UTC",
+      "reference_date": "2026-12-06",
+      "hours": [
+        {"hour": 2, "observed": 7, "human": 0, "last": "2026-12-06"}
+      ]
+    }
+  }
+}

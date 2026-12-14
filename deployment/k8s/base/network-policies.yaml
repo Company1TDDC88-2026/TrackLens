@@ -1,0 +1,36 @@
+# The cluster enforces NetworkPolicies since LiU IT's fix on 2026-11-02 (#405).
+# The app admits all sources on the password proxy's port: the cluster's
+# Traefik ingress is not a pod. The proxy requires a password (#332), and
+# the API listens on 127.0.0.1 only. The postgres policy admits only the app
+# pod; PostgreSQL's password is an extra safeguard (ADR 0011).
+# scripts/deploy.sh adds the environment's label to every pod selector.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: app
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: app
+  policyTypes: [Ingress]
+  ingress:
+    # All sources: Traefik is not a pod, and the proxy requires a password.
+    - ports:
+        - port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: postgres
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: app
+      ports:
+        - port: 5432

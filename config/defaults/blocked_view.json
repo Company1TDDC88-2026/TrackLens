@@ -1,0 +1,16 @@
+{
+  "integer_settings": ["confirmation_seconds"],
+  "settings": {
+    "enabled": {
+      "default": false,
+      "label": "Enabled",
+      "help": "Turns the visual check of the camera view on or off for this camera. Save while the camera view is clear."
+    },
+    "confirmation_seconds": {
+      "default": 6,
+      "allowed": {"min": 2, "max": 540},
+      "label": "Confirmation duration",
+      "help": "How long the view must keep looking blocked before an event is confirmed, in whole seconds."
+    }
+  }
+}

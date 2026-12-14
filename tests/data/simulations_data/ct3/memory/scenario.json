@@ -1,0 +1,20 @@
+{
+  "history_sizes": [1000, 10000],
+  "padding_bytes": 2048,
+  "context_changes": 20,
+  "alpha_start": 0.01,
+  "alpha_step": 0.001,
+  "rebuild_at": "2026-10-02T00:00:00+00:00",
+  "rebuild_file": "2026-10-01T08.jsonl",
+  "learning_peak_bytes": 16777216,
+  "loader_peak_bytes": 16777216,
+  "invalid_tail": "{invalid event}\n",
+  "recovery": {
+    "raw_hour": "2026-09-25T13",
+    "clock": "2026-09-25T14:00:01+00:00",
+    "timestamps": ["2026-09-25T13:59:59.900Z", "2026-09-25T14:00:00.100Z"],
+    "record_files": ["2026-09-25T13.jsonl", "2026-09-25T14.jsonl"]
+  },
+  "reader_peak_bytes": 262144,
+  "publish_extra_peak_bytes": 3145728
+}

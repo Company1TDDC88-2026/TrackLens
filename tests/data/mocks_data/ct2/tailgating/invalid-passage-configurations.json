@@ -1,0 +1,897 @@
+{
+  "values": {
+    "min_delta_negative": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": -0.5,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "min_delta"
+      ],
+      "may_name": []
+    },
+    "max_delta_above_sixty": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 60.5,
+        "enabled": true
+      },
+      "fields": [
+        "max_delta"
+      ],
+      "may_name": []
+    },
+    "min_delta_above_sixty": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 61,
+        "max_delta": 61,
+        "enabled": true
+      },
+      "fields": [
+        "min_delta",
+        "max_delta"
+      ],
+      "may_name": []
+    },
+    "max_delta_negative": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 0,
+        "max_delta": -1,
+        "enabled": true
+      },
+      "fields": [
+        "min_delta",
+        "max_delta"
+      ],
+      "may_name": []
+    },
+    "min_delta_above_max_delta": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 5,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "min_delta",
+        "max_delta"
+      ],
+      "may_name": []
+    },
+    "min_delta_a_string": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": "1",
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "min_delta"
+      ],
+      "may_name": []
+    },
+    "max_delta_a_string": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": "4",
+        "enabled": true
+      },
+      "fields": [
+        "max_delta"
+      ],
+      "may_name": []
+    },
+    "min_delta_a_boolean": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": false,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "min_delta"
+      ],
+      "may_name": []
+    },
+    "max_delta_a_boolean": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": true,
+        "enabled": true
+      },
+      "fields": [
+        "max_delta"
+      ],
+      "may_name": []
+    },
+    "min_delta_null": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": null,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "min_delta"
+      ],
+      "may_name": []
+    },
+    "max_delta_null": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": null,
+        "enabled": true
+      },
+      "fields": [
+        "max_delta"
+      ],
+      "may_name": []
+    },
+    "min_delta_missing": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "min_delta"
+      ],
+      "may_name": []
+    },
+    "max_delta_missing": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "enabled": true
+      },
+      "fields": [
+        "max_delta"
+      ],
+      "may_name": []
+    },
+    "enabled_missing": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4
+      },
+      "fields": [
+        "enabled"
+      ],
+      "may_name": []
+    },
+    "enabled_a_string": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": "true"
+      },
+      "fields": [
+        "enabled"
+      ],
+      "may_name": []
+    },
+    "enabled_a_number": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": 1
+      },
+      "fields": [
+        "enabled"
+      ],
+      "may_name": []
+    }
+  },
+  "cells": {
+    "source_cells_missing": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "source_cells"
+      ],
+      "may_name": [
+        "destination_cells"
+      ]
+    },
+    "destination_cells_missing": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "destination_cells"
+      ],
+      "may_name": [
+        "source_cells"
+      ]
+    },
+    "source_cells_empty": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "source_cells"
+      ],
+      "may_name": [
+        "destination_cells"
+      ]
+    },
+    "destination_cells_empty": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "destination_cells"
+      ],
+      "may_name": [
+        "source_cells"
+      ]
+    },
+    "source_cells_not_a_list": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": {
+          "row": 4,
+          "column": 2
+        },
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "source_cells"
+      ],
+      "may_name": [
+        "destination_cells"
+      ]
+    },
+    "destination_cells_not_a_list": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": "1,2",
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "destination_cells"
+      ],
+      "may_name": [
+        "source_cells"
+      ]
+    },
+    "source_cell_not_an_object": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          "4,2"
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "source_cells"
+      ],
+      "may_name": [
+        "destination_cells"
+      ]
+    },
+    "destination_cell_row_not_an_integer": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1.5,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "destination_cells"
+      ],
+      "may_name": [
+        "source_cells"
+      ]
+    },
+    "source_cell_column_missing": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "source_cells"
+      ],
+      "may_name": [
+        "destination_cells"
+      ]
+    },
+    "source_cell_row_negative": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": -1,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "source_cells"
+      ],
+      "may_name": [
+        "destination_cells"
+      ]
+    },
+    "source_cell_row_equal_to_rows": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 6,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "source_cells"
+      ],
+      "may_name": [
+        "destination_cells"
+      ]
+    },
+    "destination_cell_column_equal_to_columns": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 8
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "destination_cells"
+      ],
+      "may_name": [
+        "source_cells"
+      ]
+    },
+    "same_cell_in_a_and_b": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          },
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "source_cells",
+        "destination_cells"
+      ],
+      "may_name": []
+    },
+    "grid_resolution_missing": {
+      "configuration": {
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "grid_resolution"
+      ],
+      "may_name": [
+        "source_cells",
+        "destination_cells"
+      ]
+    },
+    "grid_rows_zero": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 0,
+          "columns": 8
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "grid_resolution"
+      ],
+      "may_name": [
+        "source_cells",
+        "destination_cells"
+      ]
+    },
+    "grid_columns_not_an_integer": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": "8"
+        },
+        "source_cells": [
+          {
+            "row": 4,
+            "column": 2
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "min_delta": 1,
+        "max_delta": 4,
+        "enabled": true
+      },
+      "fields": [
+        "grid_resolution"
+      ],
+      "may_name": [
+        "source_cells",
+        "destination_cells"
+      ]
+    },
+    "sprint_3_configuration": {
+      "configuration": {
+        "grid_resolution": {
+          "rows": 6,
+          "columns": 8
+        },
+        "tailgating_cells": [
+          {
+            "row": 1,
+            "column": 2
+          }
+        ],
+        "proximity_threshold": 0.35,
+        "enabled": true
+      },
+      "fields": [
+        "source_cells",
+        "destination_cells",
+        "min_delta",
+        "max_delta"
+      ],
+      "may_name": [
+        "tailgating_cells",
+        "proximity_threshold"
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "_comment": "The Home count line (#680, FR-035): one line 'Today N · Yesterday N · Not reviewed N'. Today and Yesterday count events by the browser's local date; Not reviewed counts every loaded event without reviewed_at. Each case lists fictional Human events (time, reviewed_at) and the exact line expected at now. local_date runs in timezone, where an event at 23:30 UTC belongs to the next local day. no_today expects 'No events today · last ' + when() of the latest event, in en-GB and UTC.",
+  "now": "2026-11-15T12:00:00Z",
+  "counts": {
+    "events": [
+      { "time": "2026-11-15T11:00:00Z", "reviewed_at": "2026-11-15T11:05:00Z" },
+      { "time": "2026-11-15T09:00:00Z", "reviewed_at": null },
+      { "time": "2026-11-15T00:10:00Z", "reviewed_at": null },
+      { "time": "2026-11-14T20:00:00Z", "reviewed_at": "2026-11-14T20:30:00Z" },
+      { "time": "2026-11-14T08:00:00Z", "reviewed_at": null },
+      { "time": "2026-11-10T12:00:00Z", "reviewed_at": null }
+    ],
+    "line": "Today 3 · Yesterday 2 · Not reviewed 4"
+  },
+  "all_reviewed_today": {
+    "events": [
+      { "time": "2026-11-15T11:00:00Z", "reviewed_at": "2026-11-15T11:05:00Z" },
+      { "time": "2026-11-01T12:00:00Z", "reviewed_at": null },
+      { "time": "2026-10-20T12:00:00Z", "reviewed_at": null }
+    ],
+    "line": "Today 1 · Yesterday 0 · Not reviewed 2"
+  },
+  "local_date": {
+    "timezone": "Europe/Stockholm",
+    "events": [
+      { "time": "2026-11-14T23:30:00Z", "reviewed_at": null },
+      { "time": "2026-11-14T22:30:00Z", "reviewed_at": null },
+      { "time": "2026-11-13T23:30:00Z", "reviewed_at": null }
+    ],
+    "line": "Today 1 · Yesterday 2 · Not reviewed 3"
+  },
+  "no_today": {
+    "events": [
+      { "time": "2026-11-14T20:00:00Z", "reviewed_at": "2026-11-14T20:30:00Z" },
+      { "time": "2026-11-10T12:00:00Z", "reviewed_at": null }
+    ],
+    "line": "No events today · last Sat 20:00 · Not reviewed 1"
+  },
+  "available": "Available:"
+}

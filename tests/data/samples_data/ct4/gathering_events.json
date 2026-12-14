@@ -1,0 +1,107 @@
+{
+  "_comment": "Fictional scored producer handoffs; anomaly evidence is passed through, not recomputed by the producer.",
+  "detections": {
+    "frame": {
+      "camera_id": 9,
+      "moment": "2026-11-17T10:00:03.123456Z",
+      "track_ids": [
+        "00000000-0000-4000-8000-00000000000a",
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003"
+      ],
+      "size": 3,
+      "bounding_box": {
+        "left": 0.25,
+        "top": 0.25,
+        "right": 0.75,
+        "bottom": 0.75
+      },
+      "common_point": [
+        0.5,
+        0.5
+      ],
+      "schema_version": 1,
+      "config_version": "fictional-gathering-v1",
+      "baseline_id": "fictional-frame-baseline",
+      "anomaly": {
+        "feature_name": "group_size",
+        "value": 3,
+        "percentile_rank": 0.98,
+        "threshold": 0.95,
+        "baseline_id": "fictional-frame-baseline",
+        "n": 50
+      }
+    },
+    "track": {
+      "camera_id": 9,
+      "moment": "2026-11-17T10:00:03.123456Z",
+      "track_ids": [
+        "00000000-0000-4001-8000-00000000000a",
+        "00000000-0000-4001-8000-000000000002",
+        "00000000-0000-4001-8000-000000000003"
+      ],
+      "size": 3,
+      "bounding_box": {
+        "left": 0.25,
+        "top": 0.25,
+        "right": 0.75,
+        "bottom": 0.75
+      },
+      "common_point": [
+        0.5,
+        0.5
+      ],
+      "schema_version": 1,
+      "config_version": "fictional-gathering-v1",
+      "baseline_id": "fictional-track-baseline",
+      "anomaly": {
+        "feature_name": "group_size",
+        "value": 3,
+        "percentile_rank": 0.98,
+        "threshold": 0.95,
+        "baseline_id": "fictional-track-baseline",
+        "n": 50
+      }
+    }
+  },
+  "files": {
+    "frame": "gathering_frames.statistical.jsonl",
+    "track": "gathering.statistical.jsonl"
+  },
+  "identity_changes": {
+    "moment": "2026-11-17T10:00:04.123456Z",
+    "config_version": "fictional-config-v2",
+    "baseline_id": "fictional-baseline-v2",
+    "schema_version": 2
+  },
+  "representative_box": {
+    "left": 0.25,
+    "top": 0.25,
+    "right": 0.35,
+    "bottom": 0.4
+  },
+  "later_moment": "2026-11-17T10:02:00.000000Z",
+  "retry_poison_size": 99,
+  "replacement_settings": {
+    "enabled": true,
+    "gathering_percentile": 0.99,
+    "r_gather": 0.125,
+    "t_confirm": 2,
+    "t_gap": 10,
+    "n_min_group": 3,
+    "n_min_baseline": 50,
+    "learning_window_days": 7,
+    "timezone": "Europe/Stockholm"
+  },
+  "records_file": "2026-11-17T10.jsonl",
+  "mixed_case_members": [
+    "00000000-0000-4000-8000-00000000000a",
+    "00000000-0000-4000-8000-00000000000B",
+    "00000000-0000-4000-8000-00000000000c"
+  ],
+  "identity_members": [
+    "00000000-0000-4001-8000-00000000000a",
+    "00000000-0000-4001-8000-000000000002",
+    "00000000-0000-4001-8000-00000000000b"
+  ]
+}

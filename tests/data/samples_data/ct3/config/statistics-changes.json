@@ -1,0 +1,13 @@
+{
+  "changes": {
+    "alpha": {"alpha": 0.1},
+    "dwell_percentile": {"dwell_percentile": 0.9},
+    "dwell_percentile_low": {"dwell_percentile": 0.6},
+    "dwell_neighbour_hours": {"dwell_neighbour_hours": 2},
+    "timezone": {"timezone": "UTC"},
+    "k": {"k": 4},
+    "d_min": {"d_min": 0.25},
+    "n_min": {"n_min": 60}
+  },
+  "rebuild": ["k", "d_min"]
+}

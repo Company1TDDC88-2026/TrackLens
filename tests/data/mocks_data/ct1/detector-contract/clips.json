@@ -1,0 +1,22 @@
+[
+  {
+    "status": "pending",
+    "path": null,
+    "start_time": null
+  },
+  {
+    "status": "ready",
+    "path": "clips/older-id.mp4",
+    "start_time": "2026-09-24T17:32:15.123456Z"
+  },
+  {
+    "status": "partial",
+    "path": "clips/partial.mp4",
+    "start_time": "2026-09-24T17:32:18.123456Z"
+  },
+  {
+    "status": "unavailable",
+    "path": null,
+    "start_time": null
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "camera_id": 1,
+  "schema_version": 1,
+  "evaluation": {
+    "from": "2026-10-01T08",
+    "to": "2026-10-01T11",
+    "n": 56,
+    "track_ids": [
+      "00000000-0000-4000-8000-000000000063"
+    ],
+    "event_time": "2026-10-01T11:20:02.000000Z"
+  },
+  "late_arrival_track_id": "00000000-0000-4000-8000-000000000070",
+  "new_record_track_id": "00000000-0000-4000-8000-000000000071",
+  "training_with_hour_11": {
+    "from": "2026-10-01T08",
+    "to": "2026-10-01T12",
+    "track_ids_with_late_arrival": [
+      "00000000-0000-4000-8000-000000000070"
+    ]
+  },
+  "insufficient": {
+    "from": "2026-10-01T08",
+    "to": "2026-10-01T10",
+    "n": 30
+  },
+  "camera_2": {
+    "from": "2026-10-01T08",
+    "to": "2026-10-01T09",
+    "config": "detection-nmin7.json",
+    "track_ids": [
+      "00000000-0000-4000-8000-000000000209"
+    ]
+  },
+  "cameras": {
+    "camera_config": [
+      "camera_1.json",
+      "camera_2.json"
+    ],
+    "1": {
+      "from": "2026-10-01T08",
+      "to": "2026-10-01T11",
+      "config": "baseline.json",
+      "track_ids": [
+        "00000000-0000-4000-8000-000000000063"
+      ],
+      "new_record_track_id": "00000000-0000-4000-8000-000000000071"
+    },
+    "2": {
+      "from": "2026-10-01T08",
+      "to": "2026-10-01T09",
+      "config": "detection-nmin7.json",
+      "insufficient_config": "baseline.json",
+      "track_ids": [
+        "00000000-0000-4000-8000-000000000209"
+      ],
+      "new_record_track_id": "00000000-0000-4000-8000-000000000210"
+    },
+    "one_camera_snapshot": "statistical-run-one-camera.jsonl",
+    "long_dwell": {
+      "settings": "dwell-fixture.json",
+      "from": "2026-10-04T22",
+      "to": "2026-10-05T22",
+      "probes": {
+        "1": "t1-97_5s-1411.jsonl",
+        "3": "t6-2330.jsonl"
+      },
+      "track_ids": {
+        "1": "5d1e8b2a-7c44-4f0e-a9b3-2e6f1c0d9a18",
+        "3": "00000000-0000-4000-a000-000300000001"
+      }
+    }
+  },
+  "detector_switches": {
+    "settings": "statistics/1.json",
+    "dwell_from": "2026-10-01T08",
+    "dwell_to": "2026-10-01T11",
+    "dwell_insufficient_to": "2026-10-01T10",
+    "long_stays": {
+      "long-stay-072.jsonl": "00000000-0000-4000-8000-000000000072",
+      "long-stay-073.jsonl": "00000000-0000-4000-8000-000000000073",
+      "long-stay-074.jsonl": "00000000-0000-4000-8000-000000000074"
+    }
+  }
+}

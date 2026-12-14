@@ -1,0 +1,37 @@
+{
+  "values": {
+    "vehicle_classes": ["Car", "Truck", "Bus"],
+    "minimum_class_score": 0.75,
+    "next_to_margin": 0.4,
+    "stopped_movement_limit": 0.02,
+    "stopped_window": 2,
+    "memory": 60,
+    "max_gap_seconds": 2,
+    "edge_margin": 0.05,
+    "minimum_exit_length": 1,
+    "second_entry_wait": 300,
+    "second_entry_max_start_speed": 0.09,
+    "second_entry_min_travel": 0.1
+  },
+  "limits": {
+    "memory": {"accepted": 600, "rejected": 601},
+    "second_entry_wait": {"accepted": 600, "rejected": 601},
+    "next_to_margin": {"accepted": 0, "rejected": -0.1},
+    "edge_margin": {"accepted": 0, "rejected": -0.01},
+    "vehicle_classes": {"rejected": ["Car", 17]}
+  },
+  "ranges": {
+    "minimum_class_score": {"accepted": [0, 1], "rejected": [-0.01, 1.01]},
+    "stopped_movement_limit": {"accepted": [0, 1], "rejected": [-0.01, 1.01]},
+    "edge_margin": {"accepted": [0, 0.5], "rejected": [0.51]},
+    "stopped_window": {"accepted": [0.01], "rejected": [0, -0.01]},
+    "max_gap_seconds": {"accepted": [0.01], "rejected": [0, -0.01]},
+    "minimum_exit_length": {"accepted": [0], "rejected": [-0.01]},
+    "memory": {"accepted": [0.01, 600], "rejected": [0, -0.01]},
+    "second_entry_wait": {"accepted": [0.01, 600], "rejected": [0, -0.01]},
+    "vehicle_classes": {
+      "accepted": [["Car"], ["Car", "Truck"]],
+      "rejected": [[], ["Car", "Car"], ["Car", ""]]
+    }
+  }
+}

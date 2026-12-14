@@ -1,0 +1,304 @@
+{
+  "_comment": "Fictional GET/PUT /cameras/{id}/statistics answers in the shape of CT3's draft MR !188 (#292, ADR 0014), captured from its route on 2026-10-16. Level values, rates and ranges differ on purpose from config/detector_defaults.json and FR-099, so values written into UI code fail. Each parameter's label and help (FR-119, #532) are fictional too.",
+  "camera_id": 1,
+  "get": {
+    "camera_id": 1,
+    "saved": true,
+    "file_version": "5b80e2c4a9d17f36",
+    "config_versions": {
+      "direction": "4c1f9a07d2e3b856",
+      "dwell": "d07a3e5b19c2f846"
+    },
+    "direction_sensitivity_level": "rare",
+    "dwell_sensitivity_level": "custom",
+    "statistics": {
+      "timezone": "Europe/Stockholm",
+      "k": 8,
+      "alpha": 0.03,
+      "d_min": 0.12,
+      "n_min": 60,
+      "direction_enabled": true,
+      "dwell_enabled": true,
+      "dwell_percentile": 0.96,
+      "dwell_neighbour_hours": 2,
+      "learning_enabled": false,
+      "learning_window_days": 7,
+      "learning_update_minutes": 60
+    },
+    "levels": [
+      {
+        "level": "extremely_rare",
+        "label": "Extremely rare",
+        "rate": "about 1 in 500 tracks",
+        "alpha": 0.002,
+        "dwell_percentile": 0.998
+      },
+      {
+        "level": "very_rare",
+        "label": "Very rare",
+        "rate": "about 1 in 150 tracks",
+        "alpha": 0.007,
+        "dwell_percentile": 0.993
+      },
+      {
+        "level": "rare",
+        "label": "Rare",
+        "rate": "about 1 in 40 tracks",
+        "alpha": 0.03,
+        "dwell_percentile": 0.97
+      }
+    ],
+    "parameters": {
+      "alpha": {
+        "label": "Fictional alpha label",
+        "help": "Fictional help for alpha.",
+        "default": 0.03,
+        "min": 0.002,
+        "max_exclusive": 1,
+        "recommended_max": 0.25,
+        "editable": true
+      },
+      "dwell_percentile": {
+        "label": "Fictional dwell percentile label",
+        "help": "Fictional help for dwell percentile.",
+        "default": 0.97,
+        "min_exclusive": 0,
+        "max": 0.998,
+        "recommended_min": 0.85,
+        "editable": true
+      },
+      "d_min": {
+        "label": "Fictional d min label",
+        "help": "Fictional help for d min.",
+        "default": 0.12,
+        "min": 0.02,
+        "max": 0.6,
+        "editable": true
+      },
+      "n_min": {
+        "label": "Fictional n min label",
+        "help": "Fictional help for n min.",
+        "default": 60,
+        "min": 15,
+        "max": 900,
+        "integer": true,
+        "editable": true
+      },
+      "dwell_neighbour_hours": {
+        "label": "Fictional dwell neighbour hours label",
+        "help": "Fictional help for dwell neighbour hours.",
+        "default": 2,
+        "min": 0,
+        "max": 4,
+        "integer": true,
+        "editable": true
+      },
+      "direction_enabled": {
+        "label": "Fictional direction enabled label",
+        "help": "Fictional help for direction enabled.",
+        "default": true,
+        "editable": true
+      },
+      "dwell_enabled": {
+        "label": "Fictional dwell enabled label",
+        "help": "Fictional help for dwell enabled.",
+        "default": true,
+        "editable": true
+      },
+      "k": {
+        "label": "Fictional k label",
+        "help": "Fictional help for k.",
+        "default": 8,
+        "editable": false
+      },
+      "timezone": {
+        "label": "Fictional timezone label",
+        "help": "Fictional help for timezone.",
+        "default": "Europe/Stockholm",
+        "editable": false
+      }
+    }
+  },
+  "typed": {
+    "alpha": "0.05",
+    "no_level_value": 0.05
+  },
+  "saved_put": {
+    "saved": true,
+    "file_version": "9e27b4c05a1d3f68",
+    "config_versions": {
+      "direction": "7a1c3e5f9b2d4f60",
+      "dwell": "a3e5b19c2f846d07"
+    },
+    "direction_sensitivity_level": "custom",
+    "dwell_sensitivity_level": "very_rare",
+    "statistics": {
+      "timezone": "Europe/Stockholm",
+      "k": 8,
+      "alpha": 0.05,
+      "d_min": 0.12,
+      "n_min": 60,
+      "direction_enabled": true,
+      "dwell_enabled": true,
+      "dwell_percentile": 0.993,
+      "dwell_neighbour_hours": 2,
+      "learning_enabled": false,
+      "learning_window_days": 7,
+      "learning_update_minutes": 60
+    },
+    "warnings": [
+      "Dwell baseline for hours 2-4 holds 60 tracks; very_rare needs about 200. Events may not be raised until it grows."
+    ]
+  },
+  "invalid": {
+    "alpha": "0.0005",
+    "answer": {
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "statistics",
+            "alpha"
+          ],
+          "msg": "Must be at least 0.002 and below 1",
+          "type": "value_error",
+          "input": 0.0005,
+          "ctx": {
+            "min": 0.002,
+            "max_exclusive": 1
+          }
+        }
+      ]
+    }
+  },
+  "conflict": {
+    "detail": {
+      "error": "version_conflict",
+      "current_file_version": "9e27b4c05a1d3f68"
+    }
+  },
+  "reloaded": {
+    "camera_id": 1,
+    "saved": true,
+    "file_version": "9e27b4c05a1d3f68",
+    "config_versions": {
+      "direction": "4c1f9a07d2e3b856",
+      "dwell": "d07a3e5b19c2f846"
+    },
+    "direction_sensitivity_level": "custom",
+    "dwell_sensitivity_level": "custom",
+    "statistics": {
+      "timezone": "Europe/Stockholm",
+      "k": 8,
+      "alpha": 0.04,
+      "d_min": 0.2,
+      "n_min": 60,
+      "direction_enabled": true,
+      "dwell_enabled": true,
+      "dwell_percentile": 0.96,
+      "dwell_neighbour_hours": 2,
+      "learning_enabled": false,
+      "learning_window_days": 7,
+      "learning_update_minutes": 60
+    },
+    "levels": [
+      {
+        "level": "extremely_rare",
+        "label": "Extremely rare",
+        "rate": "about 1 in 500 tracks",
+        "alpha": 0.002,
+        "dwell_percentile": 0.998
+      },
+      {
+        "level": "very_rare",
+        "label": "Very rare",
+        "rate": "about 1 in 150 tracks",
+        "alpha": 0.007,
+        "dwell_percentile": 0.993
+      },
+      {
+        "level": "rare",
+        "label": "Rare",
+        "rate": "about 1 in 40 tracks",
+        "alpha": 0.03,
+        "dwell_percentile": 0.97
+      }
+    ],
+    "parameters": {
+      "alpha": {
+        "label": "Fictional alpha label",
+        "help": "Fictional help for alpha.",
+        "default": 0.03,
+        "min": 0.002,
+        "max_exclusive": 1,
+        "recommended_max": 0.25,
+        "editable": true
+      },
+      "dwell_percentile": {
+        "label": "Fictional dwell percentile label",
+        "help": "Fictional help for dwell percentile.",
+        "default": 0.97,
+        "min_exclusive": 0,
+        "max": 0.998,
+        "recommended_min": 0.85,
+        "editable": true
+      },
+      "d_min": {
+        "label": "Fictional d min label",
+        "help": "Fictional help for d min.",
+        "default": 0.12,
+        "min": 0.02,
+        "max": 0.6,
+        "editable": true
+      },
+      "n_min": {
+        "label": "Fictional n min label",
+        "help": "Fictional help for n min.",
+        "default": 60,
+        "min": 15,
+        "max": 900,
+        "integer": true,
+        "editable": true
+      },
+      "dwell_neighbour_hours": {
+        "label": "Fictional dwell neighbour hours label",
+        "help": "Fictional help for dwell neighbour hours.",
+        "default": 2,
+        "min": 0,
+        "max": 4,
+        "integer": true,
+        "editable": true
+      },
+      "direction_enabled": {
+        "label": "Fictional direction enabled label",
+        "help": "Fictional help for direction enabled.",
+        "default": true,
+        "editable": true
+      },
+      "dwell_enabled": {
+        "label": "Fictional dwell enabled label",
+        "help": "Fictional help for dwell enabled.",
+        "default": true,
+        "editable": true
+      },
+      "k": {
+        "label": "Fictional k label",
+        "help": "Fictional help for k.",
+        "default": 8,
+        "editable": false
+      },
+      "timezone": {
+        "label": "Fictional timezone label",
+        "help": "Fictional help for timezone.",
+        "default": "Europe/Stockholm",
+        "editable": false
+      }
+    }
+  },
+  "unknown_camera": {
+    "detail": {
+      "error": "unknown_camera",
+      "camera_id": 1
+    }
+  }
+}

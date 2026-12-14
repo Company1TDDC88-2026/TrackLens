@@ -1,0 +1,53 @@
+[
+  {
+    "camera_id": 1,
+    "object_track_id": "00000000-0000-4000-8000-000000002781",
+    "event_type": "wrong_direction",
+    "detector": "rule",
+    "schema_version": 1,
+    "event_time": "2026-10-13T09:01:01.000000Z",
+    "bounding_box": {
+      "left": 0.77,
+      "top": 0.45,
+      "right": 0.89,
+      "bottom": 0.55
+    },
+    "class_type": "Human",
+    "zone_id": null,
+    "anomaly": null
+  },
+  {
+    "camera_id": 1,
+    "object_track_id": "00000000-0000-4000-8000-000000002782",
+    "event_type": "wrong_direction",
+    "detector": "rule",
+    "schema_version": 1,
+    "event_time": "2026-10-13T09:02:01.000000Z",
+    "bounding_box": {
+      "left": 0.77,
+      "top": 0.45,
+      "right": 0.89,
+      "bottom": 0.55
+    },
+    "class_type": "Human",
+    "zone_id": null,
+    "anomaly": null
+  },
+  {
+    "camera_id": 1,
+    "object_track_id": "00000000-0000-4000-8000-000000002783",
+    "event_type": "wrong_direction",
+    "detector": "rule",
+    "schema_version": 1,
+    "event_time": "2026-10-13T10:03:01.000000Z",
+    "bounding_box": {
+      "left": 0.77,
+      "top": 0.45,
+      "right": 0.89,
+      "bottom": 0.55
+    },
+    "class_type": "Human",
+    "zone_id": null,
+    "anomaly": null
+  }
+]

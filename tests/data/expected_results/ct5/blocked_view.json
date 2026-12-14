@@ -1,0 +1,24 @@
+{
+  "_comment": "Expected results for tests/data/samples_data/ct5/blocked_view.json (#1285, test issue #1299).",
+  "edge_pairs": {"threshold": 16, "clear": 192, "cover": 0},
+  "references": {
+    "clear": {"ready": true, "usable_regions": 12},
+    "six_twelve": {"ready": true, "usable_regions": 6},
+    "five_twelve": {"ready": false, "usable_regions": 5},
+    "six_usable": {"ready": true, "usable_regions": 6}
+  },
+  "persistence": {
+    "kept": {"ready": true, "usable_regions": 6},
+    "dropped": {"ready": false, "usable_regions": 5}
+  },
+  "classifications": {
+    "four_of_six": {"reference": "six_usable", "sample": "cover_four", "blocked": true, "usable_regions": 6, "changed_regions": 4},
+    "three_of_six": {"reference": "six_usable", "sample": "cover_three", "blocked": false, "usable_regions": 6, "changed_regions": 3},
+    "exactly_half": {"reference": "clear", "sample": "half_lost", "blocked": false, "usable_regions": 12, "changed_regions": 0},
+    "over_half": {"reference": "clear", "sample": "over_half_lost", "blocked": true, "usable_regions": 12, "changed_regions": 8},
+    "clear": {"reference": "clear", "sample": "clear", "blocked": false, "usable_regions": 12, "changed_regions": 0},
+    "cover": {"reference": "clear", "sample": "cover", "blocked": true, "usable_regions": 12, "changed_regions": 12}
+  },
+  "status": {"calibrating": "Calibrating", "insufficient": "Insufficient reference"},
+  "no_observation": ["missing", "unreadable", "repeated", "stale"]
+}

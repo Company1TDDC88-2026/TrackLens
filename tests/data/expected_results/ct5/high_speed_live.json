@@ -1,0 +1,24 @@
+{
+  "_comment": "Confirmed rule events per scenario as [camera, track, class, seconds after origin]. Hand-derived: each class's limit and t_speed from the scenario's configuration, exceedance strictly above the limit, confirmation at the first frame t_speed after the first exceeding segment's start.",
+  "events": {
+    "classes": [[7, "a", "Human", 3.0], [7, "c", "Vehicle", 2.0]],
+    "equal_to_limit": [],
+    "exactly_t_speed": [[7, "a", "Vehicle", 2.0], [7, "b", "Human", 3.0]],
+    "one_event": [[7, "a", "Vehicle", 2.0]],
+    "stop_then_speed": [[7, "a", "Human", 0.5]],
+    "pending_interrupted": [[7, "a", "Vehicle", 4.0], [7, "b", "Vehicle", 4.0]],
+    "brief_dip": [[7, "a", "Vehicle", 2.0], [7, "b", "Human", 3.0]],
+    "gap_allowed": [[7, "a", "Human", 6.0]],
+    "gap_too_long": [[7, "a", "Human", 8.5]],
+    "step_back": [[7, "a", "Vehicle", 2.5]],
+    "interrupt_pending": [[9, "a", "Vehicle", 2.0], [7, "a", "Vehicle", 4.0]],
+    "interrupt_active": [[7, "a", "Vehicle", 2.0]],
+    "class_retention": [[7, "c", "Vehicle", 2.0], [7, "d", "Vehicle", 2.0], [7, "a", "Human", 3.0], [7, "b", "Vehicle", 3.5]],
+    "vehicle_only": [[7, "a", "Vehicle", 2.0]],
+    "cameras": [[7, "a", "Vehicle", 2.0], [7, "b", "Vehicle", 3.0], [9, "a", "Vehicle", 4.0]]
+  },
+  "one_event_speed": 0.75,
+  "adapter_methods": ["configuration", "process", "rejected", "reset", "export_state", "restore_state"],
+  "name": "high_speed",
+  "event_files": ["high_speed.rule.jsonl"]
+}

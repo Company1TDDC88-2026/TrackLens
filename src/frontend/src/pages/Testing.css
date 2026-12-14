@@ -1,0 +1,160 @@
+.testing {
+  --testing-inset: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding: 24px 32px 0;
+}
+
+.testing-controls,
+.testing-run {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.testing-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px var(--testing-inset);
+}
+
+.testing-guidance {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.testing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.testing-actions button,
+.testing-error button,
+.testing-download {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  background: var(--surface);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.testing-actions button:not(:disabled) {
+  border-color: transparent;
+  background: var(--yellow);
+}
+
+.testing-actions button:disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: default;
+}
+
+.testing-error {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--down);
+}
+
+.testing h3 {
+  margin: 0 0 12px;
+}
+
+.testing-run + .testing-run {
+  margin-top: 12px;
+}
+
+.testing-run summary {
+  cursor: pointer;
+  padding: 16px var(--testing-inset);
+}
+
+.testing-run-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-inline-start: 12px;
+}
+
+.testing-run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 0 var(--testing-inset) 12px;
+}
+
+.testing-run-actions .button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.testing-notice {
+  margin: 0 0 12px;
+}
+
+.testing-delete-error {
+  color: var(--down);
+}
+
+.testing-download {
+  text-decoration: none;
+}
+
+.testing-download:hover {
+  background: var(--surface-2);
+}
+
+.testing-message {
+  padding: 0 var(--testing-inset) 16px;
+  margin: 0;
+}
+
+.testing-detections {
+  overflow: auto;
+  max-height: 280px;
+  border-top: 1px solid var(--line);
+}
+
+.testing-detections table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.testing-detections th,
+.testing-detections td {
+  padding: 10px var(--testing-inset);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.testing-detections th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+}
+
+.testing-detections time {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .testing {
+    --testing-inset: 18px;
+    padding-inline: 20px;
+  }
+
+  .testing-run-meta {
+    display: flex;
+    margin: 6px 0 0;
+  }
+}

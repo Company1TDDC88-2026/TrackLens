@@ -1,0 +1,13 @@
+{
+  "version": "ct3-866-fictional-v1",
+  "camera_id": 2,
+  "host": "fictional-866-camera-2.invalid",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.frame.v1"
+  ],
+  "image": {
+    "width": 1024,
+    "height": 1024
+  }
+}

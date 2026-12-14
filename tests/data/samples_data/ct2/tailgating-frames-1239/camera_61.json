@@ -1,0 +1,13 @@
+{
+  "version": "ct2-tailgating-frames-1239-v1",
+  "camera_id": 61,
+  "host": "fictional-1239-camera-61.invalid",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.frame.v1"
+  ],
+  "image": {
+    "width": 1024,
+    "height": 1024
+  }
+}

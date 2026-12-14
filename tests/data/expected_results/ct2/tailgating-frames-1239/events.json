@@ -1,0 +1,31 @@
+{
+  "event_type": "tailgating",
+  "detector": "rule",
+  "event_file": "tailgating_frames.rule.jsonl",
+  "old_event_file": "tailgating.rule.jsonl",
+  "scenarios": {
+    "one-leader": [
+      {"follower": "F", "leader": "L", "time_difference_s": 1.5, "event_time": "2026-11-30T10:00:11.500000Z", "box": "B"}
+    ],
+    "latched-after-a": [
+      {"follower": "F", "leader": "L", "time_difference_s": 1.5, "event_time": "2026-11-30T10:00:11.500000Z", "box": "B"}
+    ],
+    "no-b-after-a": [],
+    "delta-min": [
+      {"follower": "F", "leader": "L", "time_difference_s": 0.5, "event_time": "2026-11-30T10:00:10.500000Z", "box": "B"}
+    ],
+    "delta-max": [
+      {"follower": "F", "leader": "L", "time_difference_s": 4.0, "event_time": "2026-11-30T10:00:14.000000Z", "box": "B"}
+    ],
+    "below-min": [],
+    "above-max": [],
+    "two-leaders": [
+      {"follower": "F", "leader": "L2", "time_difference_s": 1.7, "event_time": "2026-11-30T10:00:12.000000Z", "box": "B"}
+    ],
+    "same-frame": [],
+    "passes-once": [
+      {"follower": "F", "leader": "L", "time_difference_s": 1.5, "event_time": "2026-11-30T10:00:11.500000Z", "box": "B"},
+      {"follower": "G", "leader": "F", "time_difference_s": 2.5, "event_time": "2026-11-30T10:00:14.000000Z", "box": "B"}
+    ]
+  }
+}

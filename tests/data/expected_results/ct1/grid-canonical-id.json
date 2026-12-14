@@ -1,0 +1,15 @@
+{
+  "input": {
+    "camera_id": 1,
+    "object_track_id": "00000000-0000-4000-8000-000000000101",
+    "event_type": "wrong_direction",
+    "detector": "rule",
+    "zone_id": null,
+    "event_time": "2026-10-06T09:00:01.000000Z",
+    "schema_version": 1,
+    "config_version": "ct2-forward",
+    "baseline_id": null
+  },
+  "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000101|wrong_direction|rule||2026-10-06T09:00:01.000000Z|1|ct2-forward|",
+  "event_id": "82146021c2c50b4d"
+}

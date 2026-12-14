@@ -1,0 +1,15 @@
+{
+  "timezone": "UTC",
+  "k": 12,
+  "alpha": 0.01,
+  "d_min": 0.25,
+  "n_min": 200,
+  "direction_enabled": false,
+  "dwell_enabled": false,
+  "dwell_percentile": 0.99,
+  "dwell_neighbour_hours": 2,
+  "learning_enabled": true,
+  "learning_window_days": 5,
+  "learning_update_minutes": 30,
+  "learning_settling_minutes": 10
+}

@@ -1,0 +1,22 @@
+{
+  "values": {
+    "minimum_class_score": 0.75,
+    "bag_frame_count": 5,
+    "bag_window": 2,
+    "no_bag_time": 2,
+    "minimum_time_seen": 1,
+    "meeting_margin": 0.5,
+    "handover_window": 10,
+    "max_gap_seconds": 2
+  },
+  "limits": {
+    "minimum_class_score": {"accepted": [0, 1], "rejected": [1.01, -0.01]},
+    "bag_frame_count": {"accepted": [1], "rejected": [2.5, 0]},
+    "bag_window": {"accepted": [], "rejected": [-1, 0]},
+    "no_bag_time": {"accepted": [], "rejected": [-1, 0]},
+    "minimum_time_seen": {"accepted": [0], "rejected": [-0.1]},
+    "meeting_margin": {"accepted": [0], "rejected": [-0.1]},
+    "handover_window": {"accepted": [600], "rejected": [601, 0]},
+    "max_gap_seconds": {"accepted": [], "rejected": [-1, 0]}
+  }
+}

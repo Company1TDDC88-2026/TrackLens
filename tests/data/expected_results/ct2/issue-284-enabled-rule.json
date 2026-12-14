@@ -1,0 +1,12 @@
+{
+  "enabled": [
+    {
+      "camera_id": 284,
+      "object_track_id": "00000000-0000-4000-8000-000000000284",
+      "event_type": "wrong_direction",
+      "event_time": "2026-10-13T09:00:02.000000Z",
+      "bounding_box": {"left": 0.77, "top": 0.45, "right": 0.89, "bottom": 0.55}
+    }
+  ],
+  "disabled": []
+}

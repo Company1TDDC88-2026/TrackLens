@@ -1,0 +1,15 @@
+# Only these inputs are needed by the Dockerfile. In particular, exclude .git,
+# local credentials, CI registry authentication, reports, and existing artifacts.
+# The UI is built inside the image, so local node_modules and dist stay out.
+**
+!Dockerfile
+!pyproject.toml
+!alembic.ini
+!config/
+!config/**
+!src/main/python/
+!src/main/python/**
+!src/frontend/
+!src/frontend/**
+src/frontend/node_modules
+src/frontend/dist

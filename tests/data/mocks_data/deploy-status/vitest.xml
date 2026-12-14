@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="1" errors="0" time="0.08">
+  <testsuite name="components/example.test.jsx" timestamp="2026-11-17T12:00:00Z" tests="3" failures="1" errors="0" skipped="1" time="0.08">
+    <testcase classname="components/example.test.jsx" name="42-142 grid options @issue-106" time="0.05" />
+    <testcase classname="components/example.test.jsx" name="write keeps draft @issue-664" time="0.03">
+      <failure message="unexpected draft state" />
+    </testcase>
+    <testcase classname="components/example.test.jsx" name="pending control" time="0"><skipped /></testcase>
+  </testsuite>
+</testsuites>

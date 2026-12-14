@@ -1,0 +1,16 @@
+{
+  "classes": ["Vehicle", "Human"],
+  "class_settings": ["rule_enabled", "speed_limit", "t_speed", "statistical_enabled", "percentile"],
+  "camera_settings": ["n_min", "timezone"],
+  "integer_settings": ["n_min"],
+  "without_default": ["speed_limit"],
+  "settings": {
+    "rule_enabled": {"default": false},
+    "speed_limit": {"allowed": {"min_exclusive": 0}},
+    "t_speed": {"default": 2, "allowed": {"min": 0.5, "max": 10}},
+    "statistical_enabled": {"default": false},
+    "percentile": {"default": 95, "allowed": {"min": 90, "max": 99}},
+    "n_min": {"default": 50, "allowed": {"min": 10, "max": 1000}},
+    "timezone": {"default": "Europe/Stockholm"}
+  }
+}

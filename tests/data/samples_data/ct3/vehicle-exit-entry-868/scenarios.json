@@ -1,0 +1,203 @@
+{
+  "cases": [
+    {
+      "case": 1,
+      "issue": 864,
+      "scenario": "case-01-exit-first-observation",
+      "positive_control": null
+    },
+    {
+      "case": 2,
+      "issue": 864,
+      "scenario": "case-02-entry-explicit-end",
+      "positive_control": null
+    },
+    {
+      "case": 2,
+      "issue": 864,
+      "scenario": "entry-timeout-last-observation",
+      "positive_control": null
+    },
+    {
+      "case": 3,
+      "issue": 864,
+      "scenario": "case-03-moving-vehicle-without-person",
+      "positive_control": "case-01-exit-first-observation"
+    },
+    {
+      "case": 4,
+      "issue": 864,
+      "scenario": "case-04-person-walks-past-parked-car",
+      "positive_control": "case-02-entry-explicit-end"
+    },
+    {
+      "case": 5,
+      "issue": 863,
+      "scenario": "case-05-moving",
+      "positive_control": "case-05-parked"
+    },
+    {
+      "case": 6,
+      "issue": 863,
+      "scenario": "case-06-moving",
+      "positive_control": "case-06-stopped"
+    },
+    {
+      "case": 7,
+      "issue": 866,
+      "scenario": "exit-left-inside",
+      "positive_control": "exit-left-outside"
+    },
+    {
+      "case": 7,
+      "issue": 866,
+      "scenario": "entry-right-inside",
+      "positive_control": "entry-right-outside"
+    },
+    {
+      "case": 8,
+      "issue": 864,
+      "scenario": "case-08-minimum-one-second-below",
+      "positive_control": "case-08-minimum-one-second-equal"
+    },
+    {
+      "case": 9,
+      "issue": 862,
+      "scenario": "case-09-first-qualified-human",
+      "positive_control": null
+    },
+    {
+      "case": 10,
+      "issue": 862,
+      "scenario": "case-10-person-class-drops-and-returns",
+      "positive_control": null
+    },
+    {
+      "case": 11,
+      "issue": 862,
+      "scenario": "case-11-person-score-below",
+      "positive_control": "case-11-person-score-equal"
+    },
+    {
+      "case": 11,
+      "issue": 862,
+      "scenario": "case-11-vehicle-score-below",
+      "positive_control": "case-11-vehicle-score-equal"
+    },
+    {
+      "case": 12,
+      "issue": 863,
+      "scenario": "case-12-after-expiry",
+      "positive_control": "case-12-before-expiry"
+    },
+    {
+      "case": 13,
+      "issue": 864,
+      "scenario": "case-13-nearest-exit-far-first",
+      "positive_control": null
+    },
+    {
+      "case": 13,
+      "issue": 864,
+      "scenario": "case-13-nearest-entry-near-first",
+      "positive_control": null
+    },
+    {
+      "case": 15,
+      "issue": 866,
+      "scenario": "split-camera-exit",
+      "positive_control": "same-camera-exit"
+    },
+    {
+      "case": 15,
+      "issue": 866,
+      "scenario": "split-camera-entry",
+      "positive_control": "same-camera-entry"
+    },
+    {
+      "case": 15,
+      "issue": 866,
+      "scenario": "split-camera-second",
+      "positive_control": "same-camera-second"
+    },
+    {
+      "case": 18,
+      "issue": 867,
+      "scenario": "case-18-new-car-after-40-seconds",
+      "positive_control": null
+    },
+    {
+      "case": 19,
+      "issue": 867,
+      "scenario": "wait-default-300.000001",
+      "positive_control": "wait-default-300"
+    },
+    {
+      "case": 20,
+      "issue": 867,
+      "scenario": "case-20-passing-car",
+      "positive_control": "case-18-new-car-after-40-seconds"
+    },
+    {
+      "case": 21,
+      "issue": 867,
+      "scenario": "case-21-first-entry-then-drive-off",
+      "positive_control": null
+    },
+    {
+      "case": 22,
+      "issue": 867,
+      "scenario": "case-22-redetected-parked-car",
+      "positive_control": "redetected-moves-control"
+    }
+  ],
+  "timing": [
+    {
+      "issue": 864,
+      "scenario": "case-01-exit-first-observation",
+      "frame": 6,
+      "restart_after": 6
+    },
+    {
+      "issue": 864,
+      "scenario": "case-02-entry-explicit-end",
+      "frame": 8,
+      "restart_after": 7
+    },
+    {
+      "issue": 864,
+      "scenario": "entry-timeout-last-observation",
+      "frame": 12,
+      "restart_after": 10
+    },
+    {
+      "issue": 867,
+      "scenario": "case-18-new-car-after-40-seconds",
+      "frame": 10,
+      "restart_after": 7
+    }
+  ],
+  "resets": [
+    "config_version",
+    "backwards_time",
+    "missing_buffer"
+  ],
+  "invalid_defaults": [
+    {
+      "kind": "missing"
+    },
+    {
+      "kind": "value",
+      "field": "memory",
+      "value": 601
+    }
+  ],
+  "publication_faults": [
+    "before",
+    "after"
+  ],
+  "reset_override": {
+    "field": "next_to_margin",
+    "value": 0.6
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "now": "2026-11-24T11:13:00.000000Z",
+  "interval": {"from": "2026-11-24T10:50", "to": "2026-11-24T11:00"},
+  "event": {
+    "camera_id": 1,
+    "object_track_id": "00000000-0000-4000-8000-000000000002",
+    "related_track_id": null,
+    "event_type": "sudden_scatter",
+    "detector": "statistical",
+    "class_type": "Human",
+    "zone_id": null,
+    "event_time": "2026-11-24T10:58:30.000000Z",
+    "schema_version": 1,
+    "config_version": "fictional-scatter-v1",
+    "bounding_box": {"left": 0.453125, "top": 0.484375, "right": 0.546875, "bottom": 0.546875},
+    "attributes": {
+      "origin": [0.5, 0.5],
+      "track_ids": [
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000010"
+      ]
+    },
+    "anomaly": {"feature_name": "scatter_size", "value": 3, "threshold": 0.95, "percentile_rank": 0.95, "baseline_id": "fictional-scatter-11", "n": 10},
+    "seq": 1,
+    "loaded_at": "2026-11-24T11:10:30.000000Z",
+    "reviewed_at": null,
+    "image_path": null,
+    "clip": {"status": "unavailable", "path": null, "start_time": null},
+    "event_id": "fictional-scatter-expired"
+  },
+  "available": {
+    "event_id": "fictional-scatter-recent",
+    "event_time": "2026-11-24T11:12:30.000000Z",
+    "image_path": "clips/fictional-scatter-recent.jpg",
+    "clip": {"status": "ready", "path": "clips/fictional-scatter-recent.mp4", "start_time": "2026-11-24T11:12:25.000000Z"}
+  },
+  "camera_2": {"event_id": "fictional-scatter-camera-2", "camera_id": 2},
+  "wrong_type": {"event_id": "fictional-scatter-wrong-type", "event_type": "wrong_direction", "detector": "rule", "anomaly": null, "attributes": {}},
+  "speed_triggered": {
+    "event_id": "fictional-scatter-speed",
+    "anomaly": {"feature_name": "scatter_speed", "value": 2.5, "unit": "body heights per second", "triggered_by": "speed", "threshold": 0.98, "percentile_rank": 1.0, "baseline_id": "fictional-scatter-11", "n": 10},
+    "expected": "Fast run-off: 2.5 body heights/s"
+  },
+  "size_triggered": {
+    "event_id": "fictional-scatter-size",
+    "attributes": {
+      "origin": [0.5, 0.5],
+      "track_ids": [
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000010",
+        "00000000-0000-4000-8000-000000000011",
+        "00000000-0000-4000-8000-000000000012"
+      ]
+    },
+    "anomaly": {"feature_name": "scatter_size", "value": 5, "unit": "people", "triggered_by": "size", "threshold": 0.98, "percentile_rank": 1.0, "baseline_id": "fictional-scatter-11", "n": 10},
+    "expected": "Unusual group size: Group of 5"
+  },
+  "ui_parameters": {
+    "enabled": {"label": "Allow scatter publication", "help": "Let this camera publish Sudden scatter events.", "unit": "Boolean"},
+    "r_origin": {"label": "Calibrated radius", "help": "Measured from the fixed origin in this image.", "unit": "normalized image coordinates"},
+    "t_window": {"label": "Speed measurement window", "help": "Seconds before and after the origin.", "unit": "seconds"},
+    "speed_floor": {"label": "Required speed increase", "help": "Calibrate this speed increase for this camera.", "unit": "body heights/s"},
+    "n_min_scatter": {"label": "Minimum accelerating people", "help": "The minimum count of distinct Human tracks.", "unit": "people"},
+    "n_min_baseline": {"label": "Baseline sample minimum", "help": "The matching hour needs enough samples.", "unit": "samples"},
+    "learning_window_days": {"label": "Learning history days", "help": "Retain this history for baseline rebuild.", "unit": "days"},
+    "scatter_percentile": {"label": "Custom scatter rank", "help": "A percentile rank, independent of alert frequency.", "unit": "rank from 0 to 1"},
+    "sensitivity_level": {"label": "Scatter sensitivity level", "help": "A named preset or custom percentile.", "unit": "named level"},
+    "timezone": {"label": "Camera baseline timezone", "help": "Use the camera's IANA time zone.", "unit": "IANA time zone"}
+  },
+  "saved": {"camera_id": 1, "version": "camera-1-original", "enabled": true, "r_origin": 0.14, "speed_floor": 0.3},
+  "save": {"r_origin": 0.01, "scatter_percentile": 0.63},
+  "canonical": {"version": "camera-1-saved", "r_origin": 0.015, "scatter_percentile": 0.64},
+  "conflict": {"error": "version_conflict", "current_version": "camera-1-other-save"},
+  "invalid": {"errors": [{"field": "speed_floor", "message": "Speed increase must be at least 0 and at most 5."}]},
+  "readiness": {
+    "camera_id": 1,
+    "camera_2": 2,
+    "n_min": 10,
+    "before": "2026-11-24T10:59:00Z",
+    "after": "2026-11-24T11:01:00Z",
+    "timezone": "Europe/Stockholm",
+    "other_timezone": "Asia/Kolkata",
+    "hour": 11,
+    "other_hour": 16,
+    "next_hour": 12
+  }
+}

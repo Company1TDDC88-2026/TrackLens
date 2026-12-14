@@ -1,0 +1,62 @@
+{
+  "camera_id": 41,
+  "other_camera_id": 42,
+  "image": {"width": 1920, "height": 1080},
+  "camera_config": {
+    "version": "cfg-ct5-41",
+    "camera_id": 41,
+    "host": "mock-camera-41.invalid",
+    "channel_id": 1,
+    "capture_topics": ["com.axis.scene.frame.v1", "com.axis.scene.object_track.v1"],
+    "image": {"width": 1920, "height": 1080}
+  },
+  "configuration_version": "hs-baseline-41",
+  "configuration": {
+    "Vehicle": {"rule_enabled": false, "speed_limit": 0.4, "t_speed": 2, "statistical_enabled": false, "percentile": 95},
+    "Human": {"rule_enabled": false, "speed_limit": 0.2, "t_speed": 3, "statistical_enabled": false, "percentile": 95},
+    "n_min": 10,
+    "timezone": "UTC"
+  },
+  "data_period": {"from": "2026-11-02T08", "to": "2026-11-02T10"},
+  "half_size": 0.0625,
+  "_positions": "A point's distance from x_origin is in box heights (#1246); the box is box_height image widths high (2 * half_size * 1080 / 1920).",
+  "x_origin": 0.25,
+  "box_height": 0.0703125,
+  "tracks": {
+    "v1": {"class": "Car", "start": "2026-11-02T08:10:00+00:00", "points": [[0, 0.25], [1, 0.28125], [2, 0.3125]]},
+    "v2": {"class": "Truck", "start": "2026-11-02T08:20:00+00:00", "points": [[0, 0.25], [1, 0.3125], [2, 0.375]]},
+    "v3": {"class": "Bus", "start": "2026-11-02T09:05:00+00:00", "points": [[0, 0.25], [1, 0.265625], [2, 0.28125]]},
+    "h1": {"class": "Human", "start": "2026-11-02T08:30:00+00:00", "points": [[0, 0.25], [1, 0.265625], [2, 0.28125], [3, 0.296875]]},
+    "c25": {"class": "Car", "start": "2026-11-02T08:40:00+00:00", "points": [[0, 0.25], [1.25, 0.2890625], [2.5, 0.328125]]},
+    "h25": {"class": "Human", "start": "2026-11-02T08:41:00+00:00", "points": [[0, 0.25], [1.25, 0.2890625], [2.5, 0.328125]]},
+    "head": {"class": "Head", "start": "2026-11-02T08:42:00+00:00", "points": [[0, 0.25], [1, 0.3125], [2, 0.375], [3, 0.4375]]},
+    "unclassified": {"class": null, "start": "2026-11-02T08:43:00+00:00", "points": [[0, 0.25], [1, 0.3125], [2, 0.375], [3, 0.4375]]},
+    "elsewhere": {"class": "Car", "camera": "other", "start": "2026-11-02T08:44:00+00:00", "points": [[0, 0.25], [1, 0.3125], [2, 0.375]]},
+    "late": {"class": "Car", "start": "2026-11-02T10:05:00+00:00", "points": [[0, 0.25], [1, 0.3125], [2, 0.375]]},
+    "hour_edge": {"class": "Car", "start": "2026-11-02T08:59:59+00:00", "points": [[0, 0.25], [1, 0.2509765625], [2, 0.3134765625], [3, 0.3759765625]]},
+    "short": {"class": "Car", "start": "2026-11-02T08:50:00+00:00", "points": [[0, 0.25], [0.75, 0.28125], [1.5, 0.3125]]},
+    "gap": {"class": "Car", "start": "2026-11-02T08:51:00+00:00", "points": [[0, 0.25], [1, 0.28125], [7, 0.3125], [8, 0.34375]]},
+    "invalid": {"class": "Car", "start": "2026-11-02T08:52:00+00:00", "points": [[0, 0.25], [1, 0.28125], [2, null], [3, 0.34375], [4, 0.375]]}
+  },
+  "sets": {
+    "mixed": ["v1", "v2", "v3", "h1", "c25", "h25", "head", "unclassified", "elsewhere"],
+    "hour_edge": ["v1", "hour_edge"],
+    "duplicate": ["v1", "v1", "v2"]
+  },
+  "no_window": ["short", "gap", "invalid"],
+  "percentile_speeds_64ths": [13, 2, 20, 7, 1, 16, 9, 18, 4, 11, 19, 6, 15, 3, 10, 17, 5, 12, 8, 14],
+  "single_speed_64ths": 7,
+  "percentile_start": "2026-11-02T08:00:00+00:00",
+  "percentile_start_x": 0.0625,
+  "files": {
+    "2026-11-02T08": ["v1", "v2", "h1", "c25", "h25", "head", "unclassified"],
+    "2026-11-02T09": ["v3", "hour_edge"],
+    "2026-11-02T10": ["late"]
+  },
+  "id_changes": {
+    "vehicle_t_speed": {"class": "Vehicle", "field": "t_speed", "value": 3},
+    "human_percentile": {"class": "Human", "field": "percentile", "value": 98},
+    "timezone": {"field": "timezone", "value": "Europe/Stockholm"}
+  },
+  "statistics_settings": {"timezone": "UTC"}
+}

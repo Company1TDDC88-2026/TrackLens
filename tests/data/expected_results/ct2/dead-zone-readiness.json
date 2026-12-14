@@ -1,0 +1,7 @@
+{
+  "_comment": "Expected dead_zone entries of GET /cameras/{camera_id}/baselines for the parts in tests/data/samples_data/ct2/dead_zone/readiness.json (#1077, FR-290, test issue #1085). n is the number of observed dates before the current local date for the current local hour, n_min the configured min_observed_dates and active whether n reaches n_min. A test compares only these keys.",
+  "sighting": {"feature": "dead_zone", "n": 6, "n_min": 7, "active": false},
+  "seventh_date": {"feature": "dead_zone", "n": 7, "n_min": 7, "active": true},
+  "next_hour": {"feature": "dead_zone", "n": 0, "n_min": 7, "active": false},
+  "after_timezone_change": {"feature": "dead_zone", "n": 0, "n_min": 7, "active": false}
+}

@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Fictional kubectl: refuse every command except the two runtime reads."""
+import json
+import os
+import sys
+from pathlib import Path
+
+args = sys.argv[1:]
+with Path(os.environ["STATUS_TEST_CALLS"]).open("a") as stream:
+    stream.write(json.dumps(args) + "\n")
+assert "get" in args
+assert not {"apply", "delete", "exec", "logs", "secrets"} & set(args)
+fixture = json.loads(Path(os.environ["STATUS_TEST_FIXTURE"]).read_text())
+runtime = fixture["runtime"]
+if "pod" in args:
+    print("\n".join([runtime["podUID"], runtime["revision"], runtime["imageRef"], runtime["imageID"], "true", "True"]))
+elif "statefulset" in args:
+    revision = runtime["revision"] + ("-rollout" if os.environ.get("STATUS_TEST_ROLLOUT") else "")
+    print("\n".join([runtime["revision"], revision, "1", "1"]))
+else:
+    raise AssertionError(args)

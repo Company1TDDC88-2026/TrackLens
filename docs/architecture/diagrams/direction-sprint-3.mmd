@@ -1,0 +1,60 @@
+---
+config:
+  layout: elk
+  theme: neutral
+  themeVariables:
+    fontSize: 18px
+  flowchart:
+    curve: linear
+    useMaxWidth: false
+    nodeSpacing: 40
+    rankSpacing: 40
+  elk:
+    mergeEdges: false
+    nodePlacementStrategy: NETWORK_SIMPLEX
+    considerModelOrder: NODES_AND_EDGES
+---
+flowchart TB
+    ADMIN["Admin UI<br/>an editor for every type,<br/>statistics settings and baseline status"]
+
+    subgraph INPUT["Inputs"]
+        REC[("Completed tracks<br/>records")]
+        PAIRS["Pairs of completed tracks<br/>a window in each detector"]
+        FRAMES[("Frames<br/>frame buffer, 600 s")]
+        CFG[("Configurations<br/>one file per camera and type,<br/>statistics settings,<br/>read by every detector")]
+    end
+
+    subgraph TRACKDET["On completed tracks"]
+        TR["Rule<br/>Wrong direction"]
+        TS["Statistical<br/>Wrong direction, Long dwell"]
+    end
+    subgraph PAIRDET["On pairs of completed tracks"]
+        PR["Rule<br/>Tailgating"]
+        PS["Statistical<br/>Proximity"]
+    end
+    subgraph FRAMEDET["On frames"]
+        FR["Rule<br/>Forbidden zone, Long dwell,<br/>Man down"]
+    end
+
+    EVF[("Event files<br/>one per event type and detector")]
+    LOAD["Loader"]
+    DB[("Event store")]
+    API["Query API"]
+    OPUI["Operator UI<br/>one notification per event"]
+
+    REC --> PAIRS
+    REC --> TR
+    REC --> TS
+    PAIRS --> PR
+    PAIRS --> PS
+    FRAMES --> FR
+    ADMIN -->|"through the Query API"| CFG
+    TR --> EVF
+    TS --> EVF
+    PR --> EVF
+    PS --> EVF
+    FR --> EVF
+    EVF --> LOAD
+    LOAD --> DB
+    DB --> API
+    API --> OPUI

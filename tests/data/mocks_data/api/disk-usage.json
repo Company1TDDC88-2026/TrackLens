@@ -1,0 +1,5 @@
+{
+  "total": 5368709120,
+  "below_warning": {"used": 4026531840, "free": 1342177280, "percent": 75.0},
+  "at_warning": {"used": 4294967296, "free": 1073741824, "percent": 80.0}
+}

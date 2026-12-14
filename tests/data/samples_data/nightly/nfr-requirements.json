@@ -1,0 +1,4 @@
+{
+  "NFR-001": "WHEN a test event is detected, the system SHALL show its notification within 1 second.",
+  "NFR-002": "WHEN a test clip has all its video and metadata, the system SHALL make it playable within 2 seconds."
+}

@@ -1,0 +1,19 @@
+{
+  "origin": [0.5, 0.5],
+  "speeds_note": "body heights per second; every fixture box is 1/64 image width tall",
+  "speeds": {
+    "exact-window-edges": [8, 16, 2],
+    "internal-gap-with-movement": [0, 2, 8],
+    "ends-at-origin": [8, 0, 0],
+    "ends-before-origin": [4, 0, 0],
+    "single-point": [0, 0, 0],
+    "clip-both-edges-and-origin": [6, 10, 2],
+    "short-after": [4, 16, 1],
+    "five-seconds": [4, 4.8, 5],
+    "more-than-five-seconds": [0, 0, 5.000001],
+    "long-gap-across-origin": [0, 0, 3],
+    "vertical-wide-image": [4, 8, 1]
+  },
+  "counted_motion": ["exact-time-and-speed", "late-outward"],
+  "counted_motion_boundary": ["outward-at-window-edge"]
+}

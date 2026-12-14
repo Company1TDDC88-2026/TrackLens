@@ -1,0 +1,9 @@
+{
+  "_comment": "Fictional empty frames in ordered ten-second buffer files. The camera clock stays fixed while capture positions advance. #549, W-T 46-259: retained duplicate history must not grow with the stream.",
+  "sequence": "confirm_basic",
+  "lines_per_file": 100,
+  "file_interval_seconds": 10,
+  "warmup_frames": 1000,
+  "additional_frames": 20000,
+  "memory_growth_limit_bytes": 262144
+}

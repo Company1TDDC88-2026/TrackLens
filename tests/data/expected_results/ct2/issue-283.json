@@ -1,0 +1,10 @@
+{
+  "provenance": "ADR0016 f01c16e8ffc9cc84a0adc5c610c895998f9d67eb; fixed expectations independent of production functions. User-authorized test scope; formal ADR remains Proposed.",
+  "expected": {
+    "completed_Human": "Each enabled camera-specific type contributes its real production events; no sentinel detector implementation is used.",
+    "unfinished_or_non_person": "no person-rule detector calls",
+    "unsaved_edit": "old saved configuration remains in use",
+    "saved_change": "new saved value used from next receipt even for an older timestamp",
+    "other_camera_and_disabled": "not evaluated; long_dwell disabled only by absence/deletion"
+  }
+}

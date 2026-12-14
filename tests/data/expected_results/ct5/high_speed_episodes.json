@@ -1,0 +1,19 @@
+{
+  "runs": {
+    "brief_dip": [2.0],
+    "active_with_invalid": [2.0],
+    "pending_reset_by_false": [4.0],
+    "pending_reset_by_null": [4.0],
+    "reset_point": [2.0]
+  },
+  "segments": {
+    "exactly_t_speed": [2.0],
+    "just_short": [],
+    "short_then_recovery": []
+  },
+  "streams": [[2.0], [4.0], [3.5]],
+  "resets": {
+    "while_pending": [3.0],
+    "while_active": [2.0]
+  }
+}

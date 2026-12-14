@@ -1,0 +1,28 @@
+# The only way in from outside the cluster. The cluster's Traefik serves the
+# class nginx-public and ignores ingress-nginx annotations (probe, #331), so the
+# password is asked by the proxy container in the app pod, which also redirects
+# plain HTTP to HTTPS first (#332, ADR 0011). TLS uses the cluster's wildcard
+# certificate for *.kubernetes-public.it.liu.se, so tls has no secretName.
+# scripts/deploy.sh checks after every deploy that HTTPS asks for the password,
+# HTTP redirects and the API answers behind it. The overlay sets the host.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app
+spec:
+  ingressClassName: nginx-public
+  tls:
+    - hosts:
+        - host.invalid
+  rules:
+    - host: host.invalid
+      http:
+        paths:
+          # The UI calls the API on its own origin, so it is served at the root.
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app
+                port:
+                  name: http

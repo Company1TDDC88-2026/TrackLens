@@ -1,0 +1,72 @@
+{
+  "_comment": "Expected texts of the Wrong way rose chart (#677) for the direction answers in baseline-distribution.json. Bin names of k = 8 give the degree range and the image directions at its edges (0 right, 90 up, as derivation/geometry.py heading); for k = 12 only the degree range. The flagged sentence starts with \"Flagged:\", lists every flagged bin with its count (parts, in bin order) and ends with the rule, alpha as a percentage. The inactive text gives n_min - n more tracks.",
+  "bin_names_k8": [
+    "0°–45°, right to up-right",
+    "45°–90°, up-right to up",
+    "90°–135°, up to up-left",
+    "135°–180°, up-left to left",
+    "180°–225°, left to down-left",
+    "225°–270°, down-left to down",
+    "270°–315°, down to down-right",
+    "315°–360°, down-right to right"
+  ],
+  "bin_names_k12": [
+    "0°–30°",
+    "30°–60°",
+    "60°–90°",
+    "90°–120°",
+    "120°–150°",
+    "150°–180°",
+    "180°–210°",
+    "210°–240°",
+    "240°–270°",
+    "270°–300°",
+    "300°–330°",
+    "330°–360°"
+  ],
+  "image_directions": [
+    "right",
+    "up-right",
+    "up",
+    "up-left",
+    "left",
+    "down-left",
+    "down",
+    "down-right"
+  ],
+  "flagged": {
+    "saved": {
+      "parts": [
+        "90°–135°, up to up-left (10 of 100 tracks)",
+        "135°–180°, up-left to left (5 of 100 tracks)",
+        "180°–225°, left to down-left (0 of 100 tracks)",
+        "225°–270°, down-left to down (5 of 100 tracks)",
+        "270°–315°, down to down-right (5 of 100 tracks)",
+        "315°–360°, down-right to right (5 of 100 tracks)"
+      ],
+      "rule": "Directions seen in fewer than 20% of tracks are flagged."
+    },
+    "preview": {
+      "parts": [
+        "135°–180°, up-left to left (5 of 100 tracks)",
+        "180°–225°, left to down-left (0 of 100 tracks)",
+        "225°–270°, down-left to down (5 of 100 tracks)",
+        "270°–315°, down to down-right (5 of 100 tracks)",
+        "315°–360°, down-right to right (5 of 100 tracks)"
+      ],
+      "rule": "Directions seen in fewer than 6% of tracks are flagged."
+    }
+  },
+  "preview_alpha": 0.06,
+  "inactive": "Not active: 100 more tracks needed",
+  "preview_label": "Preview, not saved",
+  "custom_values": [
+    "0.05",
+    "0.051",
+    "0.052",
+    "0.053",
+    "0.054",
+    "0.06"
+  ],
+  "throttle_ms": 300
+}

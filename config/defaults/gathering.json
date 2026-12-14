@@ -1,0 +1,80 @@
+{
+  "levels": {
+    "rare": {"gathering_percentile": 0.98},
+    "very_rare": {"gathering_percentile": 0.995},
+    "extremely_rare": {"gathering_percentile": 0.999}
+  },
+  "settings": {
+    "enabled": {
+      "default": false,
+      "label": "Enable",
+      "help": "Allow this camera to publish Gathering events. Enable after configuration."
+    },
+    "r_gather": {
+      "default": 0.10,
+      "allowed": {"min_exclusive": 0, "max": 1},
+      "recommended": {"min": 0.02, "max": 0.20},
+      "unit": "normalized image coordinates",
+      "label": "Gathering radius",
+      "help": "Radius around the common point in normalized image coordinates, not metres. Set this for the camera's view at installation and leave it unchanged afterwards. Changing it later starts learning again from empty."
+    },
+    "t_confirm": {
+      "default": 5,
+      "allowed": {"min": 0.1, "max": 600},
+      "recommended": {"min": 1, "max": 30},
+      "unit": "seconds",
+      "label": "Confirmation time",
+      "help": "Time the fixed member set must remain within the fixed radius. Set this for the camera's view at installation and leave it unchanged afterwards. Changing it later starts learning again from empty."
+    },
+    "t_gap": {
+      "default": 10,
+      "allowed": {"min": 0, "max": 600},
+      "recommended": {"min": 2, "max": 30},
+      "unit": "seconds",
+      "label": "Continuation gap",
+      "help": "Maximum gap used by the Gathering continuation contract."
+    },
+    "n_min_group": {
+      "default": 3,
+      "allowed": {"min": 2, "max": 100},
+      "recommended": {"min": 3, "max": 10},
+      "unit": "people",
+      "label": "Minimum group size",
+      "help": "Minimum number of distinct people in a candidate group."
+    },
+    "n_min_baseline": {
+      "default": 50,
+      "allowed": {"min": 10, "max": 1000},
+      "recommended": {"min": 50, "max": 500},
+      "unit": "samples",
+      "label": "Minimum baseline samples",
+      "help": "Minimum matching baseline sample count before events may be generated."
+    },
+    "gathering_percentile": {
+      "default": 0.98,
+      "allowed": {"min_exclusive": 0, "max": 0.999},
+      "recommended": {"min": 0.80, "max": 0.999},
+      "unit": "percentile rank (0 to 1)",
+      "label": "Gathering sensitivity",
+      "help": "Controls how unusual a group size must be compared with this camera's learned baseline before Gathering is flagged. Rare can flag smaller groups than Very rare or Extremely rare. Custom lets you enter the percentile directly. Different levels can flag the same minimum group size; they do not guarantee a fixed number of alerts."
+    },
+    "learning_window_days": {
+      "default": 7,
+      "allowed": {"min": 1, "max": 7},
+      "recommended": {"min": 3, "max": 7},
+      "unit": "days",
+      "label": "Learning window",
+      "help": "Retained baseline learning window in days."
+    },
+    "timezone": {
+      "default": "Europe/Stockholm",
+      "label": "Time zone",
+      "help": "Camera's local IANA time zone for hourly baseline buckets. Set this for the camera's view at installation and leave it unchanged afterwards. Changing it later starts learning again from empty."
+    },
+    "learning_enabled": {
+      "default": true,
+      "label": "Enable learning",
+      "help": "Disabling learning freezes the baseline. Detection can continue using that baseline."
+    }
+  }
+}

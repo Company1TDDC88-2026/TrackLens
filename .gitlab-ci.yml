@@ -1,0 +1,222 @@
+---
+include:
+  - local: /scripts/test.yml
+  - local: /scripts/docs.yml
+  - local: /scripts/deploy-status.yml
+  - local: /scripts/nightly.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+# A push to a branch other than main starts no pipeline: the branch is verified
+# by its MR pipeline, even the first push before the MR exists (#583). Other branch
+# sources (including scheduled, API, and UI runs) remain available on any branch.
+# Tags remain excluded because the included test jobs do not support tag pipelines.
+# NIGHTLY=true runs only the nightly report: scheduled, or started by hand to try it.
+workflow:
+  rules:
+    - if: '$DEPLOY_STATUS_HEALTH_ONLY == "true" && $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      variables:
+        SECRET_DETECTION_DISABLED: "true"
+    - if: '$DEPLOY_STATUS_HEALTH_ONLY == "true"'
+      when: never
+    - if: '$NIGHTLY == "true" && ($CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web") && $CI_COMMIT_BRANCH'
+      variables:
+        SECRET_DETECTION_DISABLED: "true"
+    - if: '$NIGHTLY == "true"'
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - when: never
+
+variables:
+  POD_NAMESPACE: tddc88-2026-company1
+  # The secret detection template skips MR pipelines unless this is set, and our
+  # workflow verifies branch pushes only through MR pipelines.
+  AST_ENABLE_MR_PIPELINES: "true"
+
+# Portable job evidence works even when CI_JOB_TOKEN cannot read the jobs API.
+# Values are a fixed allowlist; no job logs, environment dumps or credentials.
+default:
+  after_script:
+    - |
+      mkdir -p reports/status/jobs
+      printf '%s\n' "pipelineId=$CI_PIPELINE_ID" "commit=$CI_COMMIT_SHA" \
+        "id=$CI_JOB_ID" "name=$CI_JOB_NAME" "stage=$CI_JOB_STAGE" \
+        "status=$CI_JOB_STATUS" "web_url=$CI_JOB_URL" \
+        > "reports/status/jobs/$CI_JOB_ID.txt"
+  artifacts:
+    when: always
+    paths: [reports/status/jobs/]
+    expire_in: 1 week
+
+# -------------------------
+# SECRET DETECTION (report only, the template sets allow_failure)
+# -------------------------
+
+secret_detection:
+  stage: level-1-fast # the template's "test" stage is not in our stages list
+  interruptible: true
+
+# -------------------------
+# BUILD
+# -------------------------
+
+build:
+  stage: build
+  extends: [.every-push] # also run in MR pipelines, not only branch pipelines
+  interruptible: true
+
+  image:
+    name: moby/buildkit:rootless@sha256:80b15f0735e87bab7bf59ec4d695dfb4a7cfb25521cf56dc75d6f256285b63ef
+    entrypoint: [""]
+
+  variables:
+    BUILDKITD_FLAGS: --oci-worker-no-process-sandbox
+    DOCKER_CONFIG: $CI_PROJECT_DIR/.docker
+
+  before_script:
+    - |
+      set -eu
+      umask 077
+      mkdir -p "$DOCKER_CONFIG"
+      registry_auth=$(printf '%s:%s' "$CI_REGISTRY_USER" "$CI_REGISTRY_PASSWORD" | base64 | tr -d '\n')
+      printf '{"auths":{"%s":{"auth":"%s"}}}\n' "$CI_REGISTRY" "$registry_auth" > "$DOCKER_CONFIG/config.json"
+
+  script:
+    - |
+      set -eu
+      cache_ref="$CI_REGISTRY_IMAGE:cache-default"
+      set -- --import-cache "type=registry,ref=$cache_ref"
+      names="$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA,$CI_REGISTRY_IMAGE:pipeline-$CI_PIPELINE_ID"
+
+      # Default-branch builds never import caches produced by feature branches.
+      # They get a main- tag too, which the registry cleanup policy keeps.
+      if [ "${CI_COMMIT_BRANCH:-}" != "$CI_DEFAULT_BRANCH" ]; then
+        cache_ref="$CI_REGISTRY_IMAGE:cache-ref-$CI_COMMIT_REF_SLUG"
+        set -- "$@" --import-cache "type=registry,ref=$cache_ref"
+      else
+        names="$names,$CI_REGISTRY_IMAGE:main-$CI_COMMIT_SHA"
+      fi
+
+      buildctl-daemonless.sh build \
+        --frontend dockerfile.v0 \
+        --local context=. \
+        --local dockerfile=. \
+        "$@" \
+        --export-cache "type=registry,ref=$cache_ref,mode=max,image-manifest=true,oci-mediatypes=true" \
+        --metadata-file build-metadata.json \
+        --output "type=image,\"name=$names\",push=true"
+
+      # Later jobs deploy this exact image. image-smoke runs the pipeline tag,
+      # which no other pipeline pushes, unlike the commit tag.
+      digest=$(grep -o '"containerimage.digest": *"sha256:[0-9a-f]*"' build-metadata.json | grep -o 'sha256:[0-9a-f]*')
+      if [ -z "$digest" ]; then
+        echo "build-metadata.json has no containerimage.digest" >&2
+        exit 1
+      fi
+      echo "IMAGE_REF=$CI_REGISTRY_IMAGE@$digest" > build.env
+
+  artifacts:
+    paths:
+      - build-metadata.json
+      - reports/status/jobs/
+    reports:
+      dotenv: build.env
+    # The deploy job reads IMAGE_REF from build.env and fails once it expires,
+    # so a rollback retry needs it kept this long.
+    expire_in: 1 year
+
+# Runs the image just built: migrations, the downstream processes, the UI and
+# shutdown, see tests/ci/image_smoke.py. Retry it after retrying build.
+image-smoke:
+  stage: build
+  extends: [.every-push]
+  needs: [build]
+  interruptible: true
+  timeout: 5 minutes
+  image: $CI_REGISTRY_IMAGE:pipeline-$CI_PIPELINE_ID
+  services:
+    # same digest as .service-test in scripts/test.yml: bump both together
+    - name: postgres:17.11@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3
+      alias: postgres
+  variables:
+    POSTGRES_USER: tracklens
+    POSTGRES_PASSWORD: fictional-ci-password
+    POSTGRES_DB: tracklens
+    # built from the variables above, so no password appears in a URL
+    DATABASE_URL: postgresql://$POSTGRES_USER:$POSTGRES_PASSWORD@postgres:5432/$POSTGRES_DB
+  script:
+    - python -m tests.ci.image_smoke
+
+# -------------------------
+# CLUSTER ACCESS
+# -------------------------
+
+# Shared by every job that talks to the cluster, also in scripts/test.yml.
+.kubectl:
+  image:
+    name: bitnami/kubectl:latest@sha256:6e9c5284a0dac06e84de9f4d97852d2e6513442ee7ec3a66d35009eec86e1e62
+    entrypoint: [""]
+  variables:
+    KUBE_CONTEXT: tddc88-2026/infrastructure:tddc88-2026
+
+# -------------------------
+# DEPLOYMENT (deployment/k8s, see docs/deployment/README.md)
+# -------------------------
+
+# Renders staging with fictional values, so a broken manifest fails here
+# instead of in the deploy job.
+manifests-render:
+  stage: level-1-fast
+  extends: [.kubectl, .every-push]
+  needs: []
+  interruptible: true
+  script:
+    - sh -n scripts/deploy.sh
+    - sh scripts/deploy.sh render staging
+    - |
+      if grep -rlE '^kind:[[:space:]]*Secret' deployment/k8s; then
+        echo "Secrets come from CI variables, never from the repository" >&2
+        exit 1
+      fi
+
+# Used by deploy-staging (scripts/test.yml), which sets OVERLAY. Staging is the
+# only environment (#316). IMAGE_REF comes from build's dotenv report, the
+# Secrets from the environment's CI variables.
+.deploy:
+  extends: [.kubectl]
+  interruptible: false
+  timeout: 20 minutes
+  script:
+    - sh scripts/deploy.sh apply "$OVERLAY"
+
+# -------------------------
+# CLUSTER DIAGNOSTICS (does not deploy the application)
+# -------------------------
+
+status:
+  stage: deploy
+  extends: [.kubectl]
+  needs: []
+  rules:
+    - if: '$DEPLOY_STATUS_HEALTH_ONLY == "true" || $NIGHTLY == "true"'
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+    - when: never
+  allow_failure: true
+  timeout: 5 minutes
+  # Read only: what runs, the quota and this job's permissions in the namespace.
+  # Each command runs even if another fails. No Secret, log or manifest output.
+  script:
+    - |
+      status=0
+      k() { kubectl --context "$KUBE_CONTEXT" --namespace "$POD_NAMESPACE" --request-timeout=30s "$@" || status=1; }
+      k get pods
+      k get statefulsets,services,ingresses,networkpolicies,persistentvolumeclaims -o wide
+      k describe resourcequota,limitrange
+      k auth can-i --list
+      exit "$status"
+  variables:
+    GIT_STRATEGY: none

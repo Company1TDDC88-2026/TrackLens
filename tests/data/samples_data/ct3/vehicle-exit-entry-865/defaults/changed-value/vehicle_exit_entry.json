@@ -1,0 +1,60 @@
+{
+  "vehicle_classes": {
+    "default": [
+      "Car",
+      "Truck",
+      "Bus"
+    ]
+  },
+  "minimum_class_score": {
+    "default": 0.75
+  },
+  "next_to_margin": {
+    "default": 0.625,
+    "allowed": {
+      "min": 0
+    }
+  },
+  "stopped_movement_limit": {
+    "default": 0.02
+  },
+  "stopped_window": {
+    "default": 2
+  },
+  "memory": {
+    "default": 60,
+    "allowed": {
+      "max": 600
+    }
+  },
+  "max_gap_seconds": {
+    "default": 2
+  },
+  "edge_margin": {
+    "default": 0.05,
+    "allowed": {
+      "min": 0
+    }
+  },
+  "minimum_exit_length": {
+    "default": 1
+  },
+  "second_entry_wait": {
+    "default": 300,
+    "allowed": {
+      "max": 600
+    }
+  },
+  "second_entry_max_start_speed": {
+    "default": 0.09,
+    "allowed": {
+      "min": 0
+    }
+  },
+  "second_entry_min_travel": {
+    "default": 0.1,
+    "allowed": {
+      "min": 0
+    }
+  }
+}

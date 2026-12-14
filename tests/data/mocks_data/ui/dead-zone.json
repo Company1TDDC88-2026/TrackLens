@@ -1,0 +1,10 @@
+{
+  "_comment": "#1181 (FR-294): GET /cameras/{id}/rules/dead_zone as the API answers it, without and with a saved file. Only enabled is saved; events are off without a saved file. help names what the (i) text of the Enabled checkbox must say.",
+  "event": "Dead Zone",
+  "detector": "Statistical",
+  "other_event": "Man down",
+  "unsaved_camera_1": {"version": null, "camera_id": 1, "enabled": false, "saved": false},
+  "unsaved_camera_2": {"version": null, "camera_id": 2, "enabled": false, "saved": false},
+  "saved_camera_1": {"version": "dzn1181a", "camera_id": 1, "enabled": true, "saved": true},
+  "help": ["baseline", "learn"]
+}

@@ -1,0 +1,10 @@
+{
+  "filtered": {"n": 10, "n_min": 50, "active": false},
+  "lowered": {"n": 50, "n_min": 50, "active": true},
+  "other_hour": {"n": 60, "n_min": 50, "active": true},
+  "other_camera": {"n": 60, "n_min": 50, "active": true},
+  "distribution": {
+    "n": 10, "n_min": 50, "active": false, "threshold": null,
+    "bins": [{"size": 2, "count": 40, "flagged": null}, {"size": 3, "count": 10, "flagged": null}]
+  }
+}

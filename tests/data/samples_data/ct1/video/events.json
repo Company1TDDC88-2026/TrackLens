@@ -1,0 +1,10 @@
+{
+  "capture_start": 1790000000.0,
+  "segment_s": 1.0,
+  "camera_id": 7,
+  "other_source": "rtsp://stream.invalid/test",
+  "events": {
+    "middle": {"event_id": "evt_ct1_middle", "offset_s": 20.4},
+    "near_start": {"event_id": "evt_ct1_near_start", "offset_s": 2.0}
+  }
+}

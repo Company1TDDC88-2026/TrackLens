@@ -1,0 +1,189 @@
+{
+  "_comment": "Fictional Bundle A scenarios. Outside observations precede tight groups; all valid frame gaps are at most 5 seconds unless a reset is under test.",
+  "origin": "2026-11-26T10:00:00.000000Z",
+  "camera_id": 1,
+  "frame_filename": "20261126T095959.000000Z.jsonl",
+  "half_box": [0.03125, 0.0625],
+  "configuration": {
+    "version": "fictional-bundle-a-v1",
+    "enabled": true,
+    "learning_enabled": true,
+    "r_gather": 0.125,
+    "t_confirm": 5,
+    "t_gap": 10,
+    "n_min_group": 3,
+    "n_min_baseline": 10,
+    "gathering_percentile": 0.5,
+    "learning_window_days": 7,
+    "timezone": "Europe/Stockholm"
+  },
+  "baseline": {
+    "camera_id": 1,
+    "baseline_id": "fictional-bundle-a-baseline",
+    "timezone": "Europe/Stockholm",
+    "buckets": [{"date": "2026-11-25", "hour": 11, "size_counts": {"3": 10}}]
+  },
+  "legacy_baseline_fields": {
+    "comparison_required": true,
+    "started_at": 1795687200,
+    "group_definition": {"r_gather": 0.125, "t_confirm": 5, "n_min_group": 3, "timezone": "Europe/Stockholm"}
+  },
+  "group": {
+    "camera_id": 1,
+    "track_ids": ["A", "B", "C"],
+    "size": 3,
+    "common_point": [0.5, 0.5],
+    "bounding_box": {"left": 0.34375, "top": 0.4375, "right": 0.65625, "bottom": 0.5625}
+  },
+  "layouts": {
+    "wide": {"A": [0.125, 0.5], "B": [0.5, 0.5], "C": [0.875, 0.5]},
+    "tight": {"A": [0.375, 0.5], "B": [0.5, 0.5], "C": [0.625, 0.5]},
+    "pair_wide": {"A": [0.125, 0.5], "C": [0.875, 0.5]},
+    "pair": {"A": [0.375, 0.5], "C": [0.625, 0.5]},
+    "empty": {}
+  },
+  "sequences": {
+    "triple": [
+      {"t": -1, "layout": "wide"},
+      {"t": 0, "layout": "tight"},
+      {"t": 1, "layout": "tight"},
+      {"t": 2, "layout": "tight"},
+      {"t": 3, "layout": "tight"},
+      {"t": 4, "layout": "tight"},
+      {"t": 5, "layout": "tight"},
+      {"t": 6, "layout": "tight"}
+    ],
+    "pair": [
+      {"t": -1, "layout": "pair_wide"},
+      {"t": 0, "layout": "pair"},
+      {"t": 2, "layout": "pair"},
+      {"t": 5, "layout": "pair"},
+      {"t": 6, "layout": "pair"}
+    ],
+    "held": [
+      {"t": -1, "layout": "wide"},
+      {"t": 0, "layout": "tight"},
+      {"t": 1, "layout": "tight"},
+      {"t": 2, "layout": "tight"},
+      {"t": 3, "layout": "tight", "missing": ["C"]},
+      {"t": 4, "layout": "tight", "missing": ["C"]},
+      {"t": 5, "layout": "tight", "missing": ["C"]},
+      {"t": 6, "layout": "tight"}
+    ],
+    "ended": [
+      {"t": -1, "layout": "wide"},
+      {"t": 0, "layout": "tight"},
+      {"t": 2, "layout": "tight", "ended": ["C"]},
+      {"t": 3, "layout": "tight", "missing": ["C"]},
+      {"t": 5, "layout": "tight", "missing": ["C"]},
+      {"t": 7, "layout": "tight", "missing": ["C"]}
+    ],
+    "held_new_group": [
+      {"t": -1, "layout": "wide"},
+      {"t": 0, "layout": "tight", "missing": ["A", "B"]},
+      {"t": 1, "layout": "tight", "missing": ["C"]},
+      {"t": 3, "layout": "tight", "missing": ["C"]},
+      {"t": 6, "layout": "tight", "missing": ["C"]}
+    ],
+    "never_human": [
+      {"t": -1, "layout": "wide", "classes": {"C": "Vehicle"}},
+      {"t": 0, "layout": "tight", "classes": {"C": null}},
+      {"t": 2, "layout": "tight", "missing": ["C"]},
+      {"t": 5, "layout": "tight", "missing": ["C"]}
+    ]
+  },
+  "rank_counts": {"2": 60, "3": 5, "5": 5},
+  "readiness_counts": [{"2": 60, "3": 49}, {"2": 60, "3": 50}],
+  "changed_minimum": 2,
+  "sample_changes": {"r_gather": 0.2, "t_confirm": 6, "timezone": "UTC"},
+  "short_window": 2,
+  "old_bucket": {"date": "2026-11-20", "hour": 11, "size_counts": {"2": 4}},
+  "legacy_files": {"track.manifest.json": {"check_history": []}, "track.json": {"fictional": "obsolete baseline"}},
+  "episode_pair_times": [0, 9, 18],
+  "episode_triple_time": 27,
+  "reset_causes": ["missing_frames", "backwards_time", "config_version", "rejected", "learning_only"],
+  "reset_frames": {
+    "missing_frames": {"t": 8, "layout": "tight", "missing": ["C"]},
+    "backwards_time": {"t": 1, "layout": "tight", "missing": ["C"]}
+  },
+  "reset_probes": {
+    "missing_frames": {
+      "absent": [
+        {"t": 9, "layout": "tight", "missing": ["C"]},
+        {"t": 10, "layout": "tight", "missing": ["C"]},
+        {"t": 11, "layout": "tight", "missing": ["C"]},
+        {"t": 12, "layout": "tight", "missing": ["C"]},
+        {"t": 13, "layout": "tight", "missing": ["C"]},
+        {"t": 14, "layout": "tight", "missing": ["C"]}
+      ],
+      "recovery": [
+        {"t": 15, "layout": "wide"},
+        {"t": 16, "layout": "tight"},
+        {"t": 17, "layout": "tight", "missing": ["C"]},
+        {"t": 19, "layout": "tight", "missing": ["C"]},
+        {"t": 21, "layout": "tight", "missing": ["C"]}
+      ],
+      "confirmation": 21
+    },
+    "backwards_time": {
+      "absent": [
+        {"t": 2, "layout": "tight", "missing": ["C"]},
+        {"t": 3, "layout": "tight", "missing": ["C"]},
+        {"t": 4, "layout": "tight", "missing": ["C"]},
+        {"t": 5, "layout": "tight", "missing": ["C"]},
+        {"t": 6, "layout": "tight", "missing": ["C"]},
+        {"t": 7, "layout": "tight", "missing": ["C"]}
+      ],
+      "recovery": [
+        {"t": 8, "layout": "wide"},
+        {"t": 9, "layout": "tight"},
+        {"t": 10, "layout": "tight", "missing": ["C"]},
+        {"t": 12, "layout": "tight", "missing": ["C"]},
+        {"t": 14, "layout": "tight", "missing": ["C"]}
+      ],
+      "confirmation": 14
+    },
+    "config_version": {
+      "absent": [
+        {"t": 3, "layout": "tight", "missing": ["C"]},
+        {"t": 4, "layout": "tight", "missing": ["C"]},
+        {"t": 5, "layout": "tight", "missing": ["C"]},
+        {"t": 6, "layout": "tight", "missing": ["C"]},
+        {"t": 7, "layout": "tight", "missing": ["C"]},
+        {"t": 8, "layout": "tight", "missing": ["C"]}
+      ],
+      "recovery": [
+        {"t": 9, "layout": "wide"},
+        {"t": 10, "layout": "tight"},
+        {"t": 11, "layout": "tight", "missing": ["C"]},
+        {"t": 13, "layout": "tight", "missing": ["C"]},
+        {"t": 15, "layout": "tight", "missing": ["C"]}
+      ],
+      "confirmation": 15
+    },
+    "rejected": {
+      "absent": [
+        {"t": 3, "layout": "tight", "missing": ["C"]},
+        {"t": 4, "layout": "tight", "missing": ["C"]},
+        {"t": 5, "layout": "tight", "missing": ["C"]},
+        {"t": 6, "layout": "tight", "missing": ["C"]},
+        {"t": 7, "layout": "tight", "missing": ["C"]},
+        {"t": 8, "layout": "tight", "missing": ["C"]}
+      ],
+      "recovery": [
+        {"t": 9, "layout": "wide"},
+        {"t": 10, "layout": "tight"},
+        {"t": 11, "layout": "tight", "missing": ["C"]},
+        {"t": 13, "layout": "tight", "missing": ["C"]},
+        {"t": 15, "layout": "tight", "missing": ["C"]}
+      ],
+      "confirmation": 15
+    }
+  },
+  "empty_frame": {"t": 0, "layout": "empty"},
+  "before_reset_frame": {"t": -2, "layout": "empty"},
+  "configuration_change": {"t_gap": 11},
+  "rejection": {"reason": "fictional-rejection"},
+  "first_episode_seconds": -9,
+  "readiness_minimum": 50
+}

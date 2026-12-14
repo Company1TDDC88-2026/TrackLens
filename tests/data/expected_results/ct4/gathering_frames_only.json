@@ -1,0 +1,19 @@
+{
+  "_comment": "Independent expectations from #1214, #1215 and #1217.",
+  "frame_file": "gathering_frames.statistical.jsonl",
+  "legacy_file": "gathering.statistical.jsonl",
+  "hour": 11,
+  "confirmation_seconds": 5,
+  "held_members": ["A", "B", "C"],
+  "held_box": {"left": 0.34375, "top": 0.4375, "right": 0.65625, "bottom": 0.5625},
+  "ended_members": ["A", "B"],
+  "ended_confirmation_seconds": 7,
+  "rank_sample_count": 10,
+  "rank": 0.25,
+  "rank_qualifies": false,
+  "readiness_events": [0, 1],
+  "pair_count": 1,
+  "learned_rank_counts": {"2": 60, "3": 6, "5": 5},
+  "pair_bucket_counts": {"2": 1},
+  "new_group_seconds": 6
+}

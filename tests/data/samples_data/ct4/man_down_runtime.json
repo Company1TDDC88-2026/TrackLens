@@ -1,0 +1,35 @@
+{
+  "_comment": "Settings saved for the Man down runtime tests (#553, test issue #604). They are the #549 fixture values under the field names of data model 01, section 5 (#547), not production defaults. b differs from a only in a shorter upright confirmation, so evidence kept from a would still fire under b. max_gap_seconds is written into a copy of config/defaults/man_down.json, the backend boundary of data model 01, section 5.",
+  "settings": {
+    "a": {
+      "enabled": true,
+      "upright_ratio_threshold": 2,
+      "lying_ratio_threshold": 0.5,
+      "upright_confirmation_duration": 2,
+      "lying_confirmation_duration": 3
+    },
+    "b": {
+      "enabled": true,
+      "upright_ratio_threshold": 2,
+      "lying_ratio_threshold": 0.5,
+      "upright_confirmation_duration": 1.5,
+      "lying_confirmation_duration": 3
+    },
+    "disabled": {
+      "enabled": false,
+      "upright_ratio_threshold": 2,
+      "lying_ratio_threshold": 0.5,
+      "upright_confirmation_duration": 2,
+      "lying_confirmation_duration": 3
+    }
+  },
+  "invalid": {
+    "enabled": true,
+    "upright_ratio_threshold": 0.4,
+    "lying_ratio_threshold": 0.5,
+    "upright_confirmation_duration": 1.5,
+    "lying_confirmation_duration": 3
+  },
+  "max_gap_seconds": 2,
+  "frames_per_file": 4
+}

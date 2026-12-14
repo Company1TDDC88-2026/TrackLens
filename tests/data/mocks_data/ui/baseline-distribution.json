@@ -1,0 +1,894 @@
+{
+  "_comment": "Fictional GET /cameras/{id}/baselines/{feature}/distribution answers (#675) for the UI charts (#676 Long dwell, #677 Wrong way). They match tests/data/samples_data/ct1/baseline-distribution/cases.json: camera 1, hour 10, saved dwell_percentile 0.8 (cut-off 50 s, inclusive) and a preview of 0.55 (cut-off 35 s on a tie, not inclusive); saved alpha 0.2 and a preview of 0.06. too_small has n_min 200, above the baseline: no cut-off and no flags, bins kept. Errors are the route's 404s. saved_statistics are the settings these answers assume, put over statistics.json's GET answer. empty is a baseline with no stays; fallback is hour 3, compared with the whole day (its bins are those of hour 10, which the UI does not check). now is 10:30 in Europe/Stockholm, so the hour selector starts at 10. direction.k12 is a baseline of k = 12, whose bins have no image directions in their names.",
+  "camera_id": 1,
+  "dwell": {
+    "saved": {
+      "baseline_id": "fictional-dwell-15",
+      "n": 15,
+      "n_min": 10,
+      "active": true,
+      "hour": 10,
+      "hours_pooled": [
+        9,
+        10,
+        11
+      ],
+      "fallback_applied": false,
+      "sample_count": 13,
+      "typical_s": 35,
+      "dwell_percentile": 0.8,
+      "cutoff_s": 50,
+      "cutoff_inclusive": true,
+      "bins": [
+        {
+          "from_s": 5.0,
+          "to_s": 9.75,
+          "count": 1
+        },
+        {
+          "from_s": 9.75,
+          "to_s": 14.5,
+          "count": 1
+        },
+        {
+          "from_s": 14.5,
+          "to_s": 19.25,
+          "count": 1
+        },
+        {
+          "from_s": 19.25,
+          "to_s": 24.0,
+          "count": 1
+        },
+        {
+          "from_s": 24.0,
+          "to_s": 28.75,
+          "count": 1
+        },
+        {
+          "from_s": 28.75,
+          "to_s": 33.5,
+          "count": 1
+        },
+        {
+          "from_s": 33.5,
+          "to_s": 38.25,
+          "count": 2
+        },
+        {
+          "from_s": 38.25,
+          "to_s": 43.0,
+          "count": 1
+        },
+        {
+          "from_s": 43.0,
+          "to_s": 47.75,
+          "count": 1
+        },
+        {
+          "from_s": 47.75,
+          "to_s": 52.5,
+          "count": 1
+        },
+        {
+          "from_s": 52.5,
+          "to_s": 57.25,
+          "count": 0
+        },
+        {
+          "from_s": 57.25,
+          "to_s": 62.0,
+          "count": 1
+        },
+        {
+          "from_s": 62.0,
+          "to_s": 66.75,
+          "count": 0
+        },
+        {
+          "from_s": 66.75,
+          "to_s": 71.5,
+          "count": 0
+        },
+        {
+          "from_s": 71.5,
+          "to_s": 76.25,
+          "count": 0
+        },
+        {
+          "from_s": 76.25,
+          "to_s": 81.0,
+          "count": 0
+        },
+        {
+          "from_s": 81.0,
+          "to_s": 85.75,
+          "count": 0
+        },
+        {
+          "from_s": 85.75,
+          "to_s": 90.5,
+          "count": 0
+        },
+        {
+          "from_s": 90.5,
+          "to_s": 95.25,
+          "count": 0
+        },
+        {
+          "from_s": 95.25,
+          "to_s": 100.0,
+          "count": 1
+        }
+      ]
+    },
+    "preview": {
+      "baseline_id": "fictional-dwell-15",
+      "n": 15,
+      "n_min": 10,
+      "active": true,
+      "hour": 10,
+      "hours_pooled": [
+        9,
+        10,
+        11
+      ],
+      "fallback_applied": false,
+      "sample_count": 13,
+      "typical_s": 35,
+      "dwell_percentile": 0.55,
+      "cutoff_s": 35,
+      "cutoff_inclusive": false,
+      "bins": [
+        {
+          "from_s": 5.0,
+          "to_s": 9.75,
+          "count": 1
+        },
+        {
+          "from_s": 9.75,
+          "to_s": 14.5,
+          "count": 1
+        },
+        {
+          "from_s": 14.5,
+          "to_s": 19.25,
+          "count": 1
+        },
+        {
+          "from_s": 19.25,
+          "to_s": 24.0,
+          "count": 1
+        },
+        {
+          "from_s": 24.0,
+          "to_s": 28.75,
+          "count": 1
+        },
+        {
+          "from_s": 28.75,
+          "to_s": 33.5,
+          "count": 1
+        },
+        {
+          "from_s": 33.5,
+          "to_s": 38.25,
+          "count": 2
+        },
+        {
+          "from_s": 38.25,
+          "to_s": 43.0,
+          "count": 1
+        },
+        {
+          "from_s": 43.0,
+          "to_s": 47.75,
+          "count": 1
+        },
+        {
+          "from_s": 47.75,
+          "to_s": 52.5,
+          "count": 1
+        },
+        {
+          "from_s": 52.5,
+          "to_s": 57.25,
+          "count": 0
+        },
+        {
+          "from_s": 57.25,
+          "to_s": 62.0,
+          "count": 1
+        },
+        {
+          "from_s": 62.0,
+          "to_s": 66.75,
+          "count": 0
+        },
+        {
+          "from_s": 66.75,
+          "to_s": 71.5,
+          "count": 0
+        },
+        {
+          "from_s": 71.5,
+          "to_s": 76.25,
+          "count": 0
+        },
+        {
+          "from_s": 76.25,
+          "to_s": 81.0,
+          "count": 0
+        },
+        {
+          "from_s": 81.0,
+          "to_s": 85.75,
+          "count": 0
+        },
+        {
+          "from_s": 85.75,
+          "to_s": 90.5,
+          "count": 0
+        },
+        {
+          "from_s": 90.5,
+          "to_s": 95.25,
+          "count": 0
+        },
+        {
+          "from_s": 95.25,
+          "to_s": 100.0,
+          "count": 1
+        }
+      ]
+    },
+    "too_small": {
+      "baseline_id": "fictional-dwell-15",
+      "n": 15,
+      "n_min": 200,
+      "active": false,
+      "hour": 10,
+      "hours_pooled": [
+        9,
+        10,
+        11
+      ],
+      "fallback_applied": false,
+      "sample_count": 13,
+      "typical_s": 35,
+      "dwell_percentile": 0.8,
+      "cutoff_s": null,
+      "cutoff_inclusive": null,
+      "bins": [
+        {
+          "from_s": 5.0,
+          "to_s": 9.75,
+          "count": 1
+        },
+        {
+          "from_s": 9.75,
+          "to_s": 14.5,
+          "count": 1
+        },
+        {
+          "from_s": 14.5,
+          "to_s": 19.25,
+          "count": 1
+        },
+        {
+          "from_s": 19.25,
+          "to_s": 24.0,
+          "count": 1
+        },
+        {
+          "from_s": 24.0,
+          "to_s": 28.75,
+          "count": 1
+        },
+        {
+          "from_s": 28.75,
+          "to_s": 33.5,
+          "count": 1
+        },
+        {
+          "from_s": 33.5,
+          "to_s": 38.25,
+          "count": 2
+        },
+        {
+          "from_s": 38.25,
+          "to_s": 43.0,
+          "count": 1
+        },
+        {
+          "from_s": 43.0,
+          "to_s": 47.75,
+          "count": 1
+        },
+        {
+          "from_s": 47.75,
+          "to_s": 52.5,
+          "count": 1
+        },
+        {
+          "from_s": 52.5,
+          "to_s": 57.25,
+          "count": 0
+        },
+        {
+          "from_s": 57.25,
+          "to_s": 62.0,
+          "count": 1
+        },
+        {
+          "from_s": 62.0,
+          "to_s": 66.75,
+          "count": 0
+        },
+        {
+          "from_s": 66.75,
+          "to_s": 71.5,
+          "count": 0
+        },
+        {
+          "from_s": 71.5,
+          "to_s": 76.25,
+          "count": 0
+        },
+        {
+          "from_s": 76.25,
+          "to_s": 81.0,
+          "count": 0
+        },
+        {
+          "from_s": 81.0,
+          "to_s": 85.75,
+          "count": 0
+        },
+        {
+          "from_s": 85.75,
+          "to_s": 90.5,
+          "count": 0
+        },
+        {
+          "from_s": 90.5,
+          "to_s": 95.25,
+          "count": 0
+        },
+        {
+          "from_s": 95.25,
+          "to_s": 100.0,
+          "count": 1
+        }
+      ]
+    },
+    "empty": {
+      "baseline_id": "fictional-dwell-15",
+      "n": 0,
+      "n_min": 10,
+      "active": false,
+      "hour": 10,
+      "hours_pooled": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "fallback_applied": true,
+      "sample_count": 0,
+      "typical_s": null,
+      "dwell_percentile": 0.8,
+      "cutoff_s": null,
+      "cutoff_inclusive": null,
+      "bins": []
+    },
+    "fallback": {
+      "baseline_id": "fictional-dwell-15",
+      "n": 15,
+      "n_min": 10,
+      "active": true,
+      "hour": 3,
+      "hours_pooled": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "fallback_applied": true,
+      "sample_count": 15,
+      "typical_s": 35,
+      "dwell_percentile": 0.8,
+      "cutoff_s": 100,
+      "cutoff_inclusive": true,
+      "bins": [
+        {
+          "from_s": 5.0,
+          "to_s": 9.75,
+          "count": 1
+        },
+        {
+          "from_s": 9.75,
+          "to_s": 14.5,
+          "count": 1
+        },
+        {
+          "from_s": 14.5,
+          "to_s": 19.25,
+          "count": 1
+        },
+        {
+          "from_s": 19.25,
+          "to_s": 24.0,
+          "count": 1
+        },
+        {
+          "from_s": 24.0,
+          "to_s": 28.75,
+          "count": 1
+        },
+        {
+          "from_s": 28.75,
+          "to_s": 33.5,
+          "count": 1
+        },
+        {
+          "from_s": 33.5,
+          "to_s": 38.25,
+          "count": 2
+        },
+        {
+          "from_s": 38.25,
+          "to_s": 43.0,
+          "count": 1
+        },
+        {
+          "from_s": 43.0,
+          "to_s": 47.75,
+          "count": 1
+        },
+        {
+          "from_s": 47.75,
+          "to_s": 52.5,
+          "count": 1
+        },
+        {
+          "from_s": 52.5,
+          "to_s": 57.25,
+          "count": 0
+        },
+        {
+          "from_s": 57.25,
+          "to_s": 62.0,
+          "count": 1
+        },
+        {
+          "from_s": 62.0,
+          "to_s": 66.75,
+          "count": 0
+        },
+        {
+          "from_s": 66.75,
+          "to_s": 71.5,
+          "count": 0
+        },
+        {
+          "from_s": 71.5,
+          "to_s": 76.25,
+          "count": 0
+        },
+        {
+          "from_s": 76.25,
+          "to_s": 81.0,
+          "count": 0
+        },
+        {
+          "from_s": 81.0,
+          "to_s": 85.75,
+          "count": 0
+        },
+        {
+          "from_s": 85.75,
+          "to_s": 90.5,
+          "count": 0
+        },
+        {
+          "from_s": 90.5,
+          "to_s": 95.25,
+          "count": 0
+        },
+        {
+          "from_s": 95.25,
+          "to_s": 100.0,
+          "count": 1
+        }
+      ]
+    }
+  },
+  "direction": {
+    "saved": {
+      "baseline_id": "fictional-direction",
+      "n": 100,
+      "n_min": 10,
+      "active": true,
+      "k": 8,
+      "alpha": 0.2,
+      "bins": [
+        {
+          "index": 0,
+          "from_deg": 0,
+          "to_deg": 45,
+          "count": 40,
+          "share": 0.4,
+          "flagged": false
+        },
+        {
+          "index": 1,
+          "from_deg": 45,
+          "to_deg": 90,
+          "count": 30,
+          "share": 0.3,
+          "flagged": false
+        },
+        {
+          "index": 2,
+          "from_deg": 90,
+          "to_deg": 135,
+          "count": 10,
+          "share": 0.1,
+          "flagged": true
+        },
+        {
+          "index": 3,
+          "from_deg": 135,
+          "to_deg": 180,
+          "count": 5,
+          "share": 0.05,
+          "flagged": true
+        },
+        {
+          "index": 4,
+          "from_deg": 180,
+          "to_deg": 225,
+          "count": 0,
+          "share": 0.0,
+          "flagged": true
+        },
+        {
+          "index": 5,
+          "from_deg": 225,
+          "to_deg": 270,
+          "count": 5,
+          "share": 0.05,
+          "flagged": true
+        },
+        {
+          "index": 6,
+          "from_deg": 270,
+          "to_deg": 315,
+          "count": 5,
+          "share": 0.05,
+          "flagged": true
+        },
+        {
+          "index": 7,
+          "from_deg": 315,
+          "to_deg": 360,
+          "count": 5,
+          "share": 0.05,
+          "flagged": true
+        }
+      ]
+    },
+    "preview": {
+      "baseline_id": "fictional-direction",
+      "n": 100,
+      "n_min": 10,
+      "active": true,
+      "k": 8,
+      "alpha": 0.06,
+      "bins": [
+        {
+          "index": 0,
+          "from_deg": 0,
+          "to_deg": 45,
+          "count": 40,
+          "share": 0.4,
+          "flagged": false
+        },
+        {
+          "index": 1,
+          "from_deg": 45,
+          "to_deg": 90,
+          "count": 30,
+          "share": 0.3,
+          "flagged": false
+        },
+        {
+          "index": 2,
+          "from_deg": 90,
+          "to_deg": 135,
+          "count": 10,
+          "share": 0.1,
+          "flagged": false
+        },
+        {
+          "index": 3,
+          "from_deg": 135,
+          "to_deg": 180,
+          "count": 5,
+          "share": 0.05,
+          "flagged": true
+        },
+        {
+          "index": 4,
+          "from_deg": 180,
+          "to_deg": 225,
+          "count": 0,
+          "share": 0.0,
+          "flagged": true
+        },
+        {
+          "index": 5,
+          "from_deg": 225,
+          "to_deg": 270,
+          "count": 5,
+          "share": 0.05,
+          "flagged": true
+        },
+        {
+          "index": 6,
+          "from_deg": 270,
+          "to_deg": 315,
+          "count": 5,
+          "share": 0.05,
+          "flagged": true
+        },
+        {
+          "index": 7,
+          "from_deg": 315,
+          "to_deg": 360,
+          "count": 5,
+          "share": 0.05,
+          "flagged": true
+        }
+      ]
+    },
+    "too_small": {
+      "baseline_id": "fictional-direction",
+      "n": 100,
+      "n_min": 200,
+      "active": false,
+      "k": 8,
+      "alpha": 0.2,
+      "bins": [
+        {
+          "index": 0,
+          "from_deg": 0,
+          "to_deg": 45,
+          "count": 40,
+          "share": 0.4,
+          "flagged": null
+        },
+        {
+          "index": 1,
+          "from_deg": 45,
+          "to_deg": 90,
+          "count": 30,
+          "share": 0.3,
+          "flagged": null
+        },
+        {
+          "index": 2,
+          "from_deg": 90,
+          "to_deg": 135,
+          "count": 10,
+          "share": 0.1,
+          "flagged": null
+        },
+        {
+          "index": 3,
+          "from_deg": 135,
+          "to_deg": 180,
+          "count": 5,
+          "share": 0.05,
+          "flagged": null
+        },
+        {
+          "index": 4,
+          "from_deg": 180,
+          "to_deg": 225,
+          "count": 0,
+          "share": 0.0,
+          "flagged": null
+        },
+        {
+          "index": 5,
+          "from_deg": 225,
+          "to_deg": 270,
+          "count": 5,
+          "share": 0.05,
+          "flagged": null
+        },
+        {
+          "index": 6,
+          "from_deg": 270,
+          "to_deg": 315,
+          "count": 5,
+          "share": 0.05,
+          "flagged": null
+        },
+        {
+          "index": 7,
+          "from_deg": 315,
+          "to_deg": 360,
+          "count": 5,
+          "share": 0.05,
+          "flagged": null
+        }
+      ]
+    },
+    "k12": {
+      "baseline_id": "fictional-direction-12",
+      "n": 100,
+      "n_min": 10,
+      "active": true,
+      "k": 12,
+      "alpha": 0.2,
+      "bins": [
+        {
+          "index": 0,
+          "from_deg": 0,
+          "to_deg": 30,
+          "count": 20,
+          "share": 0.2,
+          "flagged": false
+        },
+        {
+          "index": 1,
+          "from_deg": 30,
+          "to_deg": 60,
+          "count": 15,
+          "share": 0.15,
+          "flagged": true
+        },
+        {
+          "index": 2,
+          "from_deg": 60,
+          "to_deg": 90,
+          "count": 10,
+          "share": 0.1,
+          "flagged": true
+        },
+        {
+          "index": 3,
+          "from_deg": 90,
+          "to_deg": 120,
+          "count": 10,
+          "share": 0.1,
+          "flagged": true
+        },
+        {
+          "index": 4,
+          "from_deg": 120,
+          "to_deg": 150,
+          "count": 8,
+          "share": 0.08,
+          "flagged": true
+        },
+        {
+          "index": 5,
+          "from_deg": 150,
+          "to_deg": 180,
+          "count": 7,
+          "share": 0.07,
+          "flagged": true
+        },
+        {
+          "index": 6,
+          "from_deg": 180,
+          "to_deg": 210,
+          "count": 6,
+          "share": 0.06,
+          "flagged": true
+        },
+        {
+          "index": 7,
+          "from_deg": 210,
+          "to_deg": 240,
+          "count": 6,
+          "share": 0.06,
+          "flagged": true
+        },
+        {
+          "index": 8,
+          "from_deg": 240,
+          "to_deg": 270,
+          "count": 6,
+          "share": 0.06,
+          "flagged": true
+        },
+        {
+          "index": 9,
+          "from_deg": 270,
+          "to_deg": 300,
+          "count": 5,
+          "share": 0.05,
+          "flagged": true
+        },
+        {
+          "index": 10,
+          "from_deg": 300,
+          "to_deg": 330,
+          "count": 4,
+          "share": 0.04,
+          "flagged": true
+        },
+        {
+          "index": 11,
+          "from_deg": 330,
+          "to_deg": 360,
+          "count": 3,
+          "share": 0.03,
+          "flagged": true
+        }
+      ]
+    }
+  },
+  "errors": {
+    "unknown_camera": {
+      "error": "unknown_camera",
+      "camera_id": 7
+    },
+    "baseline_not_found": {
+      "error": "baseline_not_found",
+      "camera_id": 2,
+      "feature": "dwell"
+    }
+  },
+  "saved_statistics": {
+    "timezone": "Europe/Stockholm",
+    "dwell_percentile": 0.8,
+    "alpha": 0.2
+  },
+  "now": "2026-11-04T09:30:00Z"
+}

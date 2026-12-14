@@ -1,0 +1,151 @@
+{
+  "description": "Independent expected results and fixture spec for the camera 1 statistical Long dwell demo (#418, test issue #419). Training: 100 eligible Human stays per local start hour on one local day, lasting 1.00, 1.05, ..., 5.95 s in every hour. Evaluation and live stays are separate. Ranks count ties as half; the baseline ID is not fixed here.",
+  "fixture": "tests/data/simulations_data/ct3/long-dwell-demo",
+  "records": "tests/data/simulations_data/ct3/long-dwell-demo/records",
+  "settings_file": "tests/data/simulations_data/ct3/long-dwell-demo/settings/1.json",
+  "generated": [
+    "records/1/track_completed/v1",
+    "live/stay-5_85s.jsonl",
+    "live/stay-10s-while-off.jsonl",
+    "live/stay-10s-after-on.jsonl",
+    "settings/1.json"
+  ],
+  "camera_id": 1,
+  "dataset_id": "camera-1-long-dwell-demo-v1",
+  "timezone": "Europe/Stockholm",
+  "training": {
+    "local_date": "2026-11-02",
+    "from": "2026-11-01T23",
+    "to": "2026-11-02T23",
+    "n": 2400,
+    "per_local_hour": 100,
+    "duration_s": {"first": 1.0, "step": 0.05, "count": 100}
+  },
+  "evaluation_files": ["2026-11-03T13.jsonl", "2026-11-03T23.jsonl"],
+  "latest_file": "2026-11-03T23.jsonl",
+  "pooled_sample_count": 300,
+  "typical_duration_s": 3.475,
+  "fallback_applied": false,
+  "probes": [
+    {
+      "name": "day-3_5s",
+      "file": "records/1/track_completed/v1/2026-11-03T13.jsonl",
+      "local_start": "2026-11-03T14:10:00+01:00",
+      "duration_s": 3.5,
+      "local_hour": 14,
+      "hours_pooled": [13, 14, 15],
+      "rank_count": 151.5,
+      "percentile_rank": 0.505,
+      "event": {"0.98": false, "0.95": false}
+    },
+    {
+      "name": "day-5_85s",
+      "file": "records/1/track_completed/v1/2026-11-03T13.jsonl",
+      "local_start": "2026-11-03T14:20:00+01:00",
+      "duration_s": 5.85,
+      "local_hour": 14,
+      "hours_pooled": [13, 14, 15],
+      "rank_count": 292.5,
+      "percentile_rank": 0.975,
+      "event": {"0.98": false, "0.95": true}
+    },
+    {
+      "name": "day-10s",
+      "file": "records/1/track_completed/v1/2026-11-03T13.jsonl",
+      "local_start": "2026-11-03T14:30:00+01:00",
+      "duration_s": 10.0,
+      "local_hour": 14,
+      "hours_pooled": [13, 14, 15],
+      "rank_count": 300.0,
+      "percentile_rank": 1.0,
+      "event": {"0.98": true, "0.95": true}
+    },
+    {
+      "name": "midnight-3_5s",
+      "file": "records/1/track_completed/v1/2026-11-03T23.jsonl",
+      "local_start": "2026-11-04T00:10:00+01:00",
+      "duration_s": 3.5,
+      "local_hour": 0,
+      "hours_pooled": [23, 0, 1],
+      "rank_count": 151.5,
+      "percentile_rank": 0.505,
+      "event": {"0.98": false, "0.95": false}
+    },
+    {
+      "name": "midnight-5_85s",
+      "file": "records/1/track_completed/v1/2026-11-03T23.jsonl",
+      "local_start": "2026-11-04T00:20:00+01:00",
+      "duration_s": 5.85,
+      "local_hour": 0,
+      "hours_pooled": [23, 0, 1],
+      "rank_count": 292.5,
+      "percentile_rank": 0.975,
+      "event": {"0.98": false, "0.95": true}
+    },
+    {
+      "name": "midnight-10s",
+      "file": "records/1/track_completed/v1/2026-11-03T23.jsonl",
+      "local_start": "2026-11-04T00:30:00+01:00",
+      "duration_s": 10.0,
+      "local_hour": 0,
+      "hours_pooled": [23, 0, 1],
+      "rank_count": 300.0,
+      "percentile_rank": 1.0,
+      "event": {"0.98": true, "0.95": true}
+    },
+    {
+      "name": "live-5_85s",
+      "file": "live/stay-5_85s.jsonl",
+      "local_start": "2026-11-04T00:40:00+01:00",
+      "duration_s": 5.85,
+      "local_hour": 0,
+      "hours_pooled": [23, 0, 1],
+      "rank_count": 292.5,
+      "percentile_rank": 0.975,
+      "event": {"0.98": false, "0.95": true}
+    },
+    {
+      "name": "live-10s-while-off",
+      "file": "live/stay-10s-while-off.jsonl",
+      "local_start": "2026-11-04T00:45:00+01:00",
+      "duration_s": 10.0,
+      "local_hour": 0,
+      "hours_pooled": [23, 0, 1],
+      "rank_count": 300.0,
+      "percentile_rank": 1.0,
+      "event": {"0.98": true, "0.95": true}
+    },
+    {
+      "name": "live-10s-after-on",
+      "file": "live/stay-10s-after-on.jsonl",
+      "local_start": "2026-11-04T00:50:00+01:00",
+      "duration_s": 10.0,
+      "local_hour": 0,
+      "hours_pooled": [23, 0, 1],
+      "rank_count": 300.0,
+      "percentile_rank": 1.0,
+      "event": {"0.98": true, "0.95": true}
+    }
+  ],
+  "live_threshold": 0.95,
+  "settings": {
+    "timezone": "Europe/Stockholm",
+    "k": 8,
+    "alpha": 0.02,
+    "d_min": 0.1,
+    "n_min": 50,
+    "direction_enabled": false,
+    "dwell_enabled": true,
+    "dwell_percentile": 0.98,
+    "dwell_neighbour_hours": 1,
+    "learning_enabled": false,
+    "learning_window_days": 7,
+    "learning_update_minutes": 60
+  },
+  "paths": {
+    "baseline": "data/demo-long-dwell/baselines/1/track_duration_s.hourly.json",
+    "manifest": "data/demo-long-dwell/baselines/1/track_duration_s.hourly.manifest.json",
+    "derived": "data/demo-long-dwell/derived"
+  },
+  "direction_demo": "tests/data/expected_results/ct3/right-to-left-demo.json"
+}

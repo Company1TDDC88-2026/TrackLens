@@ -1,0 +1,15 @@
+{
+  "_comment": "Synthetic frames for the Dead Zone events switch tests of #1181 (FR-294, #984). All ids are fictional (R3, #467). A batch is a list of parts, written to a new buffer file of each camera and processed in one runtime step; the switch is saved between two batches. The parts are those of restart.json (#1082), in its step format, plus third_visit: p4, a new Human track at 02:45:00, after p3's visit has rearmed. In visit_after p1 and p2 belong to the visit of visit_start, the empty 02:30:10 interval rearms it at 02:30:20 and p3 at 02:31:00 alerts again.",
+  "parts": {
+    "third_visit": [
+      {"stream": {"from": "2026-11-22T02:40:02Z", "until": "2026-11-22T02:50:02Z", "every": 2}},
+      {"at": "2026-11-22T02:45:00Z", "detections": [["p4", "Human"]]},
+      {"at": "2026-11-22T02:45:02Z", "detections": [["p4", "Human"]], "ended": ["p4"]}
+    ]
+  },
+  "batches": [
+    ["seven_dates", "quiet", "visit_start"],
+    ["visit_after"],
+    ["third_visit"]
+  ]
+}

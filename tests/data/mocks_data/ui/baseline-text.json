@@ -1,0 +1,56 @@
+{
+  "_comment": "Fictional GET /cameras/{id}/baselines answer (#527) for the readable baseline status (#674, FR-084), with every field the route returns. expected gives the text the status must show in the browser time zone timezone, the same in each of locales: the detector's name, its state, the track count, the source phrase, the data period (null: left out, because data_from is null) and the build time. absent lists times that must not show (the dwell period's end, as its start is missing).",
+  "camera_id": 1,
+  "baselines": {
+    "camera_id": 1,
+    "learning_enabled": true,
+    "n_min": 50,
+    "baselines": [
+      {
+        "feature": "direction",
+        "detector_enabled": true,
+        "baseline_id": "fictional-direction-1",
+        "source": "learned",
+        "n": 120,
+        "active": true,
+        "built_at": "2026-11-04T08:49:00Z",
+        "data_from": "2026-10-28T08:00:00Z",
+        "data_to": "2026-11-04T08:00:00Z"
+      },
+      {
+        "feature": "dwell",
+        "detector_enabled": true,
+        "baseline_id": "fictional-dwell-1",
+        "source": "built",
+        "n": 30,
+        "active": false,
+        "built_at": "2026-11-04T09:15:00Z",
+        "data_from": null,
+        "data_to": "2026-11-03T12:00:00Z",
+        "counts_by_hour": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+    ]
+  },
+  "timezone": "Europe/Stockholm",
+  "locales": ["en-GB", "sv-SE", "en-US"],
+  "expected": {
+    "direction": {
+      "name": "Statistical Wrong way",
+      "active": true,
+      "count": "120 tracks",
+      "source": "learned from recent tracks",
+      "period": ["28 Oct 2026, 09:00", "4 Nov 2026, 09:00"],
+      "built": "4 Nov 2026, 09:49",
+      "absent": []
+    },
+    "dwell": {
+      "name": "Statistical Long dwell",
+      "active": false,
+      "count": "30 tracks",
+      "source": "built from a fixed recording",
+      "period": null,
+      "built": "4 Nov 2026, 10:15",
+      "absent": ["3 Nov 2026, 13:00"]
+    }
+  }
+}

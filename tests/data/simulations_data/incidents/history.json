@@ -1,0 +1,215 @@
+{
+  "_comment": "Fictional detections for incident grouping and the Detection History counts (#1093-#1095, #1107; ADR 0023 proposed in !646). track names map to UUIDs in tracks; attributes.frame_track_ids and attributes.track_ids name tracks the same way. Each event is published to <event_type>.<detector>.jsonl, which gives its topic (ADR 0023 decision 7). incidents lists the expected groups of the whole history.",
+  "tracks": {
+    "F1": "00000000-0000-4000-8000-0000000000f1",
+    "F2": "00000000-0000-4000-8000-0000000000f2",
+    "F3": "00000000-0000-4000-8000-0000000000f3",
+    "F9": "00000000-0000-4000-8000-0000000000f9",
+    "C1": "00000000-0000-4000-8000-0000000000c1",
+    "C3": "00000000-0000-4000-8000-0000000000c3",
+    "T5": "00000000-0000-4000-8000-0000000000a5",
+    "T7": "00000000-0000-4000-8000-0000000000a7",
+    "T8": "00000000-0000-4000-8000-0000000000a8"
+  },
+  "files": {
+    "long_dwell.rule": "frames",
+    "long_dwell.statistical": "tracks",
+    "high_speed.rule": "frames",
+    "high_speed.statistical": "tracks",
+    "wrong_direction.rule": "tracks",
+    "forbidden_zone.rule": "frames",
+    "gathering.statistical": "tracks",
+    "overcrowding.statistical": "frames"
+  },
+  "events": [
+    {
+      "event_id": "ld-r1",
+      "camera_id": 1,
+      "event_type": "long_dwell",
+      "detector": "rule",
+      "track": "F1",
+      "time": "2026-11-23T09:59:00",
+      "attributes": {}
+    },
+    {
+      "event_id": "ld-r2",
+      "camera_id": 1,
+      "event_type": "long_dwell",
+      "detector": "rule",
+      "track": "F2",
+      "time": "2026-11-23T10:00:30",
+      "attributes": {}
+    },
+    {
+      "event_id": "ld-s1",
+      "camera_id": 1,
+      "event_type": "long_dwell",
+      "detector": "statistical",
+      "track": "C1",
+      "time": "2026-11-23T10:01:00",
+      "attributes": {
+        "frame_track_ids": [
+          "F1",
+          "F2"
+        ]
+      }
+    },
+    {
+      "event_id": "hs-r1",
+      "camera_id": 1,
+      "event_type": "high_speed",
+      "detector": "rule",
+      "track": "F3",
+      "time": "2026-11-23T10:05:00",
+      "attributes": {}
+    },
+    {
+      "event_id": "hs-s1",
+      "camera_id": 1,
+      "event_type": "high_speed",
+      "detector": "statistical",
+      "track": "C3",
+      "time": "2026-11-23T10:06:00",
+      "attributes": {
+        "frame_track_ids": [
+          "F3"
+        ]
+      }
+    },
+    {
+      "event_id": "wd-r1",
+      "camera_id": 2,
+      "event_type": "wrong_direction",
+      "detector": "rule",
+      "track": "T5",
+      "time": "2026-11-23T10:10:00",
+      "attributes": {}
+    },
+    {
+      "event_id": "ld-r3",
+      "camera_id": 2,
+      "event_type": "long_dwell",
+      "detector": "rule",
+      "track": "F1",
+      "time": "2026-11-23T10:20:00",
+      "attributes": {}
+    },
+    {
+      "event_id": "fz-r1",
+      "camera_id": 1,
+      "event_type": "forbidden_zone",
+      "detector": "rule",
+      "track": "F1",
+      "time": "2026-11-23T10:30:00",
+      "attributes": {}
+    },
+    {
+      "event_id": "ga-1",
+      "camera_id": 1,
+      "event_type": "gathering",
+      "detector": "statistical",
+      "track": "F1",
+      "time": "2026-11-23T11:00:00",
+      "attributes": {
+        "track_ids": [
+          "F1",
+          "F9"
+        ]
+      }
+    },
+    {
+      "event_id": "ga-2",
+      "camera_id": 1,
+      "event_type": "gathering",
+      "detector": "statistical",
+      "track": "F1",
+      "time": "2026-11-23T11:30:00",
+      "attributes": {
+        "track_ids": [
+          "F1",
+          "F9"
+        ]
+      }
+    },
+    {
+      "event_id": "oc-1",
+      "camera_id": 2,
+      "event_type": "overcrowding",
+      "detector": "statistical",
+      "track": "T7",
+      "time": "2026-11-23T11:15:00",
+      "attributes": {
+        "track_ids": [
+          "T7",
+          "T8"
+        ]
+      }
+    }
+  ],
+  "counting_example": [
+    "ld-r1",
+    "ld-r2",
+    "ld-s1"
+  ],
+  "incidents": [
+    [
+      "ld-r1",
+      "ld-r2",
+      "ld-s1"
+    ],
+    [
+      "hs-r1",
+      "hs-s1"
+    ],
+    [
+      "wd-r1"
+    ],
+    [
+      "ld-r3"
+    ],
+    [
+      "fz-r1"
+    ],
+    [
+      "ga-1"
+    ],
+    [
+      "ga-2"
+    ],
+    [
+      "oc-1"
+    ]
+  ],
+  "unlinked": {
+    "_comment": "A statistical Long dwell published before #1091, without frame_track_ids, and a rule detection on the same person's frame track: no evidence links them.",
+    "events": [
+      {
+        "event_id": "old-r1",
+        "camera_id": 1,
+        "event_type": "long_dwell",
+        "detector": "rule",
+        "track": "F1",
+        "time": "2026-11-20T09:00:00",
+        "attributes": {}
+      },
+      {
+        "event_id": "old-s1",
+        "camera_id": 1,
+        "event_type": "long_dwell",
+        "detector": "statistical",
+        "track": "C1",
+        "time": "2026-11-20T09:01:00",
+        "attributes": {}
+      }
+    ]
+  },
+  "repeat": {
+    "event_id": "ld-r1b",
+    "camera_id": 1,
+    "event_type": "long_dwell",
+    "detector": "rule",
+    "track": "F1",
+    "time": "2026-11-23T10:02:00",
+    "attributes": {}
+  }
+}

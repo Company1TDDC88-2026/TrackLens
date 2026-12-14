@@ -1,0 +1,15 @@
+{
+  "fields": [
+    "second_entry_max_start_speed",
+    "second_entry_min_travel"
+  ],
+  "rejected": [
+    -0.01,
+    "nan",
+    "inf",
+    "missing"
+  ],
+  "accepted": [
+    0
+  ]
+}

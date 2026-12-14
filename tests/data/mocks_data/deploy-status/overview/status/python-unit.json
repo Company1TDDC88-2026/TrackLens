@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "pipelineId": null,
+  "commit": null,
+  "exitCode": 1,
+  "collectionErrors": 0,
+  "tests": [
+    {"id": "tests/python/level1/video/test_video.py::test_buffer[1]", "issues": ["320"], "status": "passed", "reason": ""},
+    {"id": "tests/python/level1/video/test_video.py::test_buffer[2]", "issues": ["320"], "status": "passed", "reason": ""},
+    {"id": "tests/python/level1/ct2/test_rule.py::test_rule", "issues": ["280"], "status": "xfailed", "reason": "#280 not implemented yet"},
+    {"id": "tests/python/level1/video/test_video.py::test_fixed", "issues": ["321"], "status": "xpassed", "reason": "#321 unexpectedly works"},
+    {"id": "tests/python/level1/video/test_video.py::test_setup", "issues": [], "status": "error", "reason": "</script><img src=x onerror=window.statusInjected=true>"},
+    {"id": "tests/python/level1/video/test_video.py::test_optional", "issues": [], "status": "skipped", "reason": ""}
+  ]
+}

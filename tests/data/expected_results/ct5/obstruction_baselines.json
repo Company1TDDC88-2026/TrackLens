@@ -1,0 +1,114 @@
+{
+  "description": "Expected baselines for tests/data/samples_data/ct5/obstruction_baselines.json (#1169, test issue #1176). Hours are local hours in Europe/Stockholm. A copy lists only its nonzero sample_counts and the readiness of hours that are not Insufficient baseline; every other hour has 0 samples and is Insufficient baseline. expected is the nearest-rank lower percentile of an hour that is not Insufficient baseline. A window row is [start in seconds after the case start, count, samples before it, readiness, expected], for healthy windows only, with expected null while Insufficient baseline.",
+  "feature": "activity_count",
+  "input": "frame",
+  "readiness": {
+    "insufficient": "Insufficient baseline",
+    "low": "Low expected activity",
+    "ready": "Ready"
+  },
+  "input_readiness": {"healthy": "Available", "invalid": "Data unavailable"},
+  "percentile": {
+    "scored_window": 50,
+    "samples": 5,
+    "rows": [[1, 0], [20, 0], [40, 1], [50, 2], [60, 2], [80, 4], [100, 8]]
+  },
+  "windows": {
+    "threshold": [
+      [0, 2, 0, "Insufficient baseline", null],
+      [10, 1, 1, "Insufficient baseline", null],
+      [20, 3, 2, "Insufficient baseline", null],
+      [30, 2, 3, "Insufficient baseline", null],
+      [40, 1, 4, "Insufficient baseline", null],
+      [50, 0, 5, "Ready", 1],
+      [60, 1, 6, "Ready", 1]
+    ],
+    "own_zero": [
+      [0, 1, 0, "Insufficient baseline", null],
+      [10, 1, 1, "Insufficient baseline", null],
+      [20, 1, 2, "Insufficient baseline", null],
+      [30, 1, 3, "Insufficient baseline", null],
+      [40, 1, 4, "Insufficient baseline", null],
+      [50, 0, 5, "Ready", 1],
+      [60, 0, 6, "Ready", 1],
+      [70, 0, 7, "Ready", 1],
+      [80, 0, 8, "Ready", 1],
+      [90, 1, 9, "Low expected activity", 0]
+    ]
+  },
+  "copies": {
+    "learn": {
+      "1": {
+        "sample_counts": {"9": 7},
+        "readiness": {"9": "Low expected activity"},
+        "expected": {"9": 0},
+        "input_readiness": "Available"
+      }
+    },
+    "invalid": {
+      "1": {"sample_counts": {"9": 4}, "readiness": {}, "expected": {}}
+    },
+    "hour": {
+      "1": {"sample_counts": {"10": 3, "11": 1}, "readiness": {}, "expected": {}}
+    },
+    "two_cameras": {
+      "1": {
+        "sample_counts": {"9": 12, "10": 1},
+        "readiness": {"9": "Ready"},
+        "expected": {"9": 1},
+        "input_readiness": "Available"
+      },
+      "2": {
+        "sample_counts": {"9": 2},
+        "readiness": {},
+        "expected": {},
+        "input_readiness": "Data unavailable"
+      }
+    }
+  },
+  "readiness_rows": [
+    {"changes": {}, "readiness": "Ready", "expected": 1},
+    {"changes": {"a_min": 2}, "readiness": "Low expected activity", "expected": 1},
+    {"changes": {"n_min_baseline": 6}, "readiness": "Insufficient baseline", "expected": null}
+  ],
+  "readiness_hour": 9,
+  "checks": {
+    "enable": {
+      "enabled": {"1": {"sample_counts": {"9": 3}, "readiness": {}, "expected": {}}},
+      "disabled": {"1": {"sample_counts": {"9": 3}, "readiness": {}, "expected": {}}},
+      "resumed": {
+        "1": {
+          "sample_counts": {"9": 5},
+          "readiness": {"9": "Low expected activity"},
+          "expected": {"9": 0}
+        }
+      }
+    },
+    "reset_enabled": {
+      "before": {
+        "1": {"sample_counts": {"9": 6}, "readiness": {"9": "Ready"}, "expected": {"9": 1}},
+        "2": {"sample_counts": {"9": 6}, "readiness": {"9": "Ready"}, "expected": {"9": 1}}
+      },
+      "after_reset": {
+        "1": {"sample_counts": {}, "readiness": {}, "expected": {}},
+        "2": {"sample_counts": {"9": 7}, "readiness": {"9": "Ready"}, "expected": {"9": 1}}
+      },
+      "first_new": {
+        "1": {"sample_counts": {"9": 1}, "readiness": {}, "expected": {}},
+        "2": {"sample_counts": {"9": 8}, "readiness": {"9": "Ready"}, "expected": {"9": 1}}
+      },
+      "end": {
+        "1": {"sample_counts": {"9": 2}, "readiness": {}, "expected": {}},
+        "2": {"sample_counts": {"9": 9}, "readiness": {"9": "Ready"}, "expected": {"9": 1}}
+      }
+    },
+    "reset_disabled": {
+      "before": {
+        "1": {"sample_counts": {"9": 6}, "readiness": {"9": "Ready"}, "expected": {"9": 1}}
+      },
+      "after_reset": {"1": {"sample_counts": {}, "readiness": {}, "expected": {}}},
+      "still_disabled": {"1": {"sample_counts": {}, "readiness": {}, "expected": {}}},
+      "resumed": {"1": {"sample_counts": {"9": 2}, "readiness": {}, "expected": {}}}
+    }
+  }
+}

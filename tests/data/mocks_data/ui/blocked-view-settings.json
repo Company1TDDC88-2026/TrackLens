@@ -1,0 +1,51 @@
+{
+  "description": "Fictional Blocked camera view settings for the Admin editor tests of #1286 (test issue #1301, W-T 49-CT5-32 to 39). saved and camera_2 are the saved blocked_view.json of cameras 1 and 2. defaults are what GET answers, with saved false and version null, for a camera with nothing saved. parameters is the table GET answers with the settings: labels, help, defaults and limits of FR-403 (disabled, 6 s, whole seconds 2 to 540). confirmation_seconds is the duration key the tests propose. rejected are durations the editor must never save; field_error is the 422 the mocked API answers for them.",
+  "event": "Blocked camera view",
+  "detector": "Rule-based",
+  "keys": ["enabled", "confirmation_seconds"],
+  "defaults": {
+    "enabled": false,
+    "confirmation_seconds": 6
+  },
+  "saved": {
+    "version": "blocked-c1-v2",
+    "enabled": true,
+    "confirmation_seconds": 12
+  },
+  "camera_2": {
+    "version": "blocked-c2-v5",
+    "enabled": false,
+    "confirmation_seconds": 30
+  },
+  "parameters": {
+    "enabled": {
+      "label": "Enabled",
+      "default": false,
+      "help": "Turns the visual check of the camera view on or off for this camera, independently of Camera obstruction."
+    },
+    "confirmation_seconds": {
+      "label": "Confirmation duration",
+      "unit": "s",
+      "default": 6,
+      "min": 2,
+      "max": 540,
+      "integer": true,
+      "help": "How many seconds the view must look blocked before an event is raised. Whole seconds from 2 to 540."
+    }
+  },
+  "boundaries": [2, 540],
+  "rejected": [1, 541, 6.5],
+  "valid_edit": 20,
+  "camera_2_edit": 45,
+  "field_error": {
+    "status": 422,
+    "body": {
+      "errors": [
+        {
+          "field": "confirmation_seconds",
+          "message": "confirmation_seconds must be a whole number from 2 to 540"
+        }
+      ]
+    }
+  }
+}

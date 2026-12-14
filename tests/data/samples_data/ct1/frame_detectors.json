@@ -1,0 +1,60 @@
+{
+  "_comment": "Synthetic frames for the frame-detector registry of #832 (ADR 0021, decision 4 and the runtime contract of 2026-11-16, point 3). cameras are the #640 sample cameras 1 and 2. Each frame is t (seconds after origin), d (detections as [track, class, box]; class null sends no class; d null sends no detections, like the camera's empty message) and ended (TrackEnded track events). sequences are frame files in capture order, by file index. unparseable is a line that is not JSON. defaults is the folder copied into DEFAULTS_DIR on top of config/defaults. legacy holds Forbidden zone and Long dwell state files written before #832: VERSION is replaced with the saved rule's version, and the cursor skips the sequence's first line.",
+  "origin": "2026-11-17T09:00:00.000000Z",
+  "cameras": [
+    "tests/data/samples_data/ct1/frame_rules/camera_1.json",
+    "tests/data/samples_data/ct1/frame_rules/camera_2.json"
+  ],
+  "tracks": {
+    "h": "6b0f0c4e-8320-4000-8000-000000000001",
+    "v": "6b0f0c4e-8320-4000-8000-000000000002",
+    "u": "6b0f0c4e-8320-4000-8000-000000000003",
+    "h2": "6b0f0c4e-8320-4000-8000-000000000004"
+  },
+  "boxes": {
+    "out": {"left": 0.05, "top": 0.05, "right": 0.2, "bottom": 0.2},
+    "in": {"left": 0.55, "top": 0.3, "right": 0.7, "bottom": 0.45},
+    "car": {"left": 0.3, "top": 0.6, "right": 0.6, "bottom": 0.9}
+  },
+  "sequences": {
+    "mixed": [
+      {"t": 0.0, "d": [["h", "Human", "out"], ["v", "Car", "car"], ["u", null, "out"]]},
+      {"t": 0.1, "d": [["h", "Human", "out"], ["v", "Car", "car"]], "ended": ["u"]},
+      {"t": 2.1, "d": null},
+      {"t": 2.2, "d": [["h2", "Human", "in"]], "ended": ["h", "v"]}
+    ],
+    "more": [
+      {"t": 3.0, "d": [["h2", "Human", "in"]]},
+      {"t": 3.1, "d": [["h2", "Human", "in"], ["v", "Car", "car"]]}
+    ],
+    "step_back": [
+      {"t": 5.0, "d": [["h", "Human", "out"]]},
+      {"t": 5.1, "d": [["h", "Human", "out"]]},
+      {"t": 4.0, "d": [["h", "Human", "out"]]},
+      {"t": 4.1, "d": null}
+    ],
+    "legacy": [
+      {"t": 0.0, "d": [["h", "Human", "in"]]},
+      {"t": 0.5, "d": [["h", "Human", "out"]]},
+      {"t": 1.0, "d": [["h", "Human", "in"]]}
+    ]
+  },
+  "step_back_order": [
+    ["process", 5.0],
+    ["process", 5.1],
+    ["reset", "backwards_time"],
+    ["process", 4.0],
+    ["process", 4.1]
+  ],
+  "unparseable": "{\"jsonrpc\": \"2.0\", \"params\": {\"data\"",
+  "unparseable_reason": "unparseable_json",
+  "legacy_rule": {
+    "type": "forbidden_zone",
+    "values": {
+      "grid_resolution": {"rows": 4, "columns": 4},
+      "forbidden_cells": [{"row": 1, "column": 2}]
+    }
+  },
+  "legacy_event_t": 1.0,
+  "legacy_existing_line": "{\"event_id\": \"0000000000000832\", \"camera_id\": 2, \"event_type\": \"forbidden_zone\", \"note\": \"published before #832\"}"
+}

@@ -1,0 +1,4 @@
+{
+  "max_gap_seconds": 2,
+  "classes": ["Car", "Human"]
+}

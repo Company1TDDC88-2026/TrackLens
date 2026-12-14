@@ -1,0 +1,9 @@
+{
+  "short_vector": {"counts": [36, 0, 0, 0, 0, 0, 20]},
+  "negative_bin": {"counts": [36, -1, 21, 0, 0, 0, 0, 0]},
+  "fractional_bin": {"counts": [35.5, 0.5, 20, 0, 0, 0, 0, 0]},
+  "missing_vector": {"counts": null},
+  "non_integer_k": {"k": 8.0},
+  "invalid_sample_count": {"n": "invalid"},
+  "inconsistent_sample_count": {"n": 57}
+}

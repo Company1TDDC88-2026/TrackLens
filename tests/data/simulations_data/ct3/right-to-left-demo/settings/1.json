@@ -1,0 +1,14 @@
+{
+  "timezone": "Europe/Stockholm",
+  "k": 8,
+  "alpha": 0.02,
+  "d_min": 0.1,
+  "n_min": 50,
+  "direction_enabled": true,
+  "dwell_enabled": false,
+  "dwell_percentile": 0.98,
+  "dwell_neighbour_hours": 1,
+  "learning_enabled": false,
+  "learning_window_days": 7,
+  "learning_update_minutes": 60
+}

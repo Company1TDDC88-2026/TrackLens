@@ -1,0 +1,8 @@
+{
+  "_comment": "Expected content of the Man down (i) explanations for CT5 issue #517 (FR-153). Case-insensitive patterns, not full sentences, since the texts may be reworded after review.",
+  "Enabled": ["Man down", "\\bon\\b", "\\boff\\b"],
+  "Lying confirmation duration": ["second", "lying", "higher", "lower"],
+  "Upright ratio threshold": ["height", "width", "no unit", "standing", "higher", "lying ratio threshold"],
+  "Lying ratio threshold": ["height", "width", "no unit", "lying", "higher", "upright ratio threshold"],
+  "Upright confirmation duration": ["second", "standing", "higher|lower"]
+}

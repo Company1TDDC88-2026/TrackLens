@@ -1,0 +1,235 @@
+{
+  "initial_configurations": {
+    "1": {
+      "wrong_direction": {
+        "grid_resolution": {
+          "rows": 3,
+          "columns": 4
+        },
+        "source_cells": [
+          {
+            "row": 1,
+            "column": 0
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 3
+          }
+        ]
+      },
+      "forbidden_zone": {
+        "grid_resolution": {
+          "rows": 2,
+          "columns": 4
+        },
+        "forbidden_cells": [
+          {
+            "row": 1,
+            "column": 3
+          }
+        ]
+      },
+      "long_dwell": {
+        "max_seconds": 10
+      }
+    },
+    "2": {
+      "wrong_direction": {
+        "grid_resolution": {
+          "rows": 2,
+          "columns": 2
+        },
+        "source_cells": [
+          {
+            "row": 0,
+            "column": 1
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 0,
+            "column": 0
+          }
+        ]
+      },
+      "forbidden_zone": {
+        "grid_resolution": {
+          "rows": 4,
+          "columns": 4
+        },
+        "forbidden_cells": [
+          {
+            "row": 0,
+            "column": 0
+          },
+          {
+            "row": 0,
+            "column": 1
+          }
+        ]
+      },
+      "long_dwell": {
+        "max_seconds": 20
+      }
+    }
+  },
+  "replace": {
+    "camera_id": 1,
+    "type": "wrong_direction",
+    "configuration": {
+      "grid_resolution": {
+        "rows": 4,
+        "columns": 5
+      },
+      "source_cells": [
+        {
+          "row": 0,
+          "column": 1
+        }
+      ],
+      "destination_cells": [
+        {
+          "row": 3,
+          "column": 4
+        }
+      ]
+    }
+  },
+  "valid_long_dwell": [
+    {
+      "max_seconds": 1
+    },
+    {
+      "max_seconds": 599
+    },
+    {
+      "max_seconds": 600
+    }
+  ],
+  "invalid_long_dwell": [
+    {},
+    {
+      "max_seconds": null
+    },
+    {
+      "max_seconds": 0
+    },
+    {
+      "max_seconds": 601
+    },
+    {
+      "max_seconds": -1
+    },
+    {
+      "max_seconds": 1.5
+    },
+    {
+      "max_seconds": "10"
+    },
+    {
+      "max_seconds": true
+    }
+  ],
+  "invalid_wrong_direction": [
+    {
+      "source_cells": [],
+      "destination_cells": [
+        {
+          "row": 1,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "source_cells": [
+        {
+          "row": 1,
+          "column": 0
+        }
+      ],
+      "destination_cells": []
+    },
+    {
+      "source_cells": [
+        {
+          "row": 1,
+          "column": 0
+        }
+      ],
+      "destination_cells": [
+        {
+          "row": 1,
+          "column": 0
+        }
+      ]
+    }
+  ],
+  "disabled_grid_configurations": {
+    "wrong_direction": {
+      "grid_resolution": {
+        "rows": 3,
+        "columns": 4
+      },
+      "source_cells": [],
+      "destination_cells": []
+    },
+    "forbidden_zone": {
+      "grid_resolution": {
+        "rows": 2,
+        "columns": 4
+      },
+      "forbidden_cells": []
+    }
+  },
+  "cross_type_overlap": {
+    "wrong_direction": {
+      "grid_resolution": {
+        "rows": 3,
+        "columns": 4
+      },
+      "source_cells": [
+        {
+          "row": 1,
+          "column": 0
+        }
+      ],
+      "destination_cells": [
+        {
+          "row": 1,
+          "column": 3
+        }
+      ]
+    },
+    "forbidden_zone": {
+      "grid_resolution": {
+        "rows": 2,
+        "columns": 4
+      },
+      "forbidden_cells": [
+        {
+          "row": 1,
+          "column": 3
+        }
+      ]
+    }
+  },
+  "ui_conversion_examples": [
+    {
+      "minutes": 0,
+      "seconds": 1,
+      "max_seconds": 1
+    },
+    {
+      "minutes": 9,
+      "seconds": 59,
+      "max_seconds": 599
+    },
+    {
+      "minutes": 10,
+      "seconds": 0,
+      "max_seconds": 600
+    }
+  ]
+}

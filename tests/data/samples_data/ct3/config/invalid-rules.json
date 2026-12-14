@@ -1,0 +1,21 @@
+{
+  "wrong_direction": {
+    "body": {
+      "grid_resolution": {"rows": 3, "columns": 5},
+      "source_cells": [{"row": 5, "column": 0}],
+      "destination_cells": [{"row": 0, "column": 9}]
+    },
+    "fields": ["destination_cells", "source_cells"]
+  },
+  "forbidden_zone": {
+    "body": {
+      "grid_resolution": {"rows": 3, "columns": 5},
+      "forbidden_cells": [{"row": 7, "column": 0}, {"row": 0, "column": 8}]
+    },
+    "fields": ["forbidden_cells"]
+  },
+  "long_dwell": {
+    "body": {"max_seconds": 0},
+    "fields": ["max_seconds"]
+  }
+}

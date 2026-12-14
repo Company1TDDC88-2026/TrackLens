@@ -1,0 +1,36 @@
+{
+  "_comment": "Fictional High speed baselines for #930 (test issue #966) in #928's form, given as sample counts per class and local hour; every sample has the same speed. Cameras 1 and 2 are CT3's camera configs (tests/data/samples_data/ct3/cameras). Camera 1 has a cross pattern around n_min 10: Vehicle 9 at hour 8 and 10 at hour 9, Human 10 at hour 8 and 9 at hour 9.",
+  "camera_id": 1,
+  "other_camera_id": 2,
+  "speed": 0.15625,
+  "configuration": {
+    "version": "hs-ready-1",
+    "camera_id": 1,
+    "Vehicle": {"rule_enabled": false, "speed_limit": 0.4, "t_speed": 2, "statistical_enabled": true, "percentile": 95},
+    "Human": {"rule_enabled": false, "speed_limit": 0.2, "t_speed": 3, "statistical_enabled": true, "percentile": 95},
+    "n_min": 10,
+    "timezone": "UTC"
+  },
+  "n_min_values": [9, 10, 11, 50],
+  "rule_changes": [
+    {"Vehicle": {"rule_enabled": true, "speed_limit": 0.05}},
+    {"Human": {"rule_enabled": true, "speed_limit": 3, "percentile": 90}},
+    {"Vehicle": {"statistical_enabled": false}, "Human": {"statistical_enabled": false}}
+  ],
+  "baselines": {
+    "1": {
+      "id": "hsready1base0001",
+      "timezone": "UTC",
+      "period": {"from": "2026-11-02T08", "to": "2026-11-02T10"},
+      "counts": {"Vehicle": {"8": 9, "9": 10}, "Human": {"8": 10, "9": 9}}
+    },
+    "2": {
+      "id": "hsready2base0001",
+      "timezone": "UTC",
+      "period": {"from": "2026-11-02T08", "to": "2026-11-02T11"},
+      "counts": {"Vehicle": {"8": 10, "9": 10, "10": 10}, "Human": {"8": 10}}
+    }
+  },
+  "other_n_min": 11,
+  "unreadable": "{\"id\": \"hsready1broken\", \"classes\": "
+}

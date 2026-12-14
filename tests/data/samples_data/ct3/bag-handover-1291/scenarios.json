@@ -1,0 +1,97 @@
+{
+  "start": "2026-11-23T13:00:00.000000Z",
+  "image": {
+    "width": 1024,
+    "height": 1024
+  },
+  "tracks": {
+    "giver": "00000000-1291-4000-8000-000000000001",
+    "receiver": "00000000-1291-4000-8000-000000000002"
+  },
+  "boxes": {
+    "giver-away": {
+      "left": 0.15625,
+      "top": 0.3125,
+      "right": 0.34375,
+      "bottom": 0.6875
+    },
+    "receiver-away": {
+      "left": 0.6875,
+      "top": 0.375,
+      "right": 0.8125,
+      "bottom": 0.625
+    },
+    "giver-meets": {
+      "left": 0.34375,
+      "top": 0.3125,
+      "right": 0.53125,
+      "bottom": 0.6875
+    },
+    "receiver-meets": {
+      "left": 0.4375,
+      "top": 0.375,
+      "right": 0.5625,
+      "bottom": 0.625
+    }
+  },
+  "at": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.1, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.1, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0],
+  "meeting": 4,
+  "scenarios": {
+    "possession-three-seconds": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"]], "bag_at": [1, 4]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"]], "bag_at": []}
+    }},
+    "possession-four-seconds": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"]], "bag_at": [1, 5]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"]], "bag_at": []}
+    }},
+    "possession-over-four-seconds": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"]], "bag_at": [1, 5.1]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"]], "bag_at": []}
+    }},
+    "gain-four-seconds": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"], [4, "giver-meets"]], "bag_at": [0.5, 3.5]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"], [4, "receiver-meets"]], "bag_at": [5, 9]}
+    }},
+    "gain-over-four-seconds": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"], [4, "giver-meets"]], "bag_at": [0.5, 3.5]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"], [4, "receiver-meets"]], "bag_at": [5, 9.1]}
+    }},
+    "gain-one-report": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"], [4, "giver-meets"]], "bag_at": [0.5, 3.5]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"], [4, "receiver-meets"]], "bag_at": [5]}
+    }},
+    "handover": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"], [4, "giver-meets"]], "bag_at": [0.5, 3.5]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"], [4, "receiver-meets"]], "bag_at": [5, 8]}
+    }},
+    "handover-more-reports": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"], [4, "giver-meets"]], "bag_at": [0.5, 3.5]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"], [4, "receiver-meets"]], "bag_at": [5, 8, 11, 14]}
+    }},
+    "neither-carries": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"], [4, "giver-meets"]], "bag_at": []},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"], [4, "receiver-meets"]], "bag_at": []}
+    }},
+    "both-carry": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"], [4, "giver-meets"]], "bag_at": [0.5, 3.5, 5, 6.5, 8, 9.5, 11, 12.5, 14]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"], [4, "receiver-meets"]], "bag_at": [1, 3.5, 5, 8]}
+    }},
+    "giver-keeps": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"], [4, "giver-meets"]], "bag_at": [0.5, 3.5, 5, 6.5, 8, 9.5, 11, 12.5, 14]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"], [4, "receiver-meets"]], "bag_at": [5, 8]}
+    }},
+    "one-receiver-report": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"], [4, "giver-meets"]], "bag_at": [0.5, 3.5]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"], [4, "receiver-meets"]], "bag_at": [5]}
+    }},
+    "one-giver-report": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"], [4, "giver-meets"]], "bag_at": [3.5]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"], [4, "receiver-meets"]], "bag_at": [5, 8]}
+    }},
+    "never-meet": {"persons": {
+      "giver": {"seen": [0, 14], "boxes": [[0, "giver-away"]], "bag_at": [0.5, 3.5]},
+      "receiver": {"seen": [0, 14], "boxes": [[0, "receiver-away"]], "bag_at": [5, 8]}
+    }}
+  }
+}

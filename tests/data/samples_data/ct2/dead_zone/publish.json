@@ -1,0 +1,29 @@
+{
+  "_comment": "Synthetic frames for the Dead Zone publish tests of #1081 (FR-294, #984). All ids are fictional (R3, #467); the tracks and boxes are those of sequences.json (#1076). Times are UTC; Europe/Stockholm is UTC+1 in November, so local hour 3 is 02:00Z to 03:00Z. A step is a stream ({stream: {from, until, every}}: one empty frame every 'every' seconds from 'from' up to, not including, 'until'), daily ({daily: {from, until, every, days}}: that stream on each of 'days' consecutive dates) or a frame ({at, detections: [[track, class_type]], ended}) that replaces the stream's frame at the same time. A case is a list of parts, written in order to camera 1's frame file. Each daily stream covers local hour 3 fully and ends with the 03:00:00Z frame of local hour 4. The sighting date is 2026-11-22; share_<n>_<k> has n observed prior dates with k flagged. In several_tracks the triggering frame also holds an unclassified track (p3) and a Vehicle (v1), and lists p2 before p1.",
+  "now": "2026-11-22T02:45:00+00:00",
+  "parts": {
+    "seven_dates": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}}
+    ],
+    "twenty_dates_one_flagged": [
+      {"daily": {"from": "2026-11-02T02:00:00Z", "until": "2026-11-02T03:00:02Z", "every": 2, "days": 20}},
+      {"at": "2026-11-02T02:30:00Z", "detections": [["p3", "Human"]], "ended": ["p3"]}
+    ],
+    "sighting": [
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]], "ended": ["p1"]}
+    ],
+    "several_tracks": [
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:40:02Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p2", "Human"], ["v1", "Vehicle"], ["p3", null], ["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p2", "Human"], ["v1", "Vehicle"], ["p3", null], ["p1", "Human"]], "ended": ["p1", "p2", "p3", "v1"]}
+    ]
+  },
+  "cases": {
+    "share_7_0": ["seven_dates", "sighting"],
+    "share_20_1": ["twenty_dates_one_flagged", "sighting"],
+    "several_tracks": ["seven_dates", "several_tracks"]
+  }
+}

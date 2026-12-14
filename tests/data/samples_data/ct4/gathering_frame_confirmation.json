@@ -1,0 +1,317 @@
+{
+  "origin": "2026-11-17T10:00:00.000000Z",
+  "camera_id": 9,
+  "other_camera_id": 10,
+  "settings": {
+    "version": "fictional-live-gathering-v1",
+    "enabled": true,
+    "gathering_percentile": 0.98,
+    "r_gather": 0.125,
+    "t_confirm": 2,
+    "t_gap": 10,
+    "n_min_group": 3,
+    "n_min_baseline": 50,
+    "learning_window_days": 7,
+    "timezone": "Europe/Stockholm"
+  },
+  "box_half_width": 0.03125,
+  "box_half_height": 0.0625,
+  "confirmation_box_half_width": 0.0625,
+  "layouts": {
+    "wide": {
+      "A": [
+        0.125,
+        0.5
+      ],
+      "B": [
+        0.5,
+        0.5
+      ],
+      "C": [
+        0.875,
+        0.5
+      ]
+    },
+    "tight": {
+      "A": [
+        0.375,
+        0.5
+      ],
+      "B": [
+        0.5,
+        0.5
+      ],
+      "C": [
+        0.625,
+        0.5
+      ]
+    },
+    "drift": {
+      "A": [
+        0.4375,
+        0.5
+      ],
+      "B": [
+        0.5625,
+        0.5
+      ],
+      "C": [
+        0.6875,
+        0.5
+      ]
+    },
+    "joined": {
+      "A": [
+        0.375,
+        0.5
+      ],
+      "B": [
+        0.5,
+        0.5
+      ],
+      "C": [
+        0.625,
+        0.5
+      ],
+      "D": [
+        0.5,
+        0.5
+      ]
+    },
+    "missing": {
+      "A": [
+        0.375,
+        0.5
+      ],
+      "B": [
+        0.5,
+        0.5
+      ]
+    },
+    "empty": {}
+  },
+  "sequences": {
+    "boundary": [
+      {
+        "t": 0,
+        "layout": "wide"
+      },
+      {
+        "t": 1,
+        "layout": "tight"
+      },
+      {
+        "t": 2.999,
+        "layout": "tight"
+      },
+      {
+        "t": 3,
+        "layout": "tight"
+      },
+      {
+        "t": 3.25,
+        "layout": "tight"
+      },
+      {
+        "t": 4,
+        "layout": "tight"
+      }
+    ],
+    "first_later_frame": [
+      {
+        "t": 0,
+        "layout": "wide"
+      },
+      {
+        "t": 1,
+        "layout": "tight"
+      },
+      {
+        "t": 2.999,
+        "layout": "tight"
+      },
+      {
+        "t": 3.25,
+        "layout": "tight"
+      },
+      {
+        "t": 4,
+        "layout": "tight"
+      }
+    ],
+    "drift": [
+      {
+        "t": 0,
+        "layout": "wide"
+      },
+      {
+        "t": 1,
+        "layout": "tight"
+      },
+      {
+        "t": 2,
+        "layout": "drift"
+      },
+      {
+        "t": 3,
+        "layout": "drift"
+      },
+      {
+        "t": 4,
+        "layout": "drift"
+      }
+    ],
+    "join": [
+      {
+        "t": 0,
+        "layout": "wide"
+      },
+      {
+        "t": 1,
+        "layout": "tight"
+      },
+      {
+        "t": 2.9,
+        "layout": "joined"
+      },
+      {
+        "t": 3,
+        "layout": "joined"
+      },
+      {
+        "t": 4.899,
+        "layout": "joined"
+      },
+      {
+        "t": 4.9,
+        "layout": "joined"
+      }
+    ],
+    "absence": [
+      {
+        "t": 0,
+        "layout": "wide"
+      },
+      {
+        "t": 1,
+        "layout": "tight"
+      },
+      {
+        "t": 2,
+        "layout": "empty"
+      },
+      {
+        "t": 3,
+        "layout": "tight"
+      },
+      {
+        "t": 4,
+        "layout": "tight"
+      },
+      {
+        "t": 5,
+        "layout": "tight"
+      }
+    ],
+    "missing_member": [
+      {
+        "t": 0,
+        "layout": "wide"
+      },
+      {
+        "t": 1,
+        "layout": "tight"
+      },
+      {
+        "t": 2,
+        "layout": "missing"
+      },
+      {
+        "t": 3,
+        "layout": "tight"
+      },
+      {
+        "t": 4,
+        "layout": "tight"
+      },
+      {
+        "t": 5,
+        "layout": "tight"
+      }
+    ],
+    "restart": [
+      {
+        "t": 0,
+        "layout": "wide"
+      },
+      {
+        "t": 1,
+        "layout": "tight"
+      },
+      {
+        "t": 2,
+        "layout": "tight"
+      },
+      {
+        "t": 3,
+        "layout": "tight"
+      },
+      {
+        "t": 4,
+        "layout": "tight"
+      }
+    ],
+    "rejected": [
+      {
+        "t": 0,
+        "layout": "wide"
+      },
+      {
+        "t": 1,
+        "layout": "tight"
+      },
+      {
+        "t": 3,
+        "layout": "tight"
+      }
+    ],
+    "all_initially_inside": [
+      {
+        "t": 0,
+        "layout": "tight"
+      },
+      {
+        "t": 1,
+        "layout": "tight"
+      },
+      {
+        "t": 2,
+        "layout": "tight"
+      },
+      {
+        "t": 3,
+        "layout": "tight"
+      }
+    ],
+    "backwards": [
+      {
+        "t": 0,
+        "layout": "wide"
+      },
+      {
+        "t": 1,
+        "layout": "tight"
+      },
+      {
+        "t": 0.5,
+        "layout": "tight"
+      },
+      {
+        "t": 3,
+        "layout": "tight"
+      }
+    ]
+  },
+  "invalid_left": -1,
+  "record_filename": "20261117T100000.000000Z.jsonl"
+}

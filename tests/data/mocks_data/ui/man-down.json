@@ -1,0 +1,19 @@
+{
+  "_comment": "Fictional Man down form values for CT5 issue #511.",
+  "camera_1": {
+    "camera_id": 1,
+    "enabled": true,
+    "lying_confirmation_duration": 12,
+    "upright_ratio_threshold": 1.8,
+    "lying_ratio_threshold": 0.7,
+    "upright_confirmation_duration": 8
+  },
+  "camera_2": {
+    "camera_id": 2,
+    "enabled": false,
+    "lying_confirmation_duration": 20,
+    "upright_ratio_threshold": 2.1,
+    "lying_ratio_threshold": 0.6,
+    "upright_confirmation_duration": 15
+  }
+}

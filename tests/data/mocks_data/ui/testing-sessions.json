@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-11-23T09:00:00Z",
+  "ended_at": "2026-11-23T09:06:00Z",
+  "events": [
+    {"event_id": "evt-frame", "event_time": "2026-11-23T09:01:04Z", "event_type": "gathering", "camera_id": 1, "detection_topic": "frame", "detection_method": "statistical"},
+    {"event_id": "evt-track", "event_time": "2026-11-23T08:59:12Z", "event_type": "gathering", "camera_id": 2, "detection_topic": "track", "detection_method": "statistical"},
+    {"event_id": "evt-legacy", "event_time": "2026-11-23T09:05:12Z", "event_type": "wrong_direction", "camera_id": 2, "detection_topic": null, "detection_method": null}
+  ]
+}

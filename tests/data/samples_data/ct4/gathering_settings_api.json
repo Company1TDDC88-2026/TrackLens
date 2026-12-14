@@ -1,0 +1,32 @@
+{
+  "first_save": {
+    "version": null,
+    "sensitivity_level": "rare",
+    "enabled": false,
+    "gathering_percentile": 0.98,
+    "r_gather": 0.1,
+    "t_confirm": 5,
+    "t_gap": 10,
+    "n_min_group": 3,
+    "n_min_baseline": 50,
+    "learning_window_days": 7,
+    "timezone": "Europe/Stockholm"
+  },
+  "named_percentiles": [0.9, 0, 1],
+  "custom_cases": [
+    {"id": "just-above-exclusive-min", "value": 0.00001, "status": 200, "level": "custom"},
+    {"id": "custom", "value": 0.9, "status": 200, "level": "custom"},
+    {"id": "matches-rare", "value": 0.98, "status": 200, "level": "rare"},
+    {"id": "matches-very-rare", "value": 0.995, "status": 200, "level": "very_rare"},
+    {"id": "inclusive-max", "value": 0.999, "status": 200, "level": "extremely_rare"},
+    {"id": "exclusive-min", "value": 0, "status": 422},
+    {"id": "negative", "value": -0.1, "status": 422},
+    {"id": "above-max", "value": 0.9991, "status": 422},
+    {"id": "one", "value": 1, "status": 422},
+    {"id": "boolean", "value": true, "status": 422},
+    {"id": "text", "value": "0.98", "status": 422},
+    {"id": "null", "value": null, "status": 422}
+  ],
+  "file_states": ["unsaved", "saved"],
+  "stale_versions": ["previously-loaded", "null"]
+}

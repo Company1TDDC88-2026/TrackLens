@@ -1,0 +1,103 @@
+{
+  "_comment": "Fictional greyscale scenes for the Blocked camera view check (#1285, test issue #1299). An image is 64 x 36 pixels of background with spots, in 4 x 3 regions of 16 x 9 pixels named r<row>c<column>. A region pattern fills its four spot slots: edge is one pixel at the edge level (4 neighbouring pairs), dimer is an edge pixel with a half-level pixel to its right (3 pairs), null leaves the slot as background; the other kinds are single pixels at the named level. A scene is a default pattern, an optional base scene and the patterns of named regions.",
+  "width": 64,
+  "height": 36,
+  "columns": 4,
+  "rows": 3,
+  "background": 100,
+  "levels": {
+    "edge": 140,
+    "half": 120,
+    "at_threshold": 124,
+    "below_threshold": 123,
+    "dark_at_threshold": 76,
+    "dark_below_threshold": 77
+  },
+  "slots": [[2, 2], [6, 2], [10, 2], [2, 6]],
+  "patterns": {
+    "full": ["edge", "edge", "edge", "edge"],
+    "twelve": ["edge", "edge", "edge", null],
+    "eleven": ["edge", "edge", "dimer", null],
+    "eight": ["edge", "edge", null, null],
+    "half_lost": ["edge", "edge", null, null],
+    "over_half_lost": ["edge", "dimer", null, null],
+    "blank": [null, null, null, null],
+    "threshold_light": ["at_threshold", "at_threshold", "at_threshold", "below_threshold"],
+    "threshold_dark": ["dark_at_threshold", "dark_below_threshold", null, null]
+  },
+  "scenes": {
+    "clear": {"default": "full"},
+    "cover": {"default": "blank"},
+    "threshold": {
+      "default": "blank",
+      "regions": {"r1c1": "threshold_light", "r2c2": "threshold_dark"}
+    },
+    "six_twelve": {
+      "default": "eleven",
+      "regions": {
+        "r1c1": "twelve", "r1c2": "twelve", "r1c3": "twelve", "r1c4": "twelve",
+        "r2c1": "twelve", "r2c2": "twelve"
+      }
+    },
+    "five_twelve": {"base": "six_twelve", "regions": {"r2c2": "eleven"}},
+    "six_usable": {
+      "default": "eight",
+      "regions": {
+        "r1c1": "full", "r1c2": "full", "r1c3": "full", "r1c4": "full",
+        "r2c1": "full", "r2c2": "full"
+      }
+    },
+    "cover_four": {
+      "base": "six_usable",
+      "regions": {"r1c1": "blank", "r1c2": "blank", "r1c3": "blank", "r1c4": "blank"}
+    },
+    "cover_three": {
+      "base": "six_usable",
+      "regions": {"r1c1": "blank", "r1c2": "blank", "r1c3": "blank"}
+    },
+    "half_lost": {
+      "base": "clear",
+      "regions": {
+        "r1c1": "half_lost", "r1c2": "half_lost", "r1c3": "half_lost", "r1c4": "half_lost",
+        "r2c1": "half_lost", "r2c2": "half_lost", "r2c3": "half_lost", "r2c4": "half_lost"
+      }
+    },
+    "over_half_lost": {
+      "base": "clear",
+      "regions": {
+        "r1c1": "over_half_lost", "r1c2": "over_half_lost", "r1c3": "over_half_lost",
+        "r1c4": "over_half_lost", "r2c1": "over_half_lost", "r2c2": "over_half_lost",
+        "r2c3": "over_half_lost", "r2c4": "over_half_lost"
+      }
+    },
+    "persist_base": {
+      "default": "blank",
+      "regions": {
+        "r1c1": "full", "r1c2": "full", "r1c3": "full", "r1c4": "full",
+        "r2c1": "full", "r2c2": "eight"
+      }
+    },
+    "persist_extra": {"base": "persist_base", "regions": {"r2c2": "twelve"}}
+  },
+  "persistence": {
+    "kept": [["persist_extra", 12], ["persist_base", 3]],
+    "dropped": [["persist_extra", 11], ["persist_base", 4]]
+  },
+  "buffer": {
+    "_comment": "Fictional buffer times in UTC epoch seconds. Segments last segment_seconds, one is sampled every interval seconds, sample_lag after its end.",
+    "start": 1796083200.0,
+    "segment_seconds": 1.0,
+    "interval": 2.0,
+    "sample_lag": 0.5,
+    "reference_samples": 15,
+    "fresh_age": 4.0,
+    "stale_age": 4.001,
+    "short_gap": 4.0,
+    "long_gap": 4.5
+  },
+  "video": {
+    "_comment": "The level 2 segments: each scene pixel scaled up by scale, encoded as one second of MPEG-2 in MPEG-TS.",
+    "scale": 10,
+    "frame_rate": 5
+  }
+}

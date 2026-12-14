@@ -1,0 +1,17 @@
+{
+  "_comment": "#1167 (test issue #1175), FR-204/FR-212, ADR 0022 decision 5: a camera-level event's id. A missing object_track_id is hashed as an empty string, as zone_id is; canonical_string and event_id were computed independently with sha256. Only None and an omitted field mean no track: an empty string stays rejected. Fictional values.",
+  "input": {
+    "camera_id": 7,
+    "object_track_id": null,
+    "event_type": "camera_obstruction",
+    "detector": "statistical",
+    "zone_id": null,
+    "event_time": "2026-11-23T02:14:00.000000Z",
+    "schema_version": 1,
+    "config_version": "c5d6e7f8a9b0c1d2",
+    "baseline_id": "bl-obstruction-cam7-02"
+  },
+  "canonical_string": "micro_event|7||camera_obstruction|statistical||2026-11-23T02:14:00.000000Z|1|c5d6e7f8a9b0c1d2|bl-obstruction-cam7-02",
+  "event_id": "6019c13adbff44ea",
+  "related_track_id": "00000000-0000-4000-8000-000000000001"
+}

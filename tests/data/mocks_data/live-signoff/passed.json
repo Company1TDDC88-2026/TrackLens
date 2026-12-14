@@ -1,0 +1,21 @@
+{
+  "commit": "tested-commit",
+  "camera_id": 1,
+  "runs": [
+    {
+      "notification_s": 0.7,
+      "clip_s": 0.9,
+      "alignment_error_s": 0.3
+    },
+    {
+      "notification_s": 0.8,
+      "clip_s": 1.1,
+      "alignment_error_s": 0.4
+    },
+    {
+      "notification_s": 0.6,
+      "clip_s": 1.0,
+      "alignment_error_s": 0.2
+    }
+  ]
+}

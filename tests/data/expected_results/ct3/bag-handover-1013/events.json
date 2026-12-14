@@ -1,0 +1,44 @@
+{
+  "handover": {
+    "camera_id": 1,
+    "event_type": "bag_handover",
+    "object_track_id": "00000000-1013-4000-8000-000000000102",
+    "related_track_id": null,
+    "event_time": "2026-11-23T13:00:04.400000Z",
+    "bounding_box": {
+      "left": 0.18,
+      "top": 0.3,
+      "right": 0.28,
+      "bottom": 0.8
+    },
+    "class_type": "Human",
+    "zone_id": null,
+    "attributes": {
+      "giver_track_id": "00000000-1013-4000-8000-000000000101",
+      "meeting_time": "2026-11-23T13:00:04.000000Z"
+    },
+    "detector": "rule",
+    "anomaly": null
+  },
+  "second-receiver": {
+    "camera_id": 1,
+    "event_type": "bag_handover",
+    "object_track_id": "00000000-1013-4000-8000-000000000202",
+    "related_track_id": null,
+    "event_time": "2026-11-23T13:01:04.400000Z",
+    "bounding_box": {
+      "left": 0.18,
+      "top": 0.3,
+      "right": 0.28,
+      "bottom": 0.8
+    },
+    "class_type": "Human",
+    "zone_id": null,
+    "attributes": {
+      "giver_track_id": "00000000-1013-4000-8000-000000000201",
+      "meeting_time": "2026-11-23T13:01:04.000000Z"
+    },
+    "detector": "rule",
+    "anomaly": null
+  }
+}

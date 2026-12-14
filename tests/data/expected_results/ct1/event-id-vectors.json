@@ -1,0 +1,342 @@
+{
+  "status": "approved examples; missing-optional is an error case",
+  "field_order": [
+    "camera_id",
+    "object_track_id",
+    "event_type",
+    "detector",
+    "zone_id",
+    "event_time",
+    "schema_version",
+    "config_version",
+    "baseline_id"
+  ],
+  "vectors": [
+    {
+      "name": "rule",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|rule|whole_frame|2026-09-24T17:32:26.234426Z|1|cfg-test|",
+      "sha256": "b607358925b76618fd5a02f2885c9d3a9f5a9aff178253c7da18acf126d75cc3",
+      "event_id": "b607358925b76618"
+    },
+    {
+      "name": "statistical-null",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "statistical",
+        "zone_id": null,
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": "fictional-baseline"
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|statistical||2026-09-24T17:32:26.234426Z|1|cfg-test|fictional-baseline",
+      "sha256": "8c143ed6b40b302e8222aa30d6387a7e4142f71cfada67c2c82a20419608ec71",
+      "event_id": "8c143ed6b40b302e"
+    },
+    {
+      "name": "statistical-missing",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "statistical",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": "fictional-baseline"
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|statistical||2026-09-24T17:32:26.234426Z|1|cfg-test|fictional-baseline",
+      "sha256": "8c143ed6b40b302e8222aa30d6387a7e4142f71cfada67c2c82a20419608ec71",
+      "event_id": "8c143ed6b40b302e"
+    },
+    {
+      "name": "utf8",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "zon-väst",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|rule|zon-väst|2026-09-24T17:32:26.234426Z|1|cfg-test|",
+      "sha256": "af4e8a99204243873a2ed1ec9cd03d55474494c8c808fddc673492f60051ae0b",
+      "event_id": "af4e8a9920424387"
+    },
+    {
+      "name": "timestamp-six-decimals",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.000000Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|rule|whole_frame|2026-09-24T17:32:26.000000Z|1|cfg-test|",
+      "sha256": "e84c1a8e605b42b4dbfd4126a9228bed7be77043b8ebfb5b3bc69c4cad840ba8",
+      "event_id": "e84c1a8e605b42b4"
+    },
+    {
+      "name": "changed-camera_id",
+      "input": {
+        "camera_id": 2,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "canonical_string": "micro_event|2|00000000-0000-4000-8000-000000000001|wrong_direction|rule|whole_frame|2026-09-24T17:32:26.234426Z|1|cfg-test|",
+      "sha256": "8f640d1a877343c1f23dc7977d9b19c734f3a086b1335f852f2caaf175302be0",
+      "event_id": "8f640d1a877343c1"
+    },
+    {
+      "name": "changed-object_track_id",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000002",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000002|wrong_direction|rule|whole_frame|2026-09-24T17:32:26.234426Z|1|cfg-test|",
+      "sha256": "b1f303dfb3cc40809c244a6a7d9620757f3741d0e8527b6829538231c97f849c",
+      "event_id": "b1f303dfb3cc4080"
+    },
+    {
+      "name": "changed-event_type",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "stopped",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|stopped|rule|whole_frame|2026-09-24T17:32:26.234426Z|1|cfg-test|",
+      "sha256": "26bd53e2f8ab0ea9616f94090330292d89b8fe9d3e39caf876441ab7d88d0548",
+      "event_id": "26bd53e2f8ab0ea9"
+    },
+    {
+      "name": "changed-zone_id",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "another-zone",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|rule|another-zone|2026-09-24T17:32:26.234426Z|1|cfg-test|",
+      "sha256": "e0e44e810be642a9a192b4d789dd45c5fab9c1a7f7c266e9831a330461175d4b",
+      "event_id": "e0e44e810be642a9"
+    },
+    {
+      "name": "changed-event_time",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234427Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|rule|whole_frame|2026-09-24T17:32:26.234427Z|1|cfg-test|",
+      "sha256": "72cd5076f7126b3b0f20bd5c2f85bd7f3e2ca998a273f4701cb4634a5ccd05b3",
+      "event_id": "72cd5076f7126b3b"
+    },
+    {
+      "name": "changed-schema_version",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 2,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|rule|whole_frame|2026-09-24T17:32:26.234426Z|2|cfg-test|",
+      "sha256": "fa0beebe34cc13db261c83ff069ddbab376320484bd4e87a854e3d54eea4a788",
+      "event_id": "fa0beebe34cc13db"
+    },
+    {
+      "name": "changed-config_version",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "another-config",
+        "baseline_id": null
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|rule|whole_frame|2026-09-24T17:32:26.234426Z|1|another-config|",
+      "sha256": "01031f476f2b5910416dd86ac5caf7f7dface6d2a6c745faf9211964435ed47a",
+      "event_id": "01031f476f2b5910"
+    },
+    {
+      "name": "statistical-baseline-change",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "statistical",
+        "zone_id": null,
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": "rebuilt-fictional-baseline"
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|statistical||2026-09-24T17:32:26.234426Z|1|cfg-test|rebuilt-fictional-baseline",
+      "sha256": "e9e33a6b877dbe0c7e52c59fceae4fb7098836e972aa523252211061c05e34c6",
+      "event_id": "e9e33a6b877dbe0c"
+    },
+    {
+      "name": "statistical-empty-zone",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "statistical",
+        "zone_id": "",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": "fictional-baseline"
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|statistical||2026-09-24T17:32:26.234426Z|1|cfg-test|fictional-baseline",
+      "sha256": "8c143ed6b40b302e8222aa30d6387a7e4142f71cfada67c2c82a20419608ec71",
+      "event_id": "8c143ed6b40b302e"
+    },
+    {
+      "name": "rule-missing-baseline",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test"
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|rule|whole_frame|2026-09-24T17:32:26.234426Z|1|cfg-test|",
+      "sha256": "b607358925b76618fd5a02f2885c9d3a9f5a9aff178253c7da18acf126d75cc3",
+      "event_id": "b607358925b76618"
+    },
+    {
+      "name": "rule-empty-baseline",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": ""
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000001|wrong_direction|rule|whole_frame|2026-09-24T17:32:26.234426Z|1|cfg-test|",
+      "sha256": "b607358925b76618fd5a02f2885c9d3a9f5a9aff178253c7da18acf126d75cc3",
+      "event_id": "b607358925b76618"
+    },
+    {
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000101",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "event_time": "2026-10-06T09:00:01.000000Z",
+        "schema_version": 1,
+        "config_version": "ct2-forward"
+      },
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000000101|wrong_direction|rule||2026-10-06T09:00:01.000000Z|1|ct2-forward|",
+      "event_id": "82146021c2c50b4d",
+      "name": "grid-missing-optionals"
+    }
+  ],
+  "approval": "https://gitlab.liu.se/tddc88-2026/company1/-/work_items/158#note_660175",
+  "two_track_vectors": {
+    "status": "proposed by the CT1 tester for #593; the architect approves them in #593's merge request (data model 01, section 9.3)",
+    "vectors": [
+      {
+        "name": "two-track-a-b",
+        "input": {
+          "camera_id": 1,
+          "object_track_id": "00000000-0000-4000-8000-00000000000a",
+          "event_type": "tailgating",
+          "detector": "rule",
+          "zone_id": null,
+          "event_time": "2026-11-10T09:15:02.600000Z",
+          "schema_version": 1,
+          "config_version": "cfg-test",
+          "baseline_id": null,
+          "related_track_id": "00000000-0000-4000-8000-00000000000b"
+        },
+        "canonical_string": "micro_event|1|00000000-0000-4000-8000-00000000000a|tailgating|rule||2026-11-10T09:15:02.600000Z|1|cfg-test||00000000-0000-4000-8000-00000000000b",
+        "sha256": "c1612ee05961b8e0f3a0ef5c2c535a868b5eef2298b4352cbb9175d308ab192e",
+        "event_id": "c1612ee05961b8e0"
+      },
+      {
+        "name": "two-track-a-c",
+        "input": {
+          "camera_id": 1,
+          "object_track_id": "00000000-0000-4000-8000-00000000000a",
+          "event_type": "tailgating",
+          "detector": "rule",
+          "zone_id": null,
+          "event_time": "2026-11-10T09:15:02.600000Z",
+          "schema_version": 1,
+          "config_version": "cfg-test",
+          "baseline_id": null,
+          "related_track_id": "00000000-0000-4000-8000-00000000000c"
+        },
+        "canonical_string": "micro_event|1|00000000-0000-4000-8000-00000000000a|tailgating|rule||2026-11-10T09:15:02.600000Z|1|cfg-test||00000000-0000-4000-8000-00000000000c",
+        "sha256": "d70984f171a9681b12472d45997ebdf36ceca07fa9228a792f27b52209e1f977",
+        "event_id": "d70984f171a9681b"
+      }
+    ]
+  }
+}

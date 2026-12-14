@@ -1,0 +1,61 @@
+{
+  "camera_id": 1,
+  "hour": 10,
+  "timezone": "Europe/Stockholm",
+  "scatter": {
+    "settings": {"enabled": true, "n_min_scatter": 3, "n_min_baseline": 10, "scatter_percentile": 0.5, "sensitivity_level": "custom"},
+    "buckets": [
+      {"date": "2026-12-01", "hour": 10, "counts": {"2": {"0": 7}, "3": {"0": 2, "3": 6}, "5": {"5": 2}}},
+      {"date": "2026-12-01", "hour": 11, "counts": {"3": {"0": 10}}}
+    ],
+    "speed_buckets": [
+      {"date": "2026-12-01", "hour": 10, "counts": {"2": {"0": 7}, "3": {"0": 2, "1.2": 6}, "5": {"2.4": 2}}},
+      {"date": "2026-12-01", "hour": 11, "counts": {"3": {"0": 10}}}
+    ],
+    "boundary_size": 3,
+    "boundary_speed": 1.2,
+    "excluded_member_minimum": 5,
+    "rank_cases": [0.2, 0.5, 0.8, 0.9, 0.98],
+    "invalid_minimums": ["", "1", "101", "3.5", "nan", "true"]
+  },
+  "overcrowding": {
+    "hours": [[10, [[0, 2], [2, 27], [5, 1]]], [11, [[0, 30]]]],
+    "boundary": 2
+  },
+  "obstruction": {
+    "settings": {"enabled": true, "n_min_baseline": 10, "a_min": 2, "lower_percentile": 10},
+    "hours": {"10": [[0, 1], [2, 19]], "11": [[0, 10]], "12": [[2, 9]]},
+    "boundary_expected": 2,
+    "input_readiness": "Available"
+  },
+  "invalid_hours": [null, "-1", "24", "1.5", "nan", "abc"],
+  "other_camera": 2,
+  "unknown_camera": 9999,
+  "empty_hour": 13,
+  "zero_hour": 11,
+  "insufficient_obstruction_hour": 12,
+  "corrupt_copy": "{",
+  "corrupt_scatter_counts": [],
+  "unhealthy_input": "Data unavailable",
+  "obstruction_window_scenarios": ["learn", "invalid"],
+  "other_camera_hours": [[10, [[7, 30]]]],
+  "legacy_scatter_state": {
+    "cameras": [],
+    "reported": [],
+    "baselines": [{
+      "camera_id": 1,
+      "baseline_id": "fictional-pre-1231-scatter",
+      "timezone": "Europe/Stockholm",
+      "learning_window_days": 7,
+      "definition": {"r_origin": 0.1, "t_window": 2, "a_min": 0.2},
+      "buckets": [{"date": "2026-12-01", "hour": 10, "counts": {"3": {"0": 2, "3": 6}}}]
+    }]
+  },
+  "post_upgrade_candidate": {
+    "camera_id": 1,
+    "moment": "2026-12-01T10:01:00+01:00",
+    "size": 3,
+    "value": 0,
+    "speed_value": 0
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "apart": [
+    {
+      "at": 7,
+      "moment": 4,
+      "origin": [0.5, 0.5],
+      "track_ids": ["A", "B"],
+      "size": 2,
+      "value": 2,
+      "accelerating_track_ids": ["A", "B"],
+      "speeds": {
+        "A": {"before": 0.0, "after": 1.706666666667, "after_duration": 3.0},
+        "B": {"before": 0.0, "after": 1.706666666667, "after_duration": 3.0}
+      }
+    }
+  ],
+  "late_frame": [
+    {"at": 7.2, "moment": 4, "track_ids": ["A", "B"], "size": 2, "value": 2}
+  ],
+  "short": [],
+  "exact": [
+    {"at": 6, "moment": 3, "track_ids": ["A", "B"], "size": 2, "value": 2}
+  ],
+  "steady": [
+    {
+      "at": 6.5,
+      "moment": 3.5,
+      "origin": [0.5, 0.5],
+      "track_ids": ["A", "B"],
+      "size": 2,
+      "value": 0,
+      "accelerating_track_ids": [],
+      "speeds": {
+        "A": {"before": 0.711111111111, "after": 0.711111111111, "after_duration": 3.0},
+        "B": {"before": 0.711111111111, "after": 0.711111111111, "after_duration": 3.0}
+      }
+    }
+  ],
+  "held": [
+    {
+      "at": 7,
+      "moment": 4,
+      "track_ids": ["A", "B"],
+      "value": 2,
+      "accelerating_track_ids": ["A", "B"],
+      "speeds": {"B": {"before": 0.0, "after": 1.706666666667, "after_duration": 3.0}}
+    }
+  ],
+  "gap_5_0": [
+    {
+      "at": 9,
+      "moment": 6,
+      "track_ids": ["A", "B"],
+      "value": 1,
+      "accelerating_track_ids": ["A"],
+      "speeds": {"B": {"before": 0.512, "after": 1.706666666667, "after_duration": 3.0}}
+    }
+  ],
+  "gap_5_1": [
+    {
+      "at": 9,
+      "moment": 6,
+      "track_ids": ["A", "B"],
+      "value": 2,
+      "accelerating_track_ids": ["A", "B"],
+      "speeds": {"B": {"before": 0.0, "after": 1.706666666667, "after_duration": 3.0}}
+    }
+  ],
+  "ended_0_3": [
+    {
+      "at": 7,
+      "moment": 4,
+      "track_ids": ["A", "B"],
+      "value": 1,
+      "accelerating_track_ids": ["A"],
+      "speeds": {"B": {"after_duration": 0.3}}
+    }
+  ],
+  "ended_0_5": [
+    {
+      "at": 7,
+      "moment": 4,
+      "track_ids": ["A", "B"],
+      "value": 2,
+      "accelerating_track_ids": ["A", "B"],
+      "speeds": {"B": {"before": 0.0, "after": 1.706666666667, "after_duration": 0.5}}
+    }
+  ],
+  "split_0_3": [
+    {
+      "at": 7,
+      "moment": 4,
+      "track_ids": ["A", "B"],
+      "size": 2,
+      "value": 1,
+      "accelerating_track_ids": ["A"],
+      "speeds": {"B": {"after_duration": 0.3}}
+    }
+  ],
+  "split_1_0": [
+    {
+      "at": 7,
+      "moment": 4,
+      "track_ids": ["A", "B"],
+      "size": 2,
+      "value": 2,
+      "accelerating_track_ids": ["A", "B"],
+      "speeds": {"B": {"before": 0.0, "after": 1.706666666667, "after_duration": 1.0}}
+    }
+  ],
+  "crossing": [
+    {
+      "at": 7,
+      "moment": 4,
+      "track_ids": ["A", "B"],
+      "value": 1,
+      "accelerating_track_ids": ["A"],
+      "speeds": {"B": {"before": 0.189629629625, "after": 0.284444444444, "after_duration": 3.0}}
+    }
+  ],
+  "view_ends": [
+    {
+      "at": 7,
+      "moment": 4,
+      "track_ids": ["A", "B"],
+      "value": 2,
+      "accelerating_track_ids": ["A", "B"],
+      "speeds": {
+        "A": {"after": 1.706666666667, "after_duration": 3.0},
+        "B": {"before": 0.0, "after": 1.706666666667, "after_duration": 1.5}
+      }
+    }
+  ],
+  "latched": [
+    {
+      "at": 7,
+      "moment": 4,
+      "origin": [0.5, 0.5],
+      "track_ids": ["A", "B"],
+      "size": 2,
+      "value": 2,
+      "accelerating_track_ids": ["A", "B"]
+    }
+  ],
+  "late_latch": [],
+  "long_idle": [],
+  "long_group": [
+    {"at": 123, "moment": 120, "track_ids": ["A", "B"], "value": 2}
+  ],
+  "frame_gap": [],
+  "rejected": []
+}

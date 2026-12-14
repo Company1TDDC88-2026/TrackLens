@@ -1,0 +1,68 @@
+{
+  "frame": {
+    "camera_id": 9,
+    "object_track_id": "00000000-0000-4000-8000-000000000002",
+    "related_track_id": null,
+    "event_type": "gathering",
+    "detector": "statistical",
+    "class_type": "Human",
+    "zone_id": null,
+    "event_time": "2026-11-17T10:00:03.123456Z",
+    "schema_version": 1,
+    "config_version": "fictional-gathering-v1",
+    "bounding_box": {
+      "left": 0.25,
+      "top": 0.25,
+      "right": 0.75,
+      "bottom": 0.75
+    },
+    "attributes": {
+      "track_ids": [
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-00000000000a"
+      ]
+    },
+    "anomaly": {
+      "feature_name": "group_size",
+      "value": 3,
+      "percentile_rank": 0.98,
+      "threshold": 0.95,
+      "baseline_id": "fictional-frame-baseline",
+      "n": 50
+    }
+  },
+  "track": {
+    "camera_id": 9,
+    "object_track_id": "00000000-0000-4001-8000-000000000002",
+    "related_track_id": null,
+    "event_type": "gathering",
+    "detector": "statistical",
+    "class_type": "Human",
+    "zone_id": null,
+    "event_time": "2026-11-17T10:00:03.123456Z",
+    "schema_version": 1,
+    "config_version": "fictional-gathering-v1",
+    "bounding_box": {
+      "left": 0.25,
+      "top": 0.25,
+      "right": 0.75,
+      "bottom": 0.75
+    },
+    "attributes": {
+      "track_ids": [
+        "00000000-0000-4001-8000-000000000002",
+        "00000000-0000-4001-8000-000000000003",
+        "00000000-0000-4001-8000-00000000000a"
+      ]
+    },
+    "anomaly": {
+      "feature_name": "group_size",
+      "value": 3,
+      "percentile_rank": 0.98,
+      "threshold": 0.95,
+      "baseline_id": "fictional-track-baseline",
+      "n": 50
+    }
+  }
+}

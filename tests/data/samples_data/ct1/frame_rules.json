@@ -1,0 +1,257 @@
+{
+  "description": "Synthetic frame sequences for the frame-based Forbidden zone and manual Long dwell of #640 (test issue: Test: #640). Times are seconds after origin. A step is a frame ({t, d} or {from, to, step, d}; camera 1 and file 0 unless given), a run of the runtime, a save of a rule, or the pruning of a frame file. A detection is a box name (class Human) or {box, class}. Expected events: tests/data/expected_results/ct1/frame_rules.json.",
+  "origin": "2026-11-12T09:00:00.000000Z",
+  "max_gap_seconds": 1.0,
+  "tracks": {
+    "p": "6b0f0c4e-6400-4000-8000-000000000001",
+    "q": "6b0f0c4e-6400-4000-8000-000000000002"
+  },
+  "boxes": {
+    "out": {"left": 0.05, "top": 0.05, "right": 0.2, "bottom": 0.2},
+    "out_b": {"left": 0.0625, "top": 0.0625, "right": 0.1875, "bottom": 0.25},
+    "in": {"left": 0.55, "top": 0.3, "right": 0.7, "bottom": 0.45},
+    "in_b": {"left": 0.52, "top": 0.27, "right": 0.72, "bottom": 0.47},
+    "edge": {"left": 0.375, "top": 0.125, "right": 0.625, "bottom": 0.375},
+    "left_of_edge": {"left": 0.375, "top": 0.3125, "right": 0.5625, "bottom": 0.4375},
+    "corner": {"left": 1.0, "top": 1.0, "right": 1.0, "bottom": 1.0}
+  },
+  "rules": {
+    "fz": {"type": "forbidden_zone", "values": {"grid_resolution": {"rows": 4, "columns": 4}, "forbidden_cells": [{"row": 1, "column": 2}]}},
+    "fz_corner": {"type": "forbidden_zone", "values": {"grid_resolution": {"rows": 4, "columns": 4}, "forbidden_cells": [{"row": 3, "column": 3}]}},
+    "fz_other": {"type": "forbidden_zone", "values": {"grid_resolution": {"rows": 4, "columns": 4}, "forbidden_cells": [{"row": 3, "column": 0}]}},
+    "fz_empty": {"type": "forbidden_zone", "values": {"grid_resolution": {"rows": 4, "columns": 4}, "forbidden_cells": []}},
+    "ld": {"type": "long_dwell", "values": {"max_seconds": 3}},
+    "ld_4": {"type": "long_dwell", "values": {"max_seconds": 4}},
+    "ld_5": {"type": "long_dwell", "values": {"max_seconds": 5}}
+  },
+  "existing_lines": {
+    "forbidden_zone": "{\"event_id\": \"0000000000000640\", \"camera_id\": 1, \"event_type\": \"forbidden_zone\", \"note\": \"published before this run\"}",
+    "long_dwell": "{\"event_id\": \"0000000000000641\", \"camera_id\": 1, \"event_type\": \"long_dwell\", \"note\": \"published before this run\"}"
+  },
+  "sequences": {
+    "fz_enters_later": {
+      "configs": {"1": ["fz"]},
+      "steps": [
+        {"t": 0, "d": {"p": "out"}},
+        {"t": 0.5, "d": {"p": "out"}},
+        {"t": 1.0, "d": {"p": "in"}},
+        {"t": 1.5, "d": {"p": "in_b"}},
+        {"t": 2.0, "d": {"p": "out"}},
+        {"t": 2.5, "d": {"p": "in"}}
+      ]
+    },
+    "fz_starts_inside": {
+      "configs": {"1": ["fz"]},
+      "steps": [
+        {"t": 0, "d": {"p": "in"}},
+        {"t": 0.5, "d": {"p": "in_b"}}
+      ]
+    },
+    "fz_outside_only": {
+      "configs": {"1": ["fz"]},
+      "steps": [{"from": 0, "to": 2.0, "d": {"p": "out"}}]
+    },
+    "fz_centre_on_cell_edge": {
+      "configs": {"1": ["fz"]},
+      "steps": [
+        {"t": 0, "d": {"p": "out"}},
+        {"t": 0.5, "d": {"p": "edge"}}
+      ]
+    },
+    "fz_centre_in_neighbour_cell": {
+      "configs": {"1": ["fz"]},
+      "steps": [{"from": 0, "to": 1.0, "d": {"p": "left_of_edge"}}]
+    },
+    "fz_centre_on_last_row_and_column": {
+      "configs": {"1": ["fz_corner"]},
+      "steps": [
+        {"t": 0, "d": {"p": "out"}},
+        {"t": 0.5, "d": {"p": "corner"}}
+      ]
+    },
+    "fz_two_tracks": {
+      "configs": {"1": ["fz"]},
+      "steps": [
+        {"t": 0, "d": {"p": "in", "q": "out"}},
+        {"t": 0.5, "d": {"p": "in_b", "q": "in"}}
+      ]
+    },
+    "fz_before_human": {
+      "configs": {"1": ["fz"]},
+      "steps": [
+        {"t": 0, "d": {"p": {"box": "in", "class": "Car"}}},
+        {"t": 0.5, "d": {"p": {"box": "in", "class": null}}},
+        {"t": 1.0, "d": {"p": "out"}},
+        {"t": 1.5, "d": {"p": {"box": "in", "class": null}}}
+      ]
+    },
+    "ld_before_human": {
+      "configs": {"1": ["ld"]},
+      "steps": [
+        {"from": 0, "to": 0.5, "d": {"p": {"box": "out", "class": "Car"}}},
+        {"t": 1.0, "d": {"p": "out"}},
+        {"from": 1.5, "to": 5.0, "d": {"p": {"box": "out", "class": null}}}
+      ]
+    },
+    "fz_human_again_after_cleared_state": {
+      "configs": {"1": ["fz"]},
+      "steps": [
+        {"t": 0, "d": {"p": "out"}},
+        {"t": 0.5, "d": {"p": "out"}},
+        {"t": 0.25, "d": {"p": {"box": "in", "class": null}}},
+        {"t": 0.75, "d": {"p": {"box": "in", "class": null}}},
+        {"t": 1.25, "d": {"p": "in"}}
+      ]
+    },
+    "ld_exactly_the_limit": {
+      "configs": {"1": ["ld"]},
+      "steps": [{"from": 0, "to": 3.0, "d": {"p": "out"}}]
+    },
+    "ld_past_the_limit": {
+      "configs": {"1": ["ld"]},
+      "steps": [
+        {"from": 0, "to": 3.0, "d": {"p": "out"}},
+        {"t": 3.5, "d": {"p": "out_b"}},
+        {"from": 4.0, "to": 5.0, "d": {"p": "out"}}
+      ]
+    },
+    "ld_uneven_frames": {
+      "configs": {"1": ["ld"]},
+      "steps": [
+        {"t": 0, "d": {"p": "out"}},
+        {"t": 0.9, "d": {"p": "out"}},
+        {"t": 1.8, "d": {"p": "out"}},
+        {"t": 2.7, "d": {"p": "out"}},
+        {"t": 3.6, "d": {"p": "out_b"}},
+        {"t": 4.5, "d": {"p": "out"}}
+      ]
+    },
+    "ld_gap_longer_than_max_gap": {
+      "configs": {"1": ["ld"]},
+      "steps": [
+        {"from": 0, "to": 1.5, "d": {"p": "out"}},
+        {"from": 2.0, "to": 2.5, "d": {}},
+        {"from": 3.0, "to": 7.0, "d": {"p": "out"}}
+      ]
+    },
+    "ld_gap_equal_to_max_gap": {
+      "configs": {"1": ["ld"]},
+      "steps": [
+        {"from": 0, "to": 1.5, "d": {"p": "out"}},
+        {"t": 2.0, "d": {}},
+        {"from": 2.5, "to": 4.0, "d": {"p": "out"}}
+      ]
+    },
+    "ld_frame_time_steps_back": {
+      "configs": {"1": ["ld"]},
+      "steps": [
+        {"from": 0, "to": 2.0, "d": {"p": "out"}},
+        {"from": 1.0, "to": 5.0, "d": {"p": "out"}}
+      ]
+    },
+    "ld_missing_frames": {
+      "configs": {"1": ["ld"]},
+      "steps": [
+        {"from": 0, "to": 1.5, "d": {"p": "out"}},
+        {"run": true},
+        {"prune": 0},
+        {"from": 2.0, "to": 6.0, "file": 1, "d": {"p": "out"}}
+      ]
+    },
+    "ld_new_version": {
+      "configs": {"1": ["ld"]},
+      "steps": [
+        {"from": 0, "to": 1.5, "d": {"p": "out"}},
+        {"run": true},
+        {"save": {"1": ["ld_4"]}},
+        {"from": 2.0, "to": 7.0, "d": {"p": "out"}}
+      ]
+    },
+    "no_saved_rule": {
+      "configs": {},
+      "steps": [{"from": 0, "to": 4.5, "d": {"p": "in"}}]
+    },
+    "fz_without_cells": {
+      "configs": {"1": ["fz_empty"]},
+      "steps": [{"from": 0, "to": 1.0, "d": {"p": "in"}}]
+    },
+    "fz_saved_change_applies_to_next_frames": {
+      "configs": {"1": ["fz_other"]},
+      "steps": [
+        {"from": 0, "to": 1.0, "d": {"p": "in"}},
+        {"run": true},
+        {"save": {"1": ["fz"]}},
+        {"from": 1.5, "to": 2.0, "d": {"p": "in"}}
+      ]
+    },
+    "ld_limit_per_camera": {
+      "configs": {"1": ["ld"], "2": ["ld_5"]},
+      "steps": [
+        {"from": 0, "to": 6.0, "d": {"p": "out"}},
+        {"from": 0, "to": 6.0, "camera": 2, "d": {"p": "out"}}
+      ]
+    },
+    "ld_step_back_on_other_camera": {
+      "configs": {"1": ["ld"], "2": ["ld"]},
+      "steps": [
+        {"from": 0, "to": 4.0, "d": {"p": "out"}},
+        {"from": 0, "to": 2.0, "camera": 2, "d": {"p": "out"}},
+        {"from": 0.5, "to": 4.5, "camera": 2, "d": {"p": "out"}}
+      ]
+    },
+    "restart_after_events": {
+      "configs": {"1": ["fz", "ld"]},
+      "steps": [
+        {"from": 0, "to": 3.5, "d": {"p": "in"}},
+        {"run": true},
+        {"run": true},
+        {"from": 4.0, "to": 5.0, "d": {"p": "in"}}
+      ]
+    },
+    "restart_mid_dwell": {
+      "configs": {"1": ["ld"]},
+      "steps": [
+        {"from": 0, "to": 2.0, "d": {"p": "out"}},
+        {"run": true},
+        {"from": 2.5, "to": 4.5, "d": {"p": "out"}}
+      ]
+    },
+    "restart_keeps_the_human_track": {
+      "configs": {"1": ["fz"]},
+      "steps": [
+        {"from": 0, "to": 1.0, "d": {"p": "out"}},
+        {"run": true},
+        {"t": 1.5, "d": {"p": {"box": "in", "class": null}}}
+      ]
+    },
+    "fz_cleared_state_gives_no_second_event": {
+      "configs": {"1": ["fz"]},
+      "steps": [
+        {"t": 0, "d": {"p": "in"}},
+        {"t": 0.5, "d": {"p": "out"}},
+        {"t": 0.25, "d": {"p": "in"}},
+        {"t": 0.75, "d": {"p": "in_b"}}
+      ]
+    },
+    "both_rules_on_one_track": {
+      "configs": {"1": ["fz", "ld"]},
+      "steps": [{"from": 0, "to": 4.0, "d": {"p": "in"}}]
+    },
+    "both_rules_after_a_long_dwell_save": {
+      "configs": {"1": ["fz", "ld"]},
+      "steps": [
+        {"from": 0, "to": 1.0, "d": {"p": "in"}},
+        {"run": true},
+        {"save": {"1": ["ld_4"]}},
+        {"from": 1.5, "to": 6.5, "d": {"p": "in"}}
+      ]
+    },
+    "cameras_with_and_without_image": {
+      "configs": {"1": ["fz", "ld"], "3": ["fz", "ld"]},
+      "steps": [
+        {"from": 0, "to": 4.0, "d": {"p": "in"}},
+        {"from": 0, "to": 4.0, "camera": 3, "d": {"p": "in"}}
+      ]
+    }
+  }
+}

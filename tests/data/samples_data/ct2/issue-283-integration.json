@@ -1,0 +1,284 @@
+{
+  "initial_configurations": {
+    "1": {
+      "wrong_direction": {
+        "grid_resolution": {
+          "rows": 3,
+          "columns": 4
+        },
+        "source_cells": [
+          {
+            "row": 1,
+            "column": 0
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 1,
+            "column": 3
+          }
+        ]
+      },
+      "forbidden_zone": {
+        "grid_resolution": {
+          "rows": 2,
+          "columns": 4
+        },
+        "forbidden_cells": [
+          {
+            "row": 1,
+            "column": 3
+          }
+        ]
+      },
+      "long_dwell": {
+        "max_seconds": 10
+      }
+    },
+    "2": {
+      "wrong_direction": {
+        "grid_resolution": {
+          "rows": 2,
+          "columns": 2
+        },
+        "source_cells": [
+          {
+            "row": 0,
+            "column": 1
+          }
+        ],
+        "destination_cells": [
+          {
+            "row": 0,
+            "column": 0
+          }
+        ]
+      },
+      "forbidden_zone": {
+        "grid_resolution": {
+          "rows": 4,
+          "columns": 4
+        },
+        "forbidden_cells": [
+          {
+            "row": 0,
+            "column": 0
+          },
+          {
+            "row": 0,
+            "column": 1
+          }
+        ]
+      },
+      "long_dwell": {
+        "max_seconds": 20
+      }
+    }
+  },
+  "records": [
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "0000000000002830",
+      "camera_id": 1,
+      "published_at": "2026-10-14T09:10:15.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional-adr16.jsonl:1",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000002830",
+        "class_type": "Human",
+        "start_time": "2026-10-14T09:10:00.000000Z",
+        "end_time": "2026-10-14T09:10:15.000000Z",
+        "duration_s": 15.0,
+        "path": [
+          {
+            "t": "2026-10-14T09:10:00.000000Z",
+            "box": {
+              "left": 0.05,
+              "top": 0.5499999999999999,
+              "right": 0.15000000000000002,
+              "bottom": 0.65
+            }
+          },
+          {
+            "t": "2026-10-14T09:10:15.000000Z",
+            "box": {
+              "left": 0.85,
+              "top": 0.5499999999999999,
+              "right": 0.9500000000000001,
+              "bottom": 0.65
+            }
+          }
+        ]
+      }
+    },
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "0000000000002831",
+      "camera_id": 1,
+      "published_at": "2026-10-14T09:20:15.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional-adr16.jsonl:1",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000002831",
+        "class_type": "Human",
+        "start_time": "2026-10-14T09:20:00.000000Z",
+        "end_time": "2026-10-14T09:20:15.000000Z",
+        "duration_s": 15.0,
+        "path": [
+          {
+            "t": "2026-10-14T09:20:00.000000Z",
+            "box": {
+              "left": 0.05,
+              "top": 0.5499999999999999,
+              "right": 0.15000000000000002,
+              "bottom": 0.65
+            }
+          },
+          {
+            "t": "2026-10-14T09:20:15.000000Z",
+            "box": {
+              "left": 0.85,
+              "top": 0.5499999999999999,
+              "right": 0.9500000000000001,
+              "bottom": 0.65
+            }
+          }
+        ]
+      }
+    },
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "0000000000002832",
+      "camera_id": 1,
+      "published_at": "2026-10-14T09:00:15.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional-adr16.jsonl:1",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000002832",
+        "class_type": "Human",
+        "start_time": "2026-10-14T09:00:00.000000Z",
+        "end_time": "2026-10-14T09:00:15.000000Z",
+        "duration_s": 15.0,
+        "path": [
+          {
+            "t": "2026-10-14T09:00:00.000000Z",
+            "box": {
+              "left": 0.05,
+              "top": 0.5499999999999999,
+              "right": 0.15000000000000002,
+              "bottom": 0.65
+            }
+          },
+          {
+            "t": "2026-10-14T09:00:15.000000Z",
+            "box": {
+              "left": 0.85,
+              "top": 0.5499999999999999,
+              "right": 0.9500000000000001,
+              "bottom": 0.65
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "receipt_order": [
+    "first new record",
+    "unsaved edit",
+    "second new record uses old saved configuration",
+    "save new configuration",
+    "third new record uses new saved configuration despite older camera timestamp"
+  ],
+  "classes": [
+    "Human",
+    "Car",
+    "Animal"
+  ],
+  "states": {
+    "grid": [
+      "non-empty",
+      "saved-empty",
+      "deleted"
+    ],
+    "long_dwell": [
+      "saved-valid",
+      "deleted"
+    ]
+  },
+  "collaborators": {
+    "wrong_direction": "detect_configured_wrong_way(record, configuration)",
+    "forbidden_zone": "detect_configured_forbidden_zone(record, configuration)",
+    "long_dwell": "detect_configured_long_dwell(record, configuration)"
+  },
+  "initial_versions": {
+    "1": {
+      "wrong_direction": "8322acc333213cf6",
+      "forbidden_zone": "b3ad6b0df976982e",
+      "long_dwell": "e73391e03cd7514b"
+    },
+    "2": {
+      "wrong_direction": "5e70b62fc90bf70b",
+      "forbidden_zone": "505325f99a53dcf3",
+      "long_dwell": "ead3978982defcdc"
+    }
+  },
+  "receipt_wrong_way": {
+    "initial": {
+      "grid_resolution": {
+        "rows": 3,
+        "columns": 4
+      },
+      "source_cells": [
+        {
+          "row": 1,
+          "column": 0
+        }
+      ],
+      "destination_cells": [
+        {
+          "row": 1,
+          "column": 3
+        }
+      ]
+    },
+    "unsaved": {
+      "grid_resolution": {
+        "rows": 3,
+        "columns": 4
+      },
+      "source_cells": [
+        {
+          "row": 1,
+          "column": 3
+        }
+      ],
+      "destination_cells": [
+        {
+          "row": 1,
+          "column": 0
+        }
+      ]
+    },
+    "saved": {
+      "grid_resolution": {
+        "rows": 3,
+        "columns": 4
+      },
+      "source_cells": [
+        {
+          "row": 1,
+          "column": 3
+        }
+      ],
+      "destination_cells": [
+        {
+          "row": 1,
+          "column": 0
+        }
+      ]
+    }
+  }
+}

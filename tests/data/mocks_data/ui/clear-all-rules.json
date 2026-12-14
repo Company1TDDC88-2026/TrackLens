@@ -1,0 +1,40 @@
+{
+  "_comment": "Clear all rules on Admin (#671, FR-108). types are the rule types the button deletes, with the names the dialog must show. man_down_defaults is what GET /cameras/{id}/rules/man_down answers once nothing is saved: config/defaults/man_down.json without max_gap_seconds, saved false. failure is a fictional failed DELETE whose detail the status must show. The saved rules come from admin-rules.json, tailgating-zone.json and man-down.json.",
+  "camera_id": 1,
+  "types": {
+    "wrong_direction": "Wrong way",
+    "forbidden_zone": "Forbidden zone",
+    "long_dwell": "Long dwell",
+    "tailgating": "Tailgating",
+    "man_down": "Man down",
+    "high_speed": "High speed",
+    "vehicle_exit_entry": "Vehicle exit and entry",
+    "overcrowding": "Overcrowding",
+    "bag_handover": "Bag handover",
+    "sudden_scatter": "Sudden scatter",
+    "camera_obstruction": "Camera obstruction",
+    "dead_zone": "Dead Zone",
+    "blocked_view": "Blocked camera view"
+  },
+  "man_down_defaults": {
+    "version": null,
+    "camera_id": 1,
+    "enabled": false,
+    "upright_ratio_threshold": 1.5,
+    "lying_ratio_threshold": 0.8,
+    "upright_confirmation_duration": 2,
+    "lying_confirmation_duration": 5,
+    "saved": false
+  },
+  "man_down_fields": {
+    "lying_confirmation_duration": "Lying confirmation duration",
+    "upright_ratio_threshold": "Upright ratio threshold",
+    "lying_ratio_threshold": "Lying ratio threshold",
+    "upright_confirmation_duration": "Upright confirmation duration"
+  },
+  "failure": {
+    "type": "long_dwell",
+    "status": 500,
+    "body": { "detail": "Fictional rule store unavailable" }
+  }
+}

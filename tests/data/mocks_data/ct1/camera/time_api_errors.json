@@ -1,0 +1,4 @@
+{
+  "unauthorized": {"status": 401, "body": ""},
+  "unavailable": {"status": 503, "body": "Service Unavailable"}
+}

@@ -1,0 +1,104 @@
+{
+  "_comment": "Synthetic frames for the Dead Zone gap tests of #1079 (FR-292, test issue #1087). All ids are fictional (R3, #467); the tracks and boxes are those of sequences.json (#1076) and the settings those of readiness.json (#1077). Times are UTC; Europe/Stockholm is UTC+1 in November, so local hour 3 is 02:00Z to 03:00Z. A case is a list of parts whose steps are combined into one frame_time-ordered run on camera 1. A step is a stream ({stream: {from, until, every}}: one empty frame every 'every' seconds from 'from' up to, not including, 'until'), daily ({daily: {from, until, every, days}}: that stream on each of 'days' consecutive dates), a frame ({at, detections: [[track, class_type]], ended, rejected}) that replaces the stream's frame at the same time, written with rejected_box when rejected is true so the normaliser rejects it, or a gap ({gap: {after, until}}) that removes every frame strictly between the two times. A base_<k> stream starts on an interval boundary of 2026-11-16 with the camera's first frame, so without a gap local hour 3 closes with k healthy intervals (min_coverage 0.9 needs 324 of 360); it ends with the 03:00:00Z frame of local hour 4, which completes the date-hour, and next_date adds frames on 2026-11-17 as readiness.json's seventh_date does. seven_dates covers local hour 3 fully on 2026-11-15 to 2026-11-21 (each date's first interval follows a gap since the previous date, 359 healthy intervals, still observed), so a Human on 2026-11-22 has a ready baseline with share 0/7.",
+  "rejected_box": {"left": 1.25, "top": 0.5, "right": 0.375, "bottom": 0.875},
+  "now": "2026-11-17T02:20:00+00:00",
+  "parts": {
+    "base_324": [
+      {"stream": {"from": "2026-11-16T02:06:00Z", "until": "2026-11-16T03:00:02Z", "every": 2}}
+    ],
+    "base_325": [
+      {"stream": {"from": "2026-11-16T02:05:50Z", "until": "2026-11-16T03:00:02Z", "every": 2}}
+    ],
+    "base_326": [
+      {"stream": {"from": "2026-11-16T02:05:40Z", "until": "2026-11-16T03:00:02Z", "every": 2}}
+    ],
+    "base_327": [
+      {"stream": {"from": "2026-11-16T02:05:30Z", "until": "2026-11-16T03:00:02Z", "every": 2}}
+    ],
+    "next_date": [
+      {"stream": {"from": "2026-11-17T02:10:00Z", "until": "2026-11-17T02:10:12Z", "every": 2}}
+    ],
+    "no_sample": [
+      {"gap": {"after": "2026-11-16T02:30:18Z", "until": "2026-11-16T02:30:32Z"}}
+    ],
+    "boundary": [
+      {"gap": {"after": "2026-11-16T02:30:08Z", "until": "2026-11-16T02:30:14Z"}}
+    ],
+    "example": [
+      {"stream": {"from": "2026-11-16T02:30:00Z", "until": "2026-11-16T02:30:40Z", "every": 0.1}},
+      {"gap": {"after": "2026-11-16T02:30:18Z", "until": "2026-11-16T02:30:26Z"}}
+    ],
+    "rejected": [
+      {"at": "2026-11-16T02:30:20Z", "detections": [["p1", "Human"]], "rejected": true},
+      {"at": "2026-11-16T02:30:22Z", "detections": [["p1", "Human"]], "rejected": true},
+      {"at": "2026-11-16T02:30:24Z", "detections": [["p1", "Human"]], "rejected": true}
+    ],
+    "gap_5_0": [
+      {"at": "2026-11-16T02:30:17Z"},
+      {"gap": {"after": "2026-11-16T02:30:12Z", "until": "2026-11-16T02:30:17Z"}}
+    ],
+    "gap_5_1": [
+      {"at": "2026-11-16T02:30:17.100000Z"},
+      {"gap": {"after": "2026-11-16T02:30:12Z", "until": "2026-11-16T02:30:17.100000Z"}}
+    ],
+    "flag_then_gap": [
+      {"stream": {"from": "2026-11-16T02:50:00Z", "until": "2026-11-16T03:00:02Z", "every": 2}},
+      {"at": "2026-11-16T02:52:00Z", "detections": [["p1", "Human"]], "ended": ["p1"]},
+      {"gap": {"after": "2026-11-16T02:52:00Z", "until": "2026-11-16T02:54:00Z"}}
+    ],
+    "seven_dates": [
+      {"daily": {"from": "2026-11-15T02:00:00Z", "until": "2026-11-15T03:00:02Z", "every": 2, "days": 7}}
+    ],
+    "visit_over_gap": [
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:31:00Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", "Human"]]},
+      {"gap": {"after": "2026-11-22T02:30:08Z", "until": "2026-11-22T02:30:20Z"}},
+      {"at": "2026-11-22T02:30:20Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:22Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:24Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:26Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:28Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:30Z", "detections": [["p1", "Human"], ["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:32Z", "detections": [["p1", "Human"], ["p2", "Human"]], "ended": ["p1", "p2"]}
+    ],
+    "no_rearm": [
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:30:42Z", "every": 2}},
+      {"at": "2026-11-22T02:30:00Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:02Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:04Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:06Z", "detections": [["p1", "Human"]]},
+      {"at": "2026-11-22T02:30:08Z", "detections": [["p1", "Human"]], "ended": ["p1"]},
+      {"gap": {"after": "2026-11-22T02:30:08Z", "until": "2026-11-22T02:30:20Z"}},
+      {"at": "2026-11-22T02:30:30Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:32Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:34Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:36Z", "detections": [["p2", "Human"]]},
+      {"at": "2026-11-22T02:30:38Z", "detections": [["p2", "Human"]], "ended": ["p2"]}
+    ],
+    "sighting_after_gap": [
+      {"stream": {"from": "2026-11-22T02:00:00Z", "until": "2026-11-22T02:29:50Z", "every": 2}},
+      {"at": "2026-11-22T02:30:10Z", "detections": [["p1", "Human"]]}
+    ]
+  },
+  "cases": {
+    "no_sample_327": ["base_327", "no_sample", "next_date"],
+    "no_sample_326": ["base_326", "no_sample", "next_date"],
+    "boundary_326": ["base_326", "boundary", "next_date"],
+    "boundary_325": ["base_325", "boundary", "next_date"],
+    "example_326": ["base_326", "example", "next_date"],
+    "example_325": ["base_325", "example", "next_date"],
+    "rejected_326": ["base_326", "rejected", "next_date"],
+    "rejected_325": ["base_325", "rejected", "next_date"],
+    "gap_5_0_324": ["base_324", "gap_5_0", "next_date"],
+    "gap_5_1_324": ["base_324", "gap_5_1", "next_date"],
+    "gap_5_1_325": ["base_325", "gap_5_1", "next_date"],
+    "flag_then_gap": ["flag_then_gap", "next_date"],
+    "visit_over_gap": ["seven_dates", "visit_over_gap"],
+    "no_rearm": ["seven_dates", "no_rearm"],
+    "sighting_after_gap": ["seven_dates", "sighting_after_gap"]
+  }
+}

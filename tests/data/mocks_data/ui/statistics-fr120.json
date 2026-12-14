@@ -1,0 +1,150 @@
+{
+  "camera_id": 1,
+  "get": {
+    "camera_id": 1,
+    "saved": true,
+    "file_version": "fr120-file-20261108",
+    "config_versions": {
+      "direction": "fr120-direction-old",
+      "dwell": "fr120-dwell-old"
+    },
+    "direction_sensitivity_level": "rare",
+    "dwell_sensitivity_level": "custom",
+    "statistics": {
+      "timezone": "Europe/Stockholm",
+      "k": 8,
+      "alpha": 0.03,
+      "d_min": 0.12,
+      "n_min": 60,
+      "direction_enabled": true,
+      "dwell_enabled": true,
+      "dwell_percentile": 0.96,
+      "dwell_neighbour_hours": 2,
+      "learning_enabled": false,
+      "learning_window_days": 7,
+      "learning_update_minutes": 60
+    },
+    "levels": [
+      {
+        "level": "rare",
+        "label": "API rarity label",
+        "rate": "about 1 in 40 fictional tracks",
+        "alpha": 0.03,
+        "dwell_percentile": 0.97
+      }
+    ],
+    "parameters": {
+      "timezone": {
+        "label": "API time zone label",
+        "help": "The camera timezone returned by the configuration service.",
+        "editable": false
+      },
+      "k": {
+        "label": "API neighbour count label",
+        "help": "The fixed number of neighbours used by the detector.",
+        "editable": false
+      },
+      "alpha": {
+        "label": "API direction threshold label",
+        "help": "Controls how unusual a direction must be before it is flagged.",
+        "default": 0.03,
+        "min": 0.002,
+        "max_exclusive": 1,
+        "editable": true
+      },
+      "d_min": {
+        "label": "API minimum distance label",
+        "help": "The minimum distance used by the statistical detector.",
+        "default": 0.12,
+        "min": 0.02,
+        "max": 0.6,
+        "editable": true
+      },
+      "n_min": {
+        "label": "API minimum sample label",
+        "help": "The minimum number of samples needed for a baseline.",
+        "default": 60,
+        "min": 15,
+        "max": 900,
+        "integer": true,
+        "editable": true
+      },
+      "dwell_percentile": {
+        "label": "API dwell percentile label",
+        "help": "The percentile used to identify unusually long dwell times.",
+        "default": 0.97,
+        "min_exclusive": 0,
+        "max": 0.998,
+        "editable": true
+      },
+      "dwell_neighbour_hours": {
+        "label": "API dwell history label",
+        "help": "The number of neighbouring hours used for the dwell baseline.",
+        "default": 2,
+        "min": 0,
+        "max": 4,
+        "integer": true,
+        "editable": true
+      },
+      "direction_enabled": {
+        "label": "API direction enabled label",
+        "help": "Whether statistical direction detection is enabled.",
+        "default": true,
+        "editable": true
+      },
+      "dwell_enabled": {
+        "label": "API dwell enabled label",
+        "help": "Whether statistical dwell detection is enabled.",
+        "default": true,
+        "editable": true
+      },
+      "learning_enabled": {
+        "label": "API adaptive learning label",
+        "help": "Enable adaptive learning to follow changing conditions, at the trade-off of less stable baselines while learning.",
+        "default": false,
+        "editable": true
+      },
+      "learning_window_days": {
+        "label": "API learning window label",
+        "help": "Number of days included in the adaptive learning window.",
+        "default": 7,
+        "min": 1,
+        "max": 28,
+        "integer": true,
+        "editable": true
+      },
+      "learning_update_minutes": {
+        "label": "API learning update label",
+        "help": "Minutes between adaptive learning updates.",
+        "default": 60,
+        "min": 1,
+        "max": 1440,
+        "integer": true,
+        "editable": true
+      }
+    }
+  },
+  "saved_put": {
+    "saved": true,
+    "file_version": "fr120-file-20261109",
+    "config_versions": {
+      "direction": "fr120-direction-new",
+      "dwell": "fr120-dwell-new"
+    },
+    "warnings": [],
+    "statistics": {
+      "timezone": "Europe/Stockholm",
+      "k": 8,
+      "alpha": 0.03,
+      "d_min": 0.12,
+      "n_min": 60,
+      "direction_enabled": true,
+      "dwell_enabled": true,
+      "dwell_percentile": 0.96,
+      "dwell_neighbour_hours": 2,
+      "learning_enabled": true,
+      "learning_window_days": 5,
+      "learning_update_minutes": 30
+    }
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "target_issue": 282,
+  "test_issue": 307,
+  "baseline": "8dbd05dd8792d1ff795845bd2b81f85cb4c45584",
+  "source_plan": "Original CT2 test plan amended by user-selected ADR 0016 and latest contract-first TDD clarification, 2026-10-15",
+  "scenario_schema": "Executable contract-first TDD cases; first observed red stage is recorded separately from later behaviour assertions",
+  "contract": {
+    "reference": "https://gitlab.liu.se/tddc88-2026/company1/-/blob/16ed9b11c809c4fe141cdf672b077aeeff13429c/docs/decisions/0016-rule-configurations-per-camera-and-type.md",
+    "source_sha": "16ed9b11c809c4fe141cdf672b077aeeff13429c",
+    "formal_document_status": "Accepted",
+    "test_scope_authorization": "User explicitly directed all packages to follow ADR 0016 on 2026-10-14; this does not change the formal ADR status or requirements files.",
+    "store": {
+      "save": "save(camera_id, type, configuration)",
+      "get": "get(camera_id, type)",
+      "delete": "delete(camera_id, type)",
+      "types": [
+        "wrong_direction",
+        "forbidden_zone",
+        "long_dwell"
+      ],
+      "path": "<RULES_DIR>/<namespace>/<camera_id>/<type>.json",
+      "version_recipe": "first 16 lowercase hex SHA256 of UTF-8 json.dumps(other file fields, sort_keys=True), as ADR 0010",
+      "legacy": "not migrated; remove during authorized cutover and re-save via Admin"
+    },
+    "api": {
+      "routes": {
+        "PUT": "PUT /cameras/{camera_id}/rules/{type}",
+        "GET": "GET /cameras/{camera_id}/rules/{type}",
+        "DELETE": "DELETE /cameras/{camera_id}/rules/{type}"
+      },
+      "put_body": "configuration without camera_id/version",
+      "warnings": "list of strings in save response; empty except long_dwell max_seconds=600",
+      "invalid_status": 422,
+      "proposed_not_frozen_statuses": {
+        "missing_get": 404,
+        "delete_including_absent": 204,
+        "unknown_type": 404
+      },
+      "error_envelope": "CT1 freeze pending: detail or errors; no exact envelope/message asserted",
+      "successful_put_status": "not explicitly fixed in ADR; CT1 confirmation pending",
+      "unconfigured_camera_status": 404
+    },
+    "detectors": {
+      "wrong_direction": "detect_configured_wrong_way(record, configuration)",
+      "forbidden_zone": "detect_configured_forbidden_zone(record, configuration)",
+      "long_dwell": "detect_configured_long_dwell(record, configuration)"
+    },
+    "dispatcher": "evaluate_track(record, store)",
+    "events": {
+      "detector": "rule",
+      "anomaly": null,
+      "zone_id": null,
+      "timestamp": "YYYY-MM-DDThh:mm:ss.ffffffZ",
+      "snapshots": "<event_type>.rule.jsonl",
+      "long_dwell_attributes": [
+        "duration_s",
+        "limit_s"
+      ],
+      "forbidden_zone": "at most one event per track, first entry; attributes={} ",
+      "long_dwell_box": "last path position at or before start_time + max_seconds"
+    },
+    "history": "retain published lines after delete/disable/change; future receipts only; replay from cleared output uses current rules, not historical rules",
+    "camera_layout": "AD-19 on current main: one watcher, all configured cameras, shared snapshots containing every camera",
+    "tdd_scope_authorization": "User clarified that tests define the contracts and implementation follows, 2026-10-15. This supersedes the earlier execution prerequisite: a missing declared interface is intentional TDD contract red, not a test-delivery blocker."
+  },
+  "scenarios": [
+    {
+      "candidate_id": "42-51",
+      "original_candidate": "42-21",
+      "candidate_function": "test_42_51_every_violation_exposes_camera_track_and_type",
+      "requirements": "#282 / FR-113",
+      "status": "TDD test delivery ready for review; contract/behaviour red verified",
+      "contract_status": "User explicitly directed all packages to follow ADR 0016 on 2026-10-14; this does not change the formal ADR status or requirements files.",
+      "execution_status": "1 passed, 2 xfail",
+      "given": "Use issue-scoped fictional inputs and independent fixed expected data below. Real calls must reach the behaviour being checked.",
+      "action_and_observation": "All three events expose camera_id/object_track_id/event_type and detector=rule, anomaly=null, zone_id=null, schema_version, config_version per ADR section5.",
+      "blockers": [],
+      "test_file": "tests/python/level2/ct2/test_ct2_rule_events.py",
+      "observed_cases": [
+        {
+          "case": "test_42_51_every_violation_exposes_camera_track_and_type[wrong_direction]",
+          "outcome": "passed",
+          "stage": "passed",
+          "reason": null
+        },
+        {
+          "case": "test_42_51_every_violation_exposes_camera_track_and_type[forbidden_zone]",
+          "outcome": "xfail",
+          "stage": "behaviour",
+          "reason": "assert 0 == 1\n +  where 0 = len([])"
+        },
+        {
+          "case": "test_42_51_every_violation_exposes_camera_track_and_type[long_dwell]",
+          "outcome": "xfail",
+          "stage": "behaviour",
+          "reason": "assert 0 == 1\n +  where 0 = len([])"
+        }
+      ],
+      "implementation_gaps": [
+        "assert 0 == 1\n +  where 0 = len([])"
+      ],
+      "red_stage_counts": {
+        "passed": 1,
+        "behaviour": 2
+      }
+    },
+    {
+      "candidate_id": "42-52",
+      "original_candidate": "42-22",
+      "candidate_function": "test_42_52_manual_dwell_exposes_duration_and_applied_limit",
+      "requirements": "#282 / FR-113",
+      "status": "TDD test delivery ready for review; contract/behaviour red verified",
+      "contract_status": "User explicitly directed all packages to follow ADR 0016 on 2026-10-14; this does not change the formal ADR status or requirements files.",
+      "execution_status": "1 xfail",
+      "given": "Use issue-scoped fictional inputs and independent fixed expected data below. Real calls must reach the behaviour being checked.",
+      "action_and_observation": "Manual dwell attributes.duration_s is exact end-start, attributes.limit_s is applied max_seconds; use fixture 10.25/10 instead of rounded payload.duration_s.",
+      "blockers": [],
+      "test_file": "tests/python/level2/ct2/test_ct2_rule_events.py",
+      "observed_cases": [
+        {
+          "case": "test_42_52_manual_dwell_exposes_duration_and_applied_limit",
+          "outcome": "xfail",
+          "stage": "behaviour",
+          "reason": "assert 0 == 1\n +  where 0 = len([])"
+        }
+      ],
+      "implementation_gaps": [
+        "assert 0 == 1\n +  where 0 = len([])"
+      ],
+      "red_stage_counts": {
+        "behaviour": 1
+      }
+    },
+    {
+      "candidate_id": "42-53",
+      "original_candidate": "42-23",
+      "candidate_function": "test_42_53_one_track_can_publish_all_rule_violations",
+      "requirements": "#282 / FR-113",
+      "status": "TDD test delivery ready for review; contract/behaviour red verified",
+      "contract_status": "User explicitly directed all packages to follow ADR 0016 on 2026-10-14; this does not change the formal ADR status or requirements files.",
+      "execution_status": "1 xfail",
+      "given": "Use issue-scoped fictional inputs and independent fixed expected data below. Real calls must reach the behaviour being checked.",
+      "action_and_observation": "One completed track produces all three ADR rule event types without suppression in shared camera snapshots.",
+      "blockers": [],
+      "test_file": "tests/python/level2/ct2/test_ct2_rule_events.py",
+      "observed_cases": [
+        {
+          "case": "test_42_53_one_track_can_publish_all_rule_violations",
+          "outcome": "xfail",
+          "stage": "behaviour",
+          "reason": "AssertionError: assert ['wrong_direction'] == ['forbidden_z...ng_direction']\n  \n  At index 0 diff: 'wrong_direction' != 'forbidden_zone'\n  Right contains 2 more items, first extra item: 'long_dwell'\n  Use -v to get more diff"
+        }
+      ],
+      "implementation_gaps": [
+        "AssertionError: assert ['wrong_direction'] == ['forbidden_z...ng_direction']\n  \n  At index 0 diff: 'wrong_direction' != 'forbidden_zone'\n  Right contains 2 more items, first extra item: 'long_dwell'\n  Use -v to get more diff"
+      ],
+      "red_stage_counts": {
+        "behaviour": 1
+      }
+    },
+    {
+      "candidate_id": "42-54",
+      "original_candidate": "42-24",
+      "candidate_function": "test_42_54_changing_one_rule_preserves_other_event_identity",
+      "requirements": "#282 / FR-113, #277",
+      "status": "TDD test delivery ready for review; contract/behaviour red verified",
+      "contract_status": "User explicitly directed all packages to follow ADR 0016 on 2026-10-14; this does not change the formal ADR status or requirements files.",
+      "execution_status": "1 xfail",
+      "given": "Use issue-scoped fictional inputs and independent fixed expected data below. Real calls must reach the behaviour being checked.",
+      "action_and_observation": "Save a different rule type; unchanged rule file bytes/version and produced event_id stay identical using ADR0010 fingerprint recipe.",
+      "blockers": [],
+      "test_file": "tests/python/level2/ct2/test_ct2_rule_events.py",
+      "observed_cases": [
+        {
+          "case": "test_42_54_changing_one_rule_preserves_other_event_identity",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.ct2.test_ct2_rule_events.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type)"
+        }
+      ],
+      "implementation_gaps": [
+        "tests.python.level2.ct2.test_ct2_rule_events.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type)"
+      ],
+      "red_stage_counts": {
+        "contract": 1
+      }
+    },
+    {
+      "candidate_id": "42-75",
+      "original_candidate": "42-45",
+      "candidate_function": "test_42_75_published_rule_events_are_loadable",
+      "requirements": "#282 / FR-113, IF-006",
+      "status": "TDD test delivery ready for review; contract/behaviour red verified",
+      "contract_status": "User explicitly directed all packages to follow ADR 0016 on 2026-10-14; this does not change the formal ADR status or requirements files.",
+      "execution_status": "1 xfail",
+      "given": "Use issue-scoped fictional inputs and independent fixed expected data below. Real calls must reach the behaviour being checked.",
+      "action_and_observation": "Real loader accepts three ADR snapshot names and full event fields against isolated DB; no schema guessing.",
+      "blockers": [],
+      "test_file": "tests/python/level2/ct2/test_ct2_rule_events.py",
+      "observed_cases": [
+        {
+          "case": "test_42_75_published_rule_events_are_loadable",
+          "outcome": "xfail",
+          "stage": "contract",
+          "reason": "tests.python.level2.ct2.test_ct2_rule_events.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type)"
+        }
+      ],
+      "implementation_gaps": [
+        "tests.python.level2.ct2.test_ct2_rule_events.RuleContractNotImplemented: ADR 0016 requires save(camera_id, type, configuration), get(camera_id, type)"
+      ],
+      "red_stage_counts": {
+        "contract": 1
+      }
+    }
+  ],
+  "semantic_inputs": {
+    "initial_configurations": {
+      "1": {
+        "wrong_direction": {
+          "grid_resolution": {
+            "rows": 3,
+            "columns": 4
+          },
+          "source_cells": [
+            {
+              "row": 1,
+              "column": 0
+            }
+          ],
+          "destination_cells": [
+            {
+              "row": 1,
+              "column": 3
+            }
+          ]
+        },
+        "forbidden_zone": {
+          "grid_resolution": {
+            "rows": 2,
+            "columns": 4
+          },
+          "forbidden_cells": [
+            {
+              "row": 1,
+              "column": 3
+            }
+          ]
+        },
+        "long_dwell": {
+          "max_seconds": 10
+        }
+      },
+      "2": {
+        "wrong_direction": {
+          "grid_resolution": {
+            "rows": 2,
+            "columns": 2
+          },
+          "source_cells": [
+            {
+              "row": 0,
+              "column": 1
+            }
+          ],
+          "destination_cells": [
+            {
+              "row": 0,
+              "column": 0
+            }
+          ]
+        },
+        "forbidden_zone": {
+          "grid_resolution": {
+            "rows": 4,
+            "columns": 4
+          },
+          "forbidden_cells": [
+            {
+              "row": 0,
+              "column": 0
+            },
+            {
+              "row": 0,
+              "column": 1
+            }
+          ]
+        },
+        "long_dwell": {
+          "max_seconds": 20
+        }
+      }
+    },
+    "record": {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "d04afbbf2b29c165",
+      "camera_id": 1,
+      "published_at": "2026-10-14T09:00:10.250000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional-adr16.jsonl:1",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000002820",
+        "class_type": "Human",
+        "start_time": "2026-10-14T09:00:00.000000Z",
+        "end_time": "2026-10-14T09:00:10.250000Z",
+        "duration_s": 10.3,
+        "path": [
+          {
+            "t": "2026-10-14T09:00:00.000000Z",
+            "box": {
+              "left": 0.05,
+              "top": 0.5499999999999999,
+              "right": 0.15000000000000002,
+              "bottom": 0.65
+            }
+          },
+          {
+            "t": "2026-10-14T09:00:09.500000Z",
+            "box": {
+              "left": 0.45,
+              "top": 0.5499999999999999,
+              "right": 0.55,
+              "bottom": 0.65
+            }
+          },
+          {
+            "t": "2026-10-14T09:00:10.250000Z",
+            "box": {
+              "left": 0.85,
+              "top": 0.5499999999999999,
+              "right": 0.9500000000000001,
+              "bottom": 0.65
+            }
+          }
+        ]
+      }
+    }
+  },
+  "verification_base": "16ed9b11c809c4fe141cdf672b077aeeff13429c"
+}

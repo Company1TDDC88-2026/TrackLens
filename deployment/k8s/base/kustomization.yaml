@@ -1,0 +1,56 @@
+# What staging runs; the overlay adds the namespace and the host, and
+# scripts/deploy.sh the environment's name prefix and label. Deploy with
+# scripts/deploy.sh, see
+# docs/deployment/README.md#deployment-to-the-course-cluster-186.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Metadata only: StatefulSet selectors and claim templates are immutable, so
+# their labels are written by hand.
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: company1
+
+resources:
+  - app-statefulset.yaml
+  - postgres-statefulset.yaml
+  - services.yaml
+  - ingress.yaml
+  - network-policies.yaml
+
+# Hashed names: a changed value restarts the pods that use it.
+configMapGenerator:
+  - name: app-env
+    literals:
+      # Only the proxy in the same pod reaches the API (#332).
+      - API_HOST=127.0.0.1
+      - API_PORT=8000
+      - PYTHONUNBUFFERED=1
+      # No password in the URL: libpq reads PGPASSWORD from the postgres Secret.
+      # scripts/deploy.sh replaces the host with the prefixed Service name.
+      - DATABASE_URL=postgresql://tracklens@postgres:5432/tracklens
+      - CAMERA_CONFIG=/app/config/camera_1.json,/app/config/camera_2.json
+      - RAW_DIR=/data/raw
+      - RECORDS_DIR=/data/records
+      - DERIVED_DIR=/data/derived
+      - RULES_DIR=/data/rules
+      # Shared by the API and the statistical run (ADR 0014, ADR 0015).
+      - DETECTOR_CONFIG_DIR=/data/statistics
+      - BASELINE_DIR=/data/baselines
+      - CLIPS_DIR=/data/clips
+      - SNAPSHOT_DIR=/data/snapshots
+      - VIDEO_BUFFER_DIR=/video
+      - FRAMES_DIR=/frames
+      - STATUS_DIR=/data/status
+      - RECEIVER_PORT=8001
+  - name: postgres-env
+    literals:
+      # Used when the volume is first initialised; the app connects as this role.
+      - POSTGRES_USER=tracklens
+      - POSTGRES_DB=tracklens
+      # A subdirectory, so the volume's own lost+found is not in the data directory.
+      - PGDATA=/var/lib/postgresql/data/pgdata
+  # The password proxy's nginx config (#332), mounted at /etc/nginx/conf.d.
+  - name: proxy-nginx
+    files:
+      - proxy/default.conf

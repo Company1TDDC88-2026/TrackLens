@@ -1,0 +1,8 @@
+{
+  "enabled": {"default": false},
+  "upright_ratio_threshold": {"default": 1.5, "allowed": {"min_exclusive": 0}},
+  "lying_ratio_threshold": {"default": 0.8, "allowed": {"min_exclusive": 0}},
+  "upright_confirmation_duration": {"default": 2, "allowed": {"min_exclusive": 0}},
+  "lying_confirmation_duration": {"default": 5, "allowed": {"min_exclusive": 0}},
+  "max_gap_seconds": {"default": 2}
+}

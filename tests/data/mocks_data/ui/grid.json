@@ -1,0 +1,15 @@
+{
+  "camera_id": 1,
+  "image": {"width": 640, "height": 360, "filename": "fictional-camera.jpg"},
+  "initial_resolution": {"rows": 3, "columns": 4},
+  "resolutions": [
+    {"rows": 3, "columns": 4},
+    {"rows": 4, "columns": 3},
+    {"rows": 6, "columns": 8}
+  ],
+  "source_cells": [{"row": 0, "column": 1}, {"row": 2, "column": 3}],
+  "destination_cells": [{"row": 0, "column": 3}, {"row": 2, "column": 0}],
+  "replacement_cell": {"row": 1, "column": 2},
+  "untouched_cell": {"row": 1, "column": 0},
+  "narrow_viewport": {"width": 360, "height": 800}
+}

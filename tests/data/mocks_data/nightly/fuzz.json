@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "suite": "fuzz",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "measuredAt": "2026-11-05T02:20:00+00:00",
+  "metrics": [
+    {
+      "goal": "Reliability",
+      "name": "Crashes per 10k fuzz inputs",
+      "value": 0,
+      "unit": "",
+      "target": "0",
+      "met": "yes",
+      "requirement": "QA plan: Reliability"
+    }
+  ]
+}

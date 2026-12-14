@@ -1,0 +1,78 @@
+{
+  "completed_record": {
+    "record_type": "track_completed",
+    "schema_version": 1,
+    "source_topic": "com.axis.scene.object_track.v1",
+    "raw_ref": "fictional-baseline.jsonl:1",
+    "record_id": "8760710000000001",
+    "camera_id": 71,
+    "published_at": "2026-11-10T10:00:50.000000Z",
+    "payload": {
+      "track_id": "00000000-0000-4000-8000-000000000001",
+      "class_type": "Human",
+      "class_score": 0.81,
+      "classes": [
+        {
+          "type": "Human",
+          "score": 0.81
+        }
+      ],
+      "frame_track_ids": [],
+      "start_time": "2026-11-10T09:59:50.000000Z",
+      "end_time": "2026-11-10T10:00:30.000000Z",
+      "duration_s": 40,
+      "path": [
+        {
+          "t": "2026-11-10T09:59:50.000000Z",
+          "box": {
+            "left": 0.09375,
+            "right": 0.15625,
+            "top": 0.46875,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "t": "2026-11-10T10:00:10.000000Z",
+          "box": {
+            "left": 0.34375,
+            "right": 0.40625,
+            "top": 0.46875,
+            "bottom": 0.53125
+          }
+        },
+        {
+          "t": "2026-11-10T10:00:30.000000Z",
+          "box": {
+            "left": 0.34375,
+            "right": 0.40625,
+            "top": 0.46875,
+            "bottom": 0.53125
+          }
+        }
+      ]
+    }
+  },
+  "track_finalisation_s": 720,
+  "video_buffer_s": 600,
+  "best_image_before_s": 1.5,
+  "representative_best_box": {
+    "left": 0.1,
+    "top": 0.1,
+    "right": 0.9,
+    "bottom": 0.9
+  },
+  "media": {
+    "pending": {
+      "clip_path": null,
+      "image_path": null
+    },
+    "partial": {
+      "clip_path": "clips/fictional-partial.mp4",
+      "image_path": null
+    },
+    "unavailable": {
+      "clip_path": null,
+      "image_path": null
+    }
+  }
+}

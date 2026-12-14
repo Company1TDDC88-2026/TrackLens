@@ -1,0 +1,63 @@
+{
+  "_comment": "#1170 (test issue #1186, W-T 48-CT5-93 to 104), FR-208/FR-209: the recommended settings table of #1170, used until CT5 approves its own. The keys are the ones #1169's tests (test issue #1176) already give the detector. max_confirmation_seconds caps window_seconds × k_windows so that event_time − 5 s is still inside the 590 s video retention when the episode is confirmed (ADR 0020, decision 4). Change the values here if CT5 approves others.",
+  "settings_order": [
+    "enabled",
+    "window_seconds",
+    "k_windows",
+    "a_min",
+    "lower_percentile",
+    "n_min_baseline",
+    "timezone"
+  ],
+  "integer_settings": [
+    "window_seconds",
+    "k_windows",
+    "n_min_baseline"
+  ],
+  "settings": {
+    "enabled": {
+      "default": false
+    },
+    "window_seconds": {
+      "default": 60,
+      "allowed": {
+        "min": 10,
+        "max": 180
+      }
+    },
+    "k_windows": {
+      "default": 3,
+      "allowed": {
+        "min": 1,
+        "max": 10
+      }
+    },
+    "a_min": {
+      "default": 1,
+      "allowed": {
+        "min": 1,
+        "max": 100
+      }
+    },
+    "lower_percentile": {
+      "default": 10,
+      "allowed": {
+        "min": 5,
+        "max": 25
+      }
+    },
+    "n_min_baseline": {
+      "default": 30,
+      "allowed": {
+        "min": 10,
+        "max": 1000
+      }
+    },
+    "timezone": {
+      "default": "Europe/Stockholm"
+    }
+  },
+  "max_confirmation_seconds": 540,
+  "retention_seconds": 590,
+  "clip_lead_seconds": 5
+}

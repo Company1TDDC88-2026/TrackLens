@@ -1,0 +1,14 @@
+{
+  "description": "Fictional calibration states for the Admin tests of #1288 (test issue #1310, W-T 49-CT5-81 to 87). states are what GET /cameras/{id}/rules/blocked_view/calibration answers, with the camera's id. accepted is the answer to a POST, and failed the answer of a POST that fails.",
+  "button": "Capture new reference",
+  "calibrating": "Calibrating",
+  "insufficient": "Insufficient reference",
+  "states": {
+    "no_reference": { "state": "no_reference", "updated_at": null },
+    "calibrating": { "state": "calibrating", "updated_at": "2026-12-06T12:00:00+00:00" },
+    "insufficient_reference": { "state": "insufficient_reference", "updated_at": "2026-12-06T12:00:30+00:00" },
+    "ready": { "state": "ready", "updated_at": "2026-12-06T12:00:30+00:00" }
+  },
+  "accepted": { "status": 202, "body": { "id": "fictional-request" } },
+  "failed": { "status": 500, "body": { "error": "unavailable" } }
+}

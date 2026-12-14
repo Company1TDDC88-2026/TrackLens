@@ -1,0 +1,27 @@
+{
+  "_comment": "Expected outcomes for #902 (test issue #975). live_events are confirmed rule events per scenario of high_speed_versions.json as [camera, track, class, seconds after origin], hand-derived: from the camera's first frame after a version item, a class whose rule_enabled, speed_limit or t_speed changed loses its pending confirmations and last observations, so its next segment starts a new pending run; unchanged classes, other cameras and active episodes continue. compatible is the per-class compatibility of the utc baseline with a changed configuration.",
+  "live_events": {
+    "limit_change": [[9, "a", "Vehicle", 2.0], [7, "b", "Human", 3.0], [7, "a", "Vehicle", 4.0]],
+    "t_speed_change": [[7, "b", "Human", 3.0], [7, "a", "Vehicle", 4.0]],
+    "active_kept": [[7, "a", "Vehicle", 2.0], [7, "c", "Vehicle", 5.5]]
+  },
+  "published_before_change": {"active_kept": [[7, "a", "Vehicle", 2.0]], "limit_change": [[9, "a", "Vehicle", 2.0]]},
+  "compatible": {
+    "unchanged": {"Vehicle": true, "Human": true},
+    "vehicle_rule": {"Vehicle": true, "Human": true},
+    "human_rule": {"Vehicle": true, "Human": true},
+    "vehicle_statistical_off": {"Vehicle": true, "Human": true},
+    "vehicle_t_speed": {"Vehicle": false, "Human": true},
+    "human_t_speed": {"Vehicle": true, "Human": false},
+    "stockholm": {"Vehicle": false, "Human": false},
+    "metric_version": {"Vehicle": false, "Human": false},
+    "vehicle_percentile": {"Vehicle": true, "Human": true},
+    "human_percentile": {"Vehicle": true, "Human": true},
+    "both_percentiles": {"Vehicle": true, "Human": true},
+    "n_min_low": {"Vehicle": true, "Human": true},
+    "n_min_high": {"Vehicle": true, "Human": true},
+    "n_min_max": {"Vehicle": true, "Human": true},
+    "without_bus": {"Vehicle": false, "Human": true},
+    "reordered": {"Vehicle": true, "Human": true}
+  }
+}

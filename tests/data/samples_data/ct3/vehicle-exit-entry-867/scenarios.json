@@ -1,0 +1,285 @@
+{
+  "groups": {
+    "default_wait": [
+      "wait-default-299.999999",
+      "wait-default-300",
+      "wait-default-300.000001"
+    ],
+    "configured_wait": [
+      "wait-lowered-accept",
+      "wait-lowered-reject",
+      "wait-raised-accept",
+      "wait-maximum-equal",
+      "wait-maximum-expired"
+    ],
+    "outside_next_to": [
+      "outside-next-to-left",
+      "outside-next-to-right",
+      "outside-next-to-top",
+      "outside-next-to-bottom"
+    ],
+    "movement_default": [
+      "movement-default-below",
+      "movement-default-above"
+    ],
+    "movement_configured": [
+      "movement-configured-equal",
+      "movement-configured-above",
+      "movement-configured-lowered"
+    ]
+  },
+  "scenarios": {
+    "case-18-new-car-after-40-seconds": {
+      "description": "No car exists while the person approaches and ends. A new car starts 40 s later, first moves below 0.02, then beyond it. Preserve the last person time/box and new car ID.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:00:43.000000Z"
+    },
+    "timeout-ended-person": {
+      "description": "Absence longer than max_gap_seconds ends the person; subsequent moving car confirms entry at the last person observation, not timeout or car time.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:00:43.000000Z"
+    },
+    "wait-default-299.999999": {
+      "description": "First car observation 299.999999 s after the simultaneous final person observation/TrackEnded; at most 300 s is inclusive.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:05:02.999999Z"
+    },
+    "wait-default-300": {
+      "description": "First car observation 300 s after the simultaneous final person observation/TrackEnded; at most 300 s is inclusive.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:05:03.000000Z"
+    },
+    "wait-default-300.000001": {
+      "description": "First car observation 300.000001 s after the simultaneous final person observation/TrackEnded; at most 300 s is inclusive.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "positive_control": "case-18-new-car-after-40-seconds"
+    },
+    "wait-lowered-accept": {
+      "description": "Configured wait 30 s, vehicle starts after 20 s; distinguish configured value from hard-coded 300.",
+      "configuration_overrides": {
+        "second_entry_wait": 30
+      },
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:00:23.000000Z"
+    },
+    "wait-lowered-reject": {
+      "description": "Configured wait 30 s, vehicle starts after 40 s; distinguish configured value from hard-coded 300.",
+      "configuration_overrides": {
+        "second_entry_wait": 30
+      },
+      "frame_count": 12,
+      "positive_control": "wait-lowered-accept"
+    },
+    "wait-raised-accept": {
+      "description": "Configured wait 600 s, vehicle starts after 500 s; distinguish configured value from hard-coded 300.",
+      "configuration_overrides": {
+        "second_entry_wait": 600
+      },
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:08:23.000000Z"
+    },
+    "wait-maximum-equal": {
+      "description": "Configured wait 600 s, vehicle starts after 600 s; distinguish configured value from hard-coded 300.",
+      "configuration_overrides": {
+        "second_entry_wait": 600
+      },
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:10:03.000000Z"
+    },
+    "wait-maximum-expired": {
+      "description": "Configured wait 600 s, vehicle starts after 600.000001 s; distinguish configured value from hard-coded 300.",
+      "configuration_overrides": {
+        "second_entry_wait": 600
+      },
+      "frame_count": 12,
+      "positive_control": "wait-maximum-equal"
+    },
+    "movement-after-wait-expires": {
+      "description": "Vehicle starts inside the wait window, but crosses the movement limit afterward. Eligibility is determined by its first observation.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:05:02.500000Z"
+    },
+    "case-20-passing-car": {
+      "description": "A car first seen at the image edge later passes the ended person. Later proximity must not replace the first vehicle observation.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "positive_control": "case-18-new-car-after-40-seconds"
+    },
+    "outside-next-to-left": {
+      "description": "Person last centre lies just outside the vehicle first box expanded by half its width/height, even if a later moving box can overlap.",
+      "configuration_overrides": {
+        "next_to_margin": 0.5
+      },
+      "frame_count": 12,
+      "positive_control": "next-to-expanded-corner"
+    },
+    "outside-next-to-right": {
+      "description": "Person last centre lies just outside the vehicle first box expanded by half its width/height, even if a later moving box can overlap.",
+      "configuration_overrides": {
+        "next_to_margin": 0.5
+      },
+      "frame_count": 12,
+      "positive_control": "next-to-expanded-corner"
+    },
+    "outside-next-to-top": {
+      "description": "Person last centre lies just outside the vehicle first box expanded by half its width/height, even if a later moving box can overlap.",
+      "configuration_overrides": {
+        "next_to_margin": 0.5
+      },
+      "frame_count": 12,
+      "positive_control": "next-to-expanded-corner"
+    },
+    "outside-next-to-bottom": {
+      "description": "Person last centre lies just outside the vehicle first box expanded by half its width/height, even if a later moving box can overlap.",
+      "configuration_overrides": {
+        "next_to_margin": 0.5
+      },
+      "frame_count": 12,
+      "positive_control": "next-to-expanded-corner"
+    },
+    "next-to-expanded-corner": {
+      "description": "Person centre is outside the first car box but inside its expanded rectangular corner, not a radial distance test.",
+      "configuration_overrides": {
+        "next_to_margin": 0.5
+      },
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:00:43.000000Z"
+    },
+    "next-to-margin-raised-control": {
+      "description": "Configured margin expands first box enough to include the ended person.",
+      "configuration_overrides": {
+        "next_to_margin": 1
+      },
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:00:43.000000Z"
+    },
+    "next-to-margin-lowered-reject": {
+      "description": "Zero margin excludes the person beyond the first vehicle box; first observation is used.",
+      "configuration_overrides": {
+        "next_to_margin": 0
+      },
+      "frame_count": 12,
+      "positive_control": "next-to-expanded-corner"
+    },
+    "movement-default-below": {
+      "description": "Default displacement 0.019999 around 0.02 image width.",
+      "configuration_overrides": {
+        "second_entry_min_travel": 0
+      },
+      "frame_count": 12,
+      "positive_control": "movement-default-above"
+    },
+    "movement-default-above": {
+      "description": "Default displacement 0.020001 around 0.02 image width.",
+      "configuration_overrides": {
+        "second_entry_min_travel": 0
+      },
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:00:42.500000Z"
+    },
+    "movement-configured-equal": {
+      "description": "Exactly representable binary coordinates distinguish strict > from >= and configured from default threshold.",
+      "configuration_overrides": {
+        "stopped_movement_limit": 0.03125,
+        "second_entry_min_travel": 0
+      },
+      "frame_count": 12,
+      "positive_control": "movement-configured-above"
+    },
+    "movement-configured-above": {
+      "description": "Exactly representable binary coordinates distinguish strict > from >= and configured from default threshold.",
+      "configuration_overrides": {
+        "stopped_movement_limit": 0.03125,
+        "second_entry_min_travel": 0
+      },
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:00:42.500000Z"
+    },
+    "movement-configured-lowered": {
+      "description": "Exactly representable binary coordinates distinguish strict > from >= and configured from default threshold.",
+      "configuration_overrides": {
+        "stopped_movement_limit": 0.0078125,
+        "second_entry_min_travel": 0
+      },
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:00:42.500000Z"
+    },
+    "movement-small-steps": {
+      "description": "Each step is below the limit, but displacement from the first observation exceeds it.",
+      "configuration_overrides": {
+        "second_entry_min_travel": 0
+      },
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:00:43.000000Z"
+    },
+    "movement-jitter": {
+      "description": "Large consecutive/accumulated jitter never exceeds 0.02 from the first observation.",
+      "configuration_overrides": {
+        "second_entry_min_travel": 0
+      },
+      "frame_count": 13,
+      "positive_control": "movement-small-steps"
+    },
+    "redetected-moves-control": {
+      "description": "",
+      "configuration_overrides": {},
+      "frame_count": 16,
+      "no_events_before": "2026-11-18T12:00:43.000000Z"
+    },
+    "case-22-redetected-parked-car": {
+      "description": "Forgotten parked car reappears under a new UUID at the ended person but never moves; elapsed time alone cannot confirm an entry.",
+      "configuration_overrides": {},
+      "frame_count": 16,
+      "positive_control": "redetected-moves-control"
+    },
+    "case-21-first-entry-then-drive-off": {
+      "description": "Ordinary entry into an observed stopped car, then that car drives off; a later new moving car at the same ended person cannot create another entry.",
+      "configuration_overrides": {},
+      "frame_count": 14
+    },
+    "two-new-cars-one-person": {
+      "description": "Repeated end signals and another qualifying moving car still give only one entry for the person.",
+      "configuration_overrides": {},
+      "frame_count": 15,
+      "no_events_before": "2026-11-18T12:00:43.000000Z"
+    },
+    "different-cameras-no-match": {
+      "description": "Ended person on camera 1 cannot match moving vehicle on camera 2, even at the same coordinates.",
+      "configuration_overrides": {},
+      "frame_count": 24,
+      "positive_control": "case-18-new-car-after-40-seconds"
+    },
+    "person-still-alive": {
+      "description": "A continuously observed person track has not ended and cannot use the second entry path.",
+      "configuration_overrides": {},
+      "frame_count": 9,
+      "positive_control": "case-18-new-car-after-40-seconds"
+    },
+    "person-end-at-edge": {
+      "description": "The edge margin applies to the person end, even though the first car next-to area includes it.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "positive_control": "person-end-interior-control"
+    },
+    "person-end-interior-control": {
+      "description": "",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T12:00:43.000000Z"
+    },
+    "defaults-file-wait": {
+      "description": "A temporary validated defaults file with 30 s wait is loaded through configuration(), then rejects a 40 s candidate.",
+      "configuration_overrides": {
+        "second_entry_wait": 30
+      },
+      "frame_count": 12,
+      "positive_control": "wait-lowered-accept"
+    }
+  }
+}

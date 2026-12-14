@@ -1,0 +1,1897 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-11-21T02:25:00+00:00",
+  "pipeline": {
+    "id": "262021",
+    "url": "https://gitlab.liu.se/tddc88-2026/company1/-/pipelines/262021",
+    "commit": "210123456789abcdef0123456789abcdef012345"
+  },
+  "suites": [
+    {
+      "suite": "performance",
+      "state": "available",
+      "measuredAt": "2026-11-21T02:21:00+00:00"
+    },
+    {
+      "suite": "smoke",
+      "state": "available",
+      "measuredAt": "2026-11-21T02:01:00+00:00"
+    }
+  ],
+  "metrics": [
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Track updates supplied",
+      "unit": "",
+      "target": null,
+      "requirement": "NFR-004",
+      "group": "Processing capacity",
+      "wt": "46-460",
+      "what": null,
+      "why": null,
+      "value": 6000,
+      "met": null
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Track updates processed",
+      "unit": "",
+      "target": null,
+      "requirement": "NFR-004",
+      "group": "Processing capacity",
+      "wt": "46-460",
+      "what": null,
+      "why": null,
+      "value": 6000,
+      "met": null
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Track updates dropped",
+      "unit": "",
+      "target": "0 dropped",
+      "requirement": "NFR-004",
+      "group": "Processing capacity",
+      "wt": "46-460",
+      "what": "Track updates supplied by the ten-minute replay minus those the pipeline processed. NFR-004 needs zero.",
+      "why": null,
+      "value": 0,
+      "met": true
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Max input schedule lag",
+      "unit": "s",
+      "target": null,
+      "requirement": "NFR-004",
+      "group": "Processing capacity",
+      "wt": "46-460",
+      "what": "The largest delay between when a track update was scheduled and when the replay actually sent it. A high value means the test replay fell behind, not the system under test.",
+      "why": "It shows whether the night's load really arrived at the recorded rate. If the lag is high, the latency and capacity figures for that night are less trustworthy.",
+      "value": 0.231,
+      "met": null
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Replay duration",
+      "unit": "s",
+      "target": ">= 600 s",
+      "requirement": "NFR-004",
+      "group": "Processing capacity",
+      "wt": "46-460",
+      "what": "Wall-clock time of the replay. It must run the full 600 s at speed 1, otherwise the load was not sustained.",
+      "why": null,
+      "value": 601.78,
+      "met": true
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Notifications shown",
+      "unit": "of 30",
+      "target": "30",
+      "requirement": "NFR-004",
+      "group": "Processing capacity",
+      "wt": "46-461",
+      "what": null,
+      "why": null,
+      "value": 30,
+      "met": true
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Clips playable",
+      "unit": "of 30",
+      "target": "30",
+      "requirement": "NFR-004",
+      "group": "Processing capacity",
+      "wt": "46-461",
+      "what": null,
+      "why": null,
+      "value": 30,
+      "met": true
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Notification latency p50",
+      "unit": "s",
+      "target": "<= 1 s",
+      "requirement": "NFR-001",
+      "group": "Notification latency",
+      "wt": "47-1",
+      "what": "Half of the 30 events were at or below this latency. It shows the typical case and does not decide Met or Missed.",
+      "why": "If p50 rises over several nights, every event got slower, not just a few. That points to a code or configuration change, such as a longer polling interval, rather than a noisy CI runner.",
+      "value": 0.273,
+      "met": null
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Notification latency p95",
+      "unit": "s",
+      "target": "<= 1 s",
+      "requirement": "NFR-001",
+      "group": "Notification latency",
+      "wt": "47-1",
+      "what": "95 % of the 30 events were at or below this latency. With 30 events it is in practice the second-slowest event.",
+      "why": "If p95 climbs toward the target while max still passes, the slow cases are getting slower and max is likely to miss soon. If max misses but p95 stays low, it was probably a single slow event.",
+      "value": 0.576,
+      "met": null
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Notification latency max",
+      "unit": "s",
+      "target": "<= 1 s",
+      "requirement": "NFR-001",
+      "group": "Notification latency",
+      "wt": "47-1",
+      "what": "The slowest of the 30 events. NFR-001 requires every notification within 1 s, so this value decides Met or Missed.",
+      "why": null,
+      "value": 0.712,
+      "met": true
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Notifications measured",
+      "unit": "of 30",
+      "target": "30",
+      "requirement": "NFR-001",
+      "group": "Notification latency",
+      "wt": "47-1",
+      "what": "How many of the 30 expected events produced a notification at all. A missing event counts as infinitely slow, so p95 and max go empty.",
+      "why": null,
+      "value": 30,
+      "met": true
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Clip latency p50",
+      "unit": "s",
+      "target": "<= 2 s",
+      "requirement": "NFR-002",
+      "group": "Clip latency",
+      "wt": "47-2",
+      "what": "Half of the 30 events were at or below this latency. It shows the typical case and does not decide Met or Missed.",
+      "why": "If p50 rises over several nights, every event got slower, not just a few. That points to a code or configuration change, such as a longer polling interval, rather than a noisy CI runner.",
+      "value": 0.935,
+      "met": null
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Clip latency p95",
+      "unit": "s",
+      "target": "<= 2 s",
+      "requirement": "NFR-002",
+      "group": "Clip latency",
+      "wt": "47-2",
+      "what": "95 % of the 30 events were at or below this latency. With 30 events it is in practice the second-slowest event.",
+      "why": "If p95 climbs toward the target while max still passes, the slow cases are getting slower and max is likely to miss soon. If max misses but p95 stays low, it was probably a single slow event.",
+      "value": 1.46,
+      "met": null
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Clip latency max",
+      "unit": "s",
+      "target": "<= 2 s",
+      "requirement": "NFR-002",
+      "group": "Clip latency",
+      "wt": "47-2",
+      "what": "The slowest of the 30 events. NFR-002 requires every clip within 2 s, so this value decides Met or Missed.",
+      "why": null,
+      "value": 2.101,
+      "met": false
+    },
+    {
+      "suite": "performance",
+      "goal": "Performance",
+      "name": "Clips measured",
+      "unit": "of 30",
+      "target": "30",
+      "requirement": "NFR-002",
+      "group": "Clip latency",
+      "wt": "47-2",
+      "what": "How many of the 30 expected events produced a clip at all. A missing event counts as infinitely slow, so p95 and max go empty.",
+      "why": null,
+      "value": 30,
+      "met": true
+    },
+    {
+      "suite": "smoke",
+      "goal": "Pipeline",
+      "name": "Nightly pipeline ran",
+      "unit": "",
+      "target": "1",
+      "requirement": "Test plan: testing on main",
+      "group": null,
+      "wt": "45-43",
+      "what": null,
+      "why": null,
+      "value": 1,
+      "met": true
+    }
+  ],
+  "history": [
+    {
+      "measuredAt": "2026-11-06T02:25:00+00:00",
+      "pipeline": "262006",
+      "commit": "060123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.22,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 602.91,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.252,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.452,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.589,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 1.028,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.514,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.806,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-07T02:25:00+00:00",
+      "pipeline": "262007",
+      "commit": "070123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.078,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 601.15,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.315,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.571,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.707,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 0.943,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.476,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.599,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-08T02:25:00+00:00",
+      "pipeline": "262008",
+      "commit": "080123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.125,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 602.68,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.226,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.516,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.596,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 0.929,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.305,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.523,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-09T02:25:00+00:00",
+      "pipeline": "262009",
+      "commit": "090123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.144,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 601.36,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.237,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.483,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.556,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 0.959,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.322,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.589,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-10T02:25:00+00:00",
+      "pipeline": "262010",
+      "commit": "100123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": null,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": null,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": null,
+          "met": false
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": null,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": null,
+          "met": false
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": null,
+          "met": false
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": null,
+          "met": false
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": null,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": null,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": null,
+          "met": false
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": null,
+          "met": false
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": null,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": null,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": null,
+          "met": false
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": null,
+          "met": false
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-11T02:25:00+00:00",
+      "pipeline": "262011",
+      "commit": "110123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.08,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 602.12,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.235,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.504,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.612,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 1.026,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.518,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.695,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-12T02:25:00+00:00",
+      "pipeline": "262012",
+      "commit": "120123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.212,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 602.08,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.311,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.579,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.662,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 1.083,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.534,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.661,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-13T02:25:00+00:00",
+      "pipeline": "262013",
+      "commit": "130123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.11,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 602.38,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.242,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.537,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.634,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 1.089,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.573,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.682,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-14T02:25:00+00:00",
+      "pipeline": "262014",
+      "commit": "140123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 5997,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 3,
+          "met": false
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.164,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 601.18,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.3,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.613,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.735,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 0.961,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.396,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.615,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-15T02:25:00+00:00",
+      "pipeline": "262015",
+      "commit": "150123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.229,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 601.85,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.312,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.615,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.721,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 0.908,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.341,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 2.197,
+          "met": false
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-16T02:25:00+00:00",
+      "pipeline": "262016",
+      "commit": "160123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.143,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 601.49,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.231,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.468,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.58,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 1.046,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.631,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.76,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-17T02:25:00+00:00",
+      "pipeline": "262017",
+      "commit": "170123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.064,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 602.93,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.31,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.604,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.663,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 1.071,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.61,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.749,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-18T02:25:00+00:00",
+      "pipeline": "262018",
+      "commit": "180123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.097,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 602.39,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.255,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.507,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.569,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 1.031,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.624,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.783,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-19T02:25:00+00:00",
+      "pipeline": "262019",
+      "commit": "190123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.156,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 602.77,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.232,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.495,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.599,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 0.959,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.465,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.754,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-20T02:25:00+00:00",
+      "pipeline": "262020",
+      "commit": "200123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.213,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 602.94,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.306,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.553,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.694,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 0.958,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.48,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 1.737,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-21T02:25:00+00:00",
+      "pipeline": "262021",
+      "commit": "210123456789abcdef0123456789abcdef012345",
+      "metrics": [
+        {
+          "suite": "performance",
+          "name": "Track updates supplied",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates processed",
+          "value": 6000,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Track updates dropped",
+          "value": 0,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Max input schedule lag",
+          "value": 0.231,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Replay duration",
+          "value": 601.78,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications shown",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clips playable",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p50",
+          "value": 0.273,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency p95",
+          "value": 0.576,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Notification latency max",
+          "value": 0.712,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Notifications measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p50",
+          "value": 0.935,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency p95",
+          "value": 1.46,
+          "met": null
+        },
+        {
+          "suite": "performance",
+          "name": "Clip latency max",
+          "value": 2.101,
+          "met": false
+        },
+        {
+          "suite": "performance",
+          "name": "Clips measured",
+          "value": 30,
+          "met": true
+        },
+        {
+          "suite": "smoke",
+          "name": "Nightly pipeline ran",
+          "value": 1,
+          "met": true
+        }
+      ]
+    }
+  ]
+}

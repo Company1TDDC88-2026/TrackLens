@@ -1,0 +1,30 @@
+{
+  "minimum_size": 3,
+  "threshold": 0.95,
+  "minimum_samples": 10,
+  "timezone": "Europe/Stockholm",
+  "origin_hour": 11,
+  "other_hour": 12,
+  "baseline_id": "fictional-scatter-11",
+  "same_value": [3, 3, 3],
+  "mixed_values": [1, 2, 2, 5, 9],
+  "qualified_values": [2, 2, 2, 2, 2, 2, 2, 2, 2, 3],
+  "minimum_cases": [
+    {"id": "below-size", "value": 2, "values": [1, 1, 1, 1, 1, 1, 1, 1, 1, 2], "qualifies": false},
+    {"id": "equal-size-and-rank", "value": 3, "values": [2, 2, 2, 2, 2, 2, 2, 2, 2, 3], "qualifies": true},
+    {"id": "above-size", "value": 4, "values": [2, 2, 2, 2, 2, 2, 2, 2, 2, 4], "qualifies": true},
+    {"id": "below-rank", "value": 3, "values": [2, 2, 2, 2, 2, 2, 2, 2, 3, 3], "qualifies": false},
+    {"id": "above-rank", "value": 3, "values": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "qualifies": true}
+  ],
+  "duplicate_cases": [
+    {"id": "inside-both", "elapsed": 1.999999, "dx": 0.124999, "other_camera": false, "suppressed": true},
+    {"id": "far-in-time", "elapsed": 2.000001, "dx": 0.124999, "other_camera": false, "suppressed": false},
+    {"id": "far-in-space", "elapsed": 1.999999, "dx": 0.125001, "other_camera": false, "suppressed": false},
+    {"id": "other-camera", "elapsed": 1, "dx": 0, "other_camera": true, "suppressed": false}
+  ],
+  "representative": 2,
+  "accelerating": [10, 2, 3],
+  "unaccelerated": 1,
+  "bounding_box": {"left": 0.453125, "top": 0.484375, "right": 0.546875, "bottom": 0.546875},
+  "position_by_track": {"1": [0.875, 0.875], "2": [0.46875, 0.5], "3": [0.53125, 0.5], "10": [0.5, 0.53125]}
+}

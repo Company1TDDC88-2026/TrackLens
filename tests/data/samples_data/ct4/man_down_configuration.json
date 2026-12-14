@@ -1,0 +1,44 @@
+{
+  "_comment": "Fictional Man down configuration requests for #551 (test issue #602). Field names follow data model 01, section 5 (#547) and the #511 UI fixture; the values are test values, not defaults. Defaults are read from config/defaults/man_down.json. Invalid values are raw JSON literals, so non-finite numbers and wrong types can be sent.",
+  "settings": [
+    "enabled",
+    "upright_ratio_threshold",
+    "lying_ratio_threshold",
+    "upright_confirmation_duration",
+    "lying_confirmation_duration"
+  ],
+  "numeric": [
+    "upright_ratio_threshold",
+    "lying_ratio_threshold",
+    "upright_confirmation_duration",
+    "lying_confirmation_duration"
+  ],
+  "backend_only": ["max_gap_seconds"],
+  "valid": {
+    "enabled": true,
+    "upright_ratio_threshold": 2.1,
+    "lying_ratio_threshold": 0.6,
+    "upright_confirmation_duration": 3,
+    "lying_confirmation_duration": 8
+  },
+  "changed": {
+    "enabled": false,
+    "upright_ratio_threshold": 2.5,
+    "lying_ratio_threshold": 0.4,
+    "upright_confirmation_duration": 2.5,
+    "lying_confirmation_duration": 6
+  },
+  "invalid_literals": ["0", "-1", "-0.5", "1e999", "-1e999", "\"2\"", "true", "null"],
+  "threshold_orders": [
+    {"id": "equal", "upright_ratio_threshold": 1.0, "lying_ratio_threshold": 1.0},
+    {"id": "reversed", "upright_ratio_threshold": 0.6, "lying_ratio_threshold": 2.1}
+  ],
+  "saved_elsewhere": {
+    "camera_id": 1,
+    "enabled": true,
+    "upright_ratio_threshold": 2.1,
+    "lying_ratio_threshold": 0.6,
+    "upright_confirmation_duration": 3,
+    "lying_confirmation_duration": 8
+  }
+}

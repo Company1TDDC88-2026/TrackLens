@@ -1,0 +1,58 @@
+{
+  "provenance": "Accepted ADR 0016, source 16ed9b11c809c4fe141cdf672b077aeeff13429c; fixed expectations independent of production functions. Contract-first TDD under the user's direction.",
+  "expected": {
+    "event_types": [
+      "wrong_direction",
+      "forbidden_zone",
+      "long_dwell"
+    ],
+    "detector": "rule",
+    "camera_id": 1,
+    "object_track_id": "00000000-0000-4000-8000-000000002820",
+    "anomaly": null,
+    "zone_id": null,
+    "schema_version": 1,
+    "event_times": {
+      "wrong_direction": "2026-10-14T09:00:10.250000Z",
+      "forbidden_zone": "2026-10-14T09:00:10.250000Z",
+      "long_dwell": "2026-10-14T09:00:10.000000Z"
+    },
+    "long_dwell": {
+      "attributes": {
+        "duration_s": 10.25,
+        "limit_s": 10
+      },
+      "bounding_box": {
+        "left": 0.45,
+        "top": 0.5499999999999999,
+        "right": 0.55,
+        "bottom": 0.65
+      }
+    },
+    "forbidden_zone": {
+      "attributes": {},
+      "bounding_box": {
+        "left": 0.85,
+        "top": 0.5499999999999999,
+        "right": 0.9500000000000001,
+        "bottom": 0.65
+      }
+    },
+    "unchanged_rule_identity": "same config_version/event_id after another type changes",
+    "loader": "real loader accepts all three <type>.rule.jsonl files; attributes unchanged; no suppressed rule types"
+  },
+  "event_id_vectors": {
+    "wrong_direction": {
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000002820|wrong_direction|rule||2026-10-14T09:00:10.250000Z|1|8322acc333213cf6|",
+      "event_id": "4ef891063531d164"
+    },
+    "forbidden_zone": {
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000002820|forbidden_zone|rule||2026-10-14T09:00:10.250000Z|1|b3ad6b0df976982e|",
+      "event_id": "57f069de6216e427"
+    },
+    "long_dwell": {
+      "canonical_string": "micro_event|1|00000000-0000-4000-8000-000000002820|long_dwell|rule||2026-10-14T09:00:10.000000Z|1|e73391e03cd7514b|",
+      "event_id": "a2ddaadabbb9364c"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "gathering_percentile": 0.9,
+    "percentile_rank": 0.9,
+    "group_size_threshold": 5,
+    "qualifies": true
+  },
+  {
+    "gathering_percentile": 0.95,
+    "percentile_rank": 0.9,
+    "group_size_threshold": 6,
+    "qualifies": false
+  }
+]

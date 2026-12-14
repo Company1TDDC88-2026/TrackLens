@@ -1,0 +1,48 @@
+{
+  "classes": ["Vehicle", "Human"],
+  "class_settings": ["rule_enabled", "speed_limit", "t_speed", "statistical_enabled", "percentile"],
+  "camera_settings": ["n_min", "timezone"],
+  "boolean_settings": ["rule_enabled", "statistical_enabled"],
+  "integer_settings": ["n_min"],
+  "without_default": ["speed_limit"],
+  "settings": {
+    "rule_enabled": {
+      "default": false,
+      "label": "Rule detection",
+      "help": "Flag sustained speeding live, from frames, as soon as it's confirmed - no waiting for the track to end."
+    },
+    "speed_limit": {
+      "allowed": {"min_exclusive": 0},
+      "label": "High speed threshold",
+      "help": "Set the rule threshold for this camera and class in box heights per second: the distance an object moves divided by the height of its own bounding box, so the same real speed gives the same value near and far from the camera."
+    },
+    "t_speed": {
+      "default": 2,
+      "allowed": {"min": 0.5, "max": 10},
+      "label": "Confirmation time",
+      "help": "Confirmation time (T_speed) is the number of seconds the speed must stay above the limit without interruption. Both methods use this time for the class."
+    },
+    "statistical_enabled": {
+      "default": false,
+      "label": "Statistical detection",
+      "help": "Flag a completed track whose highest sustained speed is unusually high for this camera, class and hour, compared with its baseline."
+    },
+    "percentile": {
+      "default": 95,
+      "allowed": {"min": 90, "max": 99},
+      "label": "Statistical sensitivity",
+      "help": "A P95 setting uses the 95th percentile of this camera, class and hour's baseline as the speed threshold for completed tracks. It does not measure detection accuracy or guarantee a future alert rate."
+    },
+    "n_min": {
+      "default": 50,
+      "allowed": {"min": 10, "max": 1000},
+      "label": "Minimum baseline tracks",
+      "help": "Fewer completed tracks than this in a camera/class/hour group give no statistical events yet (shown as Insufficient baseline)."
+    },
+    "timezone": {
+      "default": "Europe/Stockholm",
+      "label": "Time zone",
+      "help": "Local time zone used to group completed tracks by hour of day for the statistical baseline."
+    }
+  }
+}

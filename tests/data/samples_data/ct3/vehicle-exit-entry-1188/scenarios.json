@@ -1,0 +1,16 @@
+{
+  "scenarios": {
+    "exit-latest-box": {
+      "description": "The car's box shifts within the stopped limit; the person appears next to it at 3.0 s, when the car has its second box, then walks away.",
+      "frame_count": 13
+    },
+    "entry-remembered-box": {
+      "description": "The car is last detected at 3.0 s; the person's last observation, next to it, is at 6.0 s and the track ends at 6.5 s.",
+      "frame_count": 13
+    },
+    "late-entry-first-box": {
+      "description": "The person's track ends at 3.0 s; 29 s later a new car starts next to its last box and pulls out (FR-288).",
+      "frame_count": 10
+    }
+  }
+}

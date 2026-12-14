@@ -1,0 +1,86 @@
+{
+  "_comment": "Fictional High speed configuration versions for #902 (test issue #975). Frame scenarios use the track format and speeds of high_speed_live.json (#918); a version item makes the named configuration the camera's saved one from time t, so it applies from the camera's next frame. Statistical changes are applied to high_speed_scoring.json's configuration (#929) and its utc training records; a change named in grouping replaces vehicle_classes in a copy of config/defaults/vehicle_exit_entry.json.",
+  "configurations": {
+    "base": {
+      "version": "hs-ver-base",
+      "Vehicle": {"rule_enabled": true, "speed_limit": 0.5, "t_speed": 2, "statistical_enabled": false, "percentile": 95},
+      "Human": {"rule_enabled": true, "speed_limit": 0.25, "t_speed": 3, "statistical_enabled": false, "percentile": 95},
+      "n_min": 50,
+      "timezone": "UTC",
+      "speed_unit": "box heights per second"
+    },
+    "vehicle_limit": {
+      "version": "hs-ver-vehicle-limit",
+      "Vehicle": {"rule_enabled": true, "speed_limit": 0.625, "t_speed": 2, "statistical_enabled": true, "percentile": 95},
+      "Human": {"rule_enabled": true, "speed_limit": 0.25, "t_speed": 3, "statistical_enabled": true, "percentile": 90},
+      "n_min": 50,
+      "timezone": "UTC",
+      "speed_unit": "box heights per second"
+    },
+    "vehicle_t_speed": {
+      "version": "hs-ver-vehicle-t-speed",
+      "Vehicle": {"rule_enabled": true, "speed_limit": 0.5, "t_speed": 3, "statistical_enabled": false, "percentile": 95},
+      "Human": {"rule_enabled": true, "speed_limit": 0.25, "t_speed": 3, "statistical_enabled": false, "percentile": 95},
+      "n_min": 50,
+      "timezone": "UTC",
+      "speed_unit": "box heights per second"
+    }
+  },
+  "scenarios": {
+    "limit_change": {
+      "configurations": {"7": "base", "9": "base"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[6, "vehicle_fast"]]},
+        {"camera": 7, "track": "b", "class": "Human", "start": 0, "runs": [[6, "human_fast"]]},
+        {"camera": 9, "track": "a", "class": "Car", "start": 0, "runs": [[3, "vehicle_fast"]]}
+      ],
+      "versions": [{"t": 1.75, "camera": 7, "configuration": "vehicle_limit"}]
+    },
+    "t_speed_change": {
+      "configurations": {"7": "base"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[6, "vehicle_fast"]]},
+        {"camera": 7, "track": "b", "class": "Human", "start": 0, "runs": [[6, "human_fast"]]}
+      ],
+      "versions": [{"t": 0.75, "camera": 7, "configuration": "vehicle_t_speed"}]
+    },
+    "active_kept": {
+      "configurations": {"7": "base"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[6.5, "vehicle_fast"], [7, "vehicle_limit"], [9, "vehicle_fast"]]},
+        {"camera": 7, "track": "c", "class": "Car", "start": 2.5, "runs": [[6, "vehicle_fast"]]}
+      ],
+      "versions": [{"t": 3.25, "camera": 7, "configuration": "vehicle_limit"}]
+    }
+  },
+  "applied_scenarios": ["limit_change", "t_speed_change"],
+  "runtime_scenario": "limit_change",
+  "statistical_changes": {
+    "vehicle_rule": {"Vehicle": {"rule_enabled": true, "speed_limit": 0.05}},
+    "human_rule": {"Human": {"rule_enabled": true, "speed_limit": 3}},
+    "vehicle_statistical_off": {"Vehicle": {"statistical_enabled": false}},
+    "vehicle_t_speed": {"Vehicle": {"t_speed": 3}},
+    "human_t_speed": {"Human": {"t_speed": 2}},
+    "stockholm": {"timezone": "Europe/Stockholm"},
+    "vehicle_percentile": {"Vehicle": {"percentile": 90}},
+    "human_percentile": {"Human": {"percentile": 99}},
+    "both_percentiles": {"Vehicle": {"percentile": 99}, "Human": {"percentile": 90}},
+    "n_min_low": {"n_min": 10},
+    "n_min_high": {"n_min": 11},
+    "n_min_max": {"n_min": 1000}
+  },
+  "kept": ["vehicle_rule", "human_rule", "vehicle_statistical_off"],
+  "t_speed": ["vehicle_t_speed", "human_t_speed"],
+  "percentile": ["vehicle_percentile", "human_percentile", "both_percentiles"],
+  "n_min": ["n_min_low", "n_min_high", "n_min_max"],
+  "other_metric_version": "0",
+  "grouping": {
+    "without_bus": ["Car", "Truck"],
+    "reordered": ["Bus", "Truck", "Car"]
+  },
+  "run": {
+    "semantic_change": "stockholm",
+    "insufficient": "n_min_high",
+    "percentile_change": "vehicle_percentile"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "frame_count": 20,
+  "completion": {"camera_id": 1, "frame": 6},
+  "split": 8,
+  "resets": ["config_version", "backwards_time", "missing_buffer"],
+  "configuration_version": "ct3-1011-standin"
+}

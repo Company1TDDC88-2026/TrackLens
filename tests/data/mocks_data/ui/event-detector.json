@@ -1,0 +1,188 @@
+{
+  "_comment": "Fictional events for #905: the Detector filter, row line, row name and detail field for every event type. wrong-null has no detector. lines are each row's muted line, names the end of each row's accessible name after the time (Camera, detector, review state).",
+  "now": "2026-11-17T12:00:00Z",
+  "history": [
+    {
+      "object_track_id": "fictional-track-wrong-rule",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": null,
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test",
+      "event_id": "wrong-rule",
+      "camera_id": 2,
+      "event_type": "wrong_direction",
+      "event_time": "2026-11-17T11:00:00.000000Z",
+      "detector": "rule"
+    },
+    {
+      "object_track_id": "fictional-track-wrong-stat",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": {
+        "feature_name": "direction",
+        "score_type": "percentile_rank",
+        "score": 0.004,
+        "threshold": 0.01,
+        "baseline_id": "0123456789abcdef",
+        "baseline_sample_count": 500,
+        "reason": "Fictional rare direction."
+      },
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test",
+      "event_id": "wrong-stat",
+      "camera_id": 2,
+      "event_type": "wrong_direction",
+      "event_time": "2026-11-17T11:10:00.000000Z",
+      "detector": "statistical"
+    },
+    {
+      "object_track_id": "fictional-track-wrong-null",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": null,
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test",
+      "event_id": "wrong-null",
+      "camera_id": 2,
+      "event_type": "wrong_direction",
+      "event_time": "2026-11-17T11:20:00.000000Z",
+      "detector": null
+    },
+    {
+      "object_track_id": "fictional-track-zone-rule",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": "fictional-zone-a",
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": null,
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test",
+      "event_id": "zone-rule",
+      "camera_id": 1,
+      "event_type": "forbidden_zone",
+      "event_time": "2026-11-17T11:30:00.000000Z",
+      "detector": "rule"
+    },
+    {
+      "object_track_id": "fictional-track-dwell-stat",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "duration_s": 412.6
+      },
+      "anomaly": {
+        "feature_name": "duration_s",
+        "score_type": "percentile_rank",
+        "score": 0.004,
+        "threshold": 0.01,
+        "baseline_id": "0123456789abcdef",
+        "baseline_sample_count": 500,
+        "reason": "Fictional long stay."
+      },
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test",
+      "event_id": "dwell-stat",
+      "camera_id": 1,
+      "event_type": "long_dwell",
+      "event_time": "2026-11-17T11:40:00.000000Z",
+      "detector": "statistical"
+    }
+  ],
+  "lines": {
+    "wrong-rule": "Camera 2 · Rule-based",
+    "wrong-stat": "Camera 2 · Statistical",
+    "wrong-null": "Camera 2",
+    "zone-rule": "Camera 1 · fictional-zone-a · Rule-based",
+    "dwell-stat": "Camera 1 · Statistical"
+  },
+  "names": {
+    "wrong-rule": [
+      "Wrong way",
+      "Camera 2, Rule-based, not reviewed"
+    ],
+    "wrong-stat": [
+      "Wrong way",
+      "Camera 2, Statistical, not reviewed"
+    ],
+    "wrong-null": [
+      "Wrong way",
+      "Camera 2, not reviewed"
+    ],
+    "zone-rule": [
+      "Forbidden zone",
+      "Camera 1, Rule-based, not reviewed"
+    ],
+    "dwell-stat": [
+      "Long dwell",
+      "Camera 1, Statistical, not reviewed"
+    ]
+  }
+}

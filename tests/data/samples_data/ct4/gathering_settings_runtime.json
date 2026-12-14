@@ -1,0 +1,139 @@
+{
+  "camera": 9,
+  "other_camera": 10,
+  "origin": "2026-11-17T10:00:00.000000Z",
+  "settings": {
+    "enabled": true,
+    "gathering_percentile": 0.5,
+    "r_gather": 0.125,
+    "t_confirm": 2,
+    "t_gap": 10,
+    "n_min_group": 3,
+    "n_min_baseline": 10,
+    "learning_window_days": 3,
+    "timezone": "Europe/Stockholm"
+  },
+  "frame_file": "20261117T100000.000000Z.jsonl",
+  "sequence": [
+    {
+      "t": 0,
+      "layout": "wide"
+    },
+    {
+      "t": 1,
+      "layout": "tight"
+    },
+    {
+      "t": 2.999,
+      "layout": "tight"
+    },
+    {
+      "t": 3,
+      "layout": "tight"
+    }
+  ],
+  "next_frame": [
+    {
+      "t": 4,
+      "layout": "tight"
+    }
+  ],
+  "after_save": [
+    {
+      "t": 5,
+      "layout": "tight"
+    }
+  ],
+  "tuning_change": {
+    "gathering_percentile": 0.99
+  },
+  "definition_changes": [
+    {
+      "r_gather": 0.25
+    },
+    {
+      "t_confirm": 3
+    }
+  ],
+  "compatible_changes": [
+    {
+      "gathering_percentile": 0.99
+    },
+    {
+      "n_min_baseline": 20
+    },
+    {
+      "n_min_group": 4
+    }
+  ],
+  "timezone_change": {
+    "timezone": "UTC"
+  },
+  "window_boundary": [
+    [
+      "2026-11-18T11:00:00.000000Z",
+      1
+    ],
+    [
+      "2026-11-18T11:00:00.000001Z",
+      0
+    ]
+  ],
+  "after_window": [
+    {
+      "t": 90002,
+      "layout": "empty"
+    }
+  ],
+  "rebuild_minimums": [
+    [
+      1,
+      true
+    ],
+    [
+      2,
+      false
+    ]
+  ],
+  "track_hour": 11,
+  "track_count": 1,
+  "next_group_offset": 30,
+  "pending_event": {
+    "camera_id": 9,
+    "object_track_id": "00000000-0000-4000-8000-000000000002",
+    "related_track_id": null,
+    "event_type": "gathering",
+    "detector": "statistical",
+    "class_type": "Human",
+    "zone_id": null,
+    "event_time": "2026-11-17T10:00:03.123456Z",
+    "schema_version": 1,
+    "config_version": "fictional-gathering-v1",
+    "bounding_box": {
+      "left": 0.25,
+      "top": 0.25,
+      "right": 0.75,
+      "bottom": 0.75
+    },
+    "attributes": {
+      "track_ids": [
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-00000000000a"
+      ]
+    },
+    "anomaly": {
+      "feature_name": "group_size",
+      "value": 3,
+      "percentile_rank": 0.98,
+      "threshold": 0.95,
+      "baseline_id": "fictional-frame-baseline",
+      "n": 50
+    },
+    "event_id": "0a8208b7a544a025"
+  },
+  "window_sizes": [
+    7,
+    1
+  ]
+}

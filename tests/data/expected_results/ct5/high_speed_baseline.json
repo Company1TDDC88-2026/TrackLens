@@ -1,0 +1,38 @@
+{
+  "speed_unit": "box heights per second",
+  "baseline_fields": ["id", "camera_id", "data_period", "speed_unit", "metric_version", "timezone", "vehicle_classes", "classes"],
+  "class_fields": ["t_speed", "percentile", "sample_counts", "speeds", "thresholds"],
+  "classes": ["Vehicle", "Human"],
+  "retained": {"v1": "Vehicle", "v2": "Vehicle", "v3": "Vehicle", "h1": "Human", "c25": "Vehicle", "h25": "Human", "hour_edge": "Vehicle"},
+  "groups_64ths": {
+    "mixed": {
+      "Vehicle": {"8": [2, 2, 4], "9": [1]},
+      "Human": {"8": [1]}
+    },
+    "hour_edge": {
+      "UTC": {"Vehicle": {"8": [2], "9": [4]}},
+      "Europe/Stockholm": {"Vehicle": {"9": [2], "10": [4]}}
+    },
+    "duplicate": {
+      "Vehicle": {"8": [2, 4]}
+    },
+    "command": {
+      "Vehicle": {"8": [2, 2, 4], "9": [1, 4]},
+      "Human": {"8": [1]}
+    }
+  },
+  "thresholds_64ths": {
+    "mixed": {
+      "Vehicle": {"8": 4, "9": 1},
+      "Human": {"8": 1}
+    },
+    "percentile": {"90": 18, "91": 19, "95": 19, "99": 20},
+    "single": 7
+  },
+  "command": {
+    "hours": ["2026-11-02T08", "2026-11-02T09"],
+    "record_ids_of": ["v1", "v2", "h1", "c25", "h25", "head", "unclassified", "v3", "hour_edge"],
+    "manifest_fields": ["camera_id", "hours", "record_ids", "parameters", "baseline_sha256"],
+    "parameter_fields": ["metric_version", "timezone", "t_speed", "percentile"]
+  }
+}

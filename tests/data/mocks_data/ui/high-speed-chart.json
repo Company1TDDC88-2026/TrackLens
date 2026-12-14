@@ -1,0 +1,744 @@
+{
+  "_comment": "Fictional High speed chart answers for Admin (#1102). The baseline's timezone is Asia/Tokyo (UTC+9), so at now (10:30 UTC) the default hour is 19, not the browser's (UTC) 10. Every readiness hour is Active, so 'insufficient'/'not active' texts come only from the chart.",
+  "now": "2026-11-24T10:30:00Z",
+  "default_hour": 19,
+  "other_hour": 7,
+  "saved_high_speed": {
+    "version": "hs-chart-1",
+    "camera_id": 1,
+    "Vehicle": {
+      "rule_enabled": false,
+      "speed_limit": 0.4,
+      "t_speed": 2,
+      "statistical_enabled": true,
+      "percentile": 95
+    },
+    "Human": {
+      "rule_enabled": false,
+      "speed_limit": 0.2,
+      "t_speed": 3,
+      "statistical_enabled": true,
+      "percentile": 90
+    },
+    "n_min": 10,
+    "timezone": "Asia/Tokyo"
+  },
+  "baselines": {
+    "camera_id": 1,
+    "learning_enabled": true,
+    "n_min": 50,
+    "baselines": [
+      {
+        "feature": "high_speed",
+        "detector_enabled": true,
+        "baseline_id": "hschart1base0001",
+        "source": "built",
+        "n": 1440,
+        "active": true,
+        "built_at": null,
+        "data_from": "2026-11-16T00:00:00Z",
+        "data_to": "2026-11-20T23:00:00Z",
+        "n_min": 10,
+        "timezone": "Asia/Tokyo",
+        "classes": {
+          "Vehicle": {
+            "statistical_enabled": true,
+            "sample_counts": [
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30
+            ],
+            "active": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "Human": {
+            "statistical_enabled": true,
+            "sample_counts": [
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30,
+              30
+            ],
+            "active": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "distribution": {
+    "Vehicle": {
+      "baseline_id": "hschart1base0001",
+      "class": "Vehicle",
+      "hour": 19,
+      "n": 20,
+      "n_min": 10,
+      "active": true,
+      "percentile": 95,
+      "threshold": 0.28,
+      "bins": [
+        {
+          "from": 0.1,
+          "to": 0.1095,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1095,
+          "to": 0.119,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.119,
+          "to": 0.1285,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1285,
+          "to": 0.138,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.138,
+          "to": 0.1475,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1475,
+          "to": 0.157,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.157,
+          "to": 0.1665,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1665,
+          "to": 0.176,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.176,
+          "to": 0.1855,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1855,
+          "to": 0.195,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.195,
+          "to": 0.2045,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.2045,
+          "to": 0.214,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.214,
+          "to": 0.2235,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.2235,
+          "to": 0.233,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.233,
+          "to": 0.2425,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.2425,
+          "to": 0.252,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.252,
+          "to": 0.2615,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.2615,
+          "to": 0.271,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.271,
+          "to": 0.2805,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.2805,
+          "to": 0.29,
+          "count": 1,
+          "flagged": true
+        }
+      ]
+    },
+    "Human": {
+      "baseline_id": "hschart1base0001",
+      "class": "Human",
+      "hour": 19,
+      "n": 12,
+      "n_min": 10,
+      "active": true,
+      "percentile": 90,
+      "threshold": 0.15,
+      "bins": [
+        {
+          "from": 0.05,
+          "to": 0.0555,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.0555,
+          "to": 0.061,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.061,
+          "to": 0.0665,
+          "count": 0,
+          "flagged": false
+        },
+        {
+          "from": 0.0665,
+          "to": 0.072,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.072,
+          "to": 0.0775,
+          "count": 0,
+          "flagged": false
+        },
+        {
+          "from": 0.0775,
+          "to": 0.083,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.083,
+          "to": 0.0885,
+          "count": 0,
+          "flagged": false
+        },
+        {
+          "from": 0.0885,
+          "to": 0.094,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.094,
+          "to": 0.0995,
+          "count": 0,
+          "flagged": false
+        },
+        {
+          "from": 0.0995,
+          "to": 0.105,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.105,
+          "to": 0.1105,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1105,
+          "to": 0.116,
+          "count": 0,
+          "flagged": false
+        },
+        {
+          "from": 0.116,
+          "to": 0.1215,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1215,
+          "to": 0.127,
+          "count": 0,
+          "flagged": false
+        },
+        {
+          "from": 0.127,
+          "to": 0.1325,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1325,
+          "to": 0.138,
+          "count": 0,
+          "flagged": false
+        },
+        {
+          "from": 0.138,
+          "to": 0.1435,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1435,
+          "to": 0.149,
+          "count": 0,
+          "flagged": false
+        },
+        {
+          "from": 0.149,
+          "to": 0.1545,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1545,
+          "to": 0.16,
+          "count": 1,
+          "flagged": true
+        }
+      ]
+    },
+    "preview": {
+      "baseline_id": "hschart1base0001",
+      "class": "Vehicle",
+      "hour": 19,
+      "n": 20,
+      "n_min": 10,
+      "active": true,
+      "percentile": 90,
+      "threshold": 0.27,
+      "bins": [
+        {
+          "from": 0.1,
+          "to": 0.1095,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1095,
+          "to": 0.119,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.119,
+          "to": 0.1285,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1285,
+          "to": 0.138,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.138,
+          "to": 0.1475,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1475,
+          "to": 0.157,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.157,
+          "to": 0.1665,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1665,
+          "to": 0.176,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.176,
+          "to": 0.1855,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.1855,
+          "to": 0.195,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.195,
+          "to": 0.2045,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.2045,
+          "to": 0.214,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.214,
+          "to": 0.2235,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.2235,
+          "to": 0.233,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.233,
+          "to": 0.2425,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.2425,
+          "to": 0.252,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.252,
+          "to": 0.2615,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.2615,
+          "to": 0.271,
+          "count": 1,
+          "flagged": false
+        },
+        {
+          "from": 0.271,
+          "to": 0.2805,
+          "count": 1,
+          "flagged": true
+        },
+        {
+          "from": 0.2805,
+          "to": 0.29,
+          "count": 1,
+          "flagged": true
+        }
+      ]
+    },
+    "inactive": {
+      "baseline_id": "hschart1base0001",
+      "class": "Vehicle",
+      "hour": 19,
+      "n": 20,
+      "n_min": 10,
+      "active": false,
+      "percentile": 95,
+      "threshold": null,
+      "bins": [
+        {
+          "from": 0.1,
+          "to": 0.1095,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.1095,
+          "to": 0.119,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.119,
+          "to": 0.1285,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.1285,
+          "to": 0.138,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.138,
+          "to": 0.1475,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.1475,
+          "to": 0.157,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.157,
+          "to": 0.1665,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.1665,
+          "to": 0.176,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.176,
+          "to": 0.1855,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.1855,
+          "to": 0.195,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.195,
+          "to": 0.2045,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.2045,
+          "to": 0.214,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.214,
+          "to": 0.2235,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.2235,
+          "to": 0.233,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.233,
+          "to": 0.2425,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.2425,
+          "to": 0.252,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.252,
+          "to": 0.2615,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.2615,
+          "to": 0.271,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.271,
+          "to": 0.2805,
+          "count": 1,
+          "flagged": null
+        },
+        {
+          "from": 0.2805,
+          "to": 0.29,
+          "count": 1,
+          "flagged": null
+        }
+      ]
+    }
+  },
+  "threshold_text": {
+    "Vehicle": "0.28",
+    "Human": "0.15",
+    "preview": "0.27"
+  },
+  "preview_percentile": 90,
+  "reference": {
+    "distribution": {
+      "Vehicle": {
+        "baseline_id": "hschart1base0001",
+        "class": "Vehicle",
+        "hour": 19,
+        "n": 30,
+        "n_min": 10,
+        "active": true,
+        "percentile": 95,
+        "threshold": 0.28,
+        "bins": []
+      },
+      "Human": {
+        "baseline_id": "hschart1base0001",
+        "class": "Human",
+        "hour": 19,
+        "n": 30,
+        "n_min": 10,
+        "active": true,
+        "percentile": 95,
+        "threshold": 0.21,
+        "bins": []
+      }
+    },
+    "text": {
+      "Vehicle": "Camera 1, Vehicle, 19:00 (Asia/Tokyo): P95: 0.28 box heights/s",
+      "Human": "Camera 1, Human, 19:00 (Asia/Tokyo): P95: 0.21 box heights/s"
+    },
+    "loading": {
+      "Vehicle": "Camera 1, Vehicle, 07:00 (Asia/Tokyo): Loading speed reference…",
+      "Human": "Camera 1, Human, 07:00 (Asia/Tokyo): Loading speed reference…"
+    },
+    "other_camera_baselines": {
+      "camera_id": 2,
+      "learning_enabled": true,
+      "n_min": 50,
+      "baselines": []
+    }
+  },
+  "errors": {
+    "baseline_not_found": {
+      "error": "baseline_not_found",
+      "camera_id": 1,
+      "feature": "high_speed"
+    },
+    "unavailable": {
+      "error": "database_unavailable"
+    }
+  }
+}

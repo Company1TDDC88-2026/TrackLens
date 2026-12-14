@@ -1,0 +1,59 @@
+{
+  "encoding": "ADR 0013 recipe over each detector's keys (ADR 0014); file version: first 16 hex of SHA-256 over the saved file's bytes (#301)",
+  "dwell": [
+    {
+      "name": "fixture-1",
+      "settings": "statistics/1.json",
+      "change": {},
+      "canonical_json": "{\"dwell_neighbour_hours\":1,\"dwell_percentile\":0.95,\"n_min\":50,\"timezone\":\"Europe/Stockholm\"}",
+      "version": "8dd08d64e469ea5d"
+    },
+    {
+      "name": "integral-float-counts",
+      "settings": "statistics/1.json",
+      "change": {
+        "dwell_neighbour_hours": 1.0,
+        "n_min": 50.0
+      },
+      "canonical_json": "{\"dwell_neighbour_hours\":1,\"dwell_percentile\":0.95,\"n_min\":50,\"timezone\":\"Europe/Stockholm\"}",
+      "version": "8dd08d64e469ea5d"
+    },
+    {
+      "name": "fixture-2",
+      "settings": "statistics/2.json",
+      "change": {},
+      "canonical_json": "{\"dwell_neighbour_hours\":2,\"dwell_percentile\":0.99,\"n_min\":200,\"timezone\":\"UTC\"}",
+      "version": "2c60748569fb18c7"
+    },
+    {
+      "name": "timezone-utc",
+      "settings": "statistics/1.json",
+      "change": {
+        "timezone": "UTC"
+      },
+      "canonical_json": "{\"dwell_neighbour_hours\":1,\"dwell_percentile\":0.95,\"n_min\":50,\"timezone\":\"UTC\"}",
+      "version": "ae9fd442b5af99a5"
+    },
+    {
+      "name": "timezone-etc-utc",
+      "settings": "statistics/1.json",
+      "change": {
+        "timezone": "Etc/UTC"
+      },
+      "canonical_json": "{\"dwell_neighbour_hours\":1,\"dwell_percentile\":0.95,\"n_min\":50,\"timezone\":\"Etc/UTC\"}",
+      "version": "a1f1bb966d52b67f"
+    }
+  ],
+  "files": {
+    "1.json": {
+      "direction_version": "ecb0288fdd5791ef",
+      "dwell_version": "8dd08d64e469ea5d",
+      "file_version": "79e5695e209f64df"
+    },
+    "2.json": {
+      "direction_version": "76082af393e5b06d",
+      "dwell_version": "2c60748569fb18c7",
+      "file_version": "d12597400ca3bbdf"
+    }
+  }
+}

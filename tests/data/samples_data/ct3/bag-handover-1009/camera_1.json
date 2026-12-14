@@ -1,0 +1,13 @@
+{
+  "version": "ct3-bag-handover-1009-camera-1-v1",
+  "camera_id": 1,
+  "host": "fictional-1009-camera-1.invalid",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.frame.v1"
+  ],
+  "image": {
+    "width": 1024,
+    "height": 1024
+  }
+}

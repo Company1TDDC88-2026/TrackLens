@@ -1,0 +1,9 @@
+{
+  "version": "ui-rule-save-camera",
+  "camera_id": 98183,
+  "host": "ui-rule-save.invalid",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.object_track.v1"
+  ]
+}

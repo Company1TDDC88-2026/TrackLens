@@ -1,0 +1,10 @@
+{
+  "_comment": "#1146 (FR-260): GET /cameras/{id}/rules/overcrowding as the API answers it, without and with a saved file. Only enabled is saved; events are on without a saved file. help names what the (i) text of the Enable checkbox must say.",
+  "event": "Overcrowding",
+  "detector": "Statistical",
+  "other_event": "Man down",
+  "unsaved_camera_1": {"version": null, "camera_id": 1, "enabled": true, "saved": false},
+  "unsaved_camera_2": {"version": null, "camera_id": 2, "enabled": true, "saved": false},
+  "saved_camera_1": {"version": "ovc1146a", "camera_id": 1, "enabled": false, "saved": true},
+  "help": ["baseline", "learn"]
+}

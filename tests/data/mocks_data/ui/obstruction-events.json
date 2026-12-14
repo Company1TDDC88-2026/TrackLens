@@ -1,0 +1,301 @@
+{
+  "_comment": "Fictional Suspected camera obstruction events for #1168 (test issue #1185, W-T 48-CT5-79 to 92) in the Query API shape. 'agreed' is the agreed synthetic trackless event of #1167 (tests/data/samples_data/ct5/obstruction_delivery.json, event_id from tests/data/expected_results/ct5/trackless_event_id.json) plus the API's clip, image_path and reviewed_at. Every obstruction episode has a null object_track_id, class_type and anomaly and the whole-image box (ADR 0022, decision 5); event_time is the start of the first empty window and attributes.confirmation_time the end of the last one. camera_7_outside_buffer was confirmed more than the 600 s video buffer after event_time, so it has no clip or image. other_types are Human and Vehicle events of other types and detectors for the filters to remove. Times are UTC.",
+  "now": "2026-11-23T05:00:00Z",
+  "reviewed_at": "2026-11-23T04:59:00.000000Z",
+  "label": "Suspected camera obstruction",
+  "events": {
+    "agreed": {
+      "event_id": "6019c13adbff44ea",
+      "camera_id": 7,
+      "object_track_id": null,
+      "event_type": "camera_obstruction",
+      "event_time": "2026-11-23T02:14:00.000000Z",
+      "reviewed_at": null,
+      "class_type": null,
+      "bounding_box": {
+        "left": 0,
+        "top": 0,
+        "right": 1,
+        "bottom": 1
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": "2026-11-23T02:19:00.000000Z",
+        "window_s": 60,
+        "windows": 5,
+        "observed_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_lower_percentile_count": 3,
+        "percentile": 5,
+        "baseline_id": "bl-obstruction-cam7-02"
+      },
+      "detector": "statistical",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "c5d6e7f8a9b0c1d2",
+      "clip": {
+        "status": "ready",
+        "path": "clips/obstruction-agreed.mp4",
+        "start_time": "2026-11-23T02:13:55.000000Z"
+      },
+      "image_path": "clips/obstruction-agreed.jpg"
+    },
+    "camera_7_second": {
+      "event_id": "fict-obstruction-cam7-2",
+      "camera_id": 7,
+      "object_track_id": null,
+      "event_type": "camera_obstruction",
+      "event_time": "2026-11-23T03:40:00.000000Z",
+      "reviewed_at": null,
+      "class_type": null,
+      "bounding_box": {
+        "left": 0,
+        "top": 0,
+        "right": 1,
+        "bottom": 1
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": "2026-11-23T03:45:00.000000Z",
+        "window_s": 60,
+        "windows": 5,
+        "observed_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_lower_percentile_count": 3,
+        "percentile": 5,
+        "baseline_id": "bl-obstruction-cam7-02"
+      },
+      "detector": "statistical",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "c5d6e7f8a9b0c1d2",
+      "clip": {
+        "status": "pending",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    },
+    "camera_9": {
+      "event_id": "fict-obstruction-cam9",
+      "camera_id": 9,
+      "object_track_id": null,
+      "event_type": "camera_obstruction",
+      "event_time": "2026-11-23T02:30:00.000000Z",
+      "reviewed_at": null,
+      "class_type": null,
+      "bounding_box": {
+        "left": 0,
+        "top": 0,
+        "right": 1,
+        "bottom": 1
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": "2026-11-23T02:35:00.000000Z",
+        "window_s": 60,
+        "windows": 5,
+        "observed_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_lower_percentile_count": 3,
+        "percentile": 5,
+        "baseline_id": "bl-obstruction-cam9-02"
+      },
+      "detector": "statistical",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "c5d6e7f8a9b0c1d2",
+      "clip": {
+        "status": "partial",
+        "path": "clips/obstruction-cam9.mp4",
+        "start_time": "2026-11-23T02:29:58.000000Z"
+      },
+      "image_path": "clips/obstruction-cam9.jpg"
+    },
+    "camera_7_outside_buffer": {
+      "event_id": "fict-obstruction-cam7-buffer",
+      "camera_id": 7,
+      "object_track_id": null,
+      "event_type": "camera_obstruction",
+      "event_time": "2026-11-23T04:00:00.000000Z",
+      "reviewed_at": null,
+      "class_type": null,
+      "bounding_box": {
+        "left": 0,
+        "top": 0,
+        "right": 1,
+        "bottom": 1
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": "2026-11-23T04:12:00.000000Z",
+        "window_s": 60,
+        "windows": 5,
+        "observed_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_lower_percentile_count": 3,
+        "percentile": 5,
+        "baseline_id": "bl-obstruction-cam7-02"
+      },
+      "detector": "statistical",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "c5d6e7f8a9b0c1d2",
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    },
+    "high_speed_camera_7": {
+      "event_id": "fict-obs-ui-high-speed-cam7",
+      "camera_id": 7,
+      "object_track_id": "fictional-track-obs-ui-vehicle",
+      "event_type": "high_speed",
+      "event_time": "2026-11-23T02:20:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Vehicle",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": 2,
+        "speed": 0.45,
+        "speed_unit": "image units per second",
+        "threshold": 0.4
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-obstruction-ui",
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    },
+    "wrong_way_camera_7": {
+      "event_id": "fict-obs-ui-wrong-way-cam7",
+      "camera_id": 7,
+      "object_track_id": "fictional-track-obs-ui-human-a",
+      "event_type": "wrong_direction",
+      "event_time": "2026-11-23T02:16:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "detector": "statistical",
+      "anomaly": {
+        "reason": "Fictional wrong way for the filters"
+      },
+      "schema_version": 1,
+      "config_version": "cfg-obstruction-ui",
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    },
+    "long_dwell_camera_9": {
+      "event_id": "fict-obs-ui-long-dwell-cam9",
+      "camera_id": 9,
+      "object_track_id": "fictional-track-obs-ui-human-b",
+      "event_type": "long_dwell",
+      "event_time": "2026-11-23T02:40:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "duration_s": 120
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-obstruction-ui",
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    }
+  },
+  "history": [
+    "agreed",
+    "camera_9",
+    "camera_7_outside_buffer"
+  ],
+  "other_types": [
+    "high_speed_camera_7",
+    "wrong_way_camera_7",
+    "long_dwell_camera_9"
+  ],
+  "interval": {
+    "from": "2026-11-23T02:00",
+    "to": "2026-11-23T03:00",
+    "start": "2026-11-23T02:00:00Z",
+    "end": "2026-11-23T03:00:00Z"
+  },
+  "observation_period": "300 s",
+  "media": {
+    "agreed": "ready",
+    "camera_7_second": "pending",
+    "camera_9": "partial",
+    "camera_7_outside_buffer": "unavailable"
+  },
+  "media_texts": {
+    "pending": "Video pending",
+    "partial": "Incomplete",
+    "unavailable": "No video"
+  },
+  "labels": {
+    "rule": "Rule-based",
+    "statistical": "Statistical"
+  }
+}

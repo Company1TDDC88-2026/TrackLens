@@ -1,0 +1,16 @@
+{
+  "projectId": "123",
+  "projectUrl": "https://example.test/project",
+  "branch": "main",
+  "commits": {"90": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "100": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "102": "cccccccccccccccccccccccccccccccccccccccc"},
+  "times": {"90": "2026-10-16T09:00:00+00:00", "100": "2026-10-16T10:00:00+00:00", "102": "2026-10-16T11:00:00+00:00"},
+  "mergeRequests": [{"iid": 99, "title": "Fictional current-version change", "web_url": "https://example.test/project/-/merge_requests/99", "state": "merged", "description": "fictional-secret"}],
+  "unsafeArchivePaths": ["../outside.json", "/absolute.json", "history/nested.json"],
+  "oldMrTitle": "Fictional earlier-version change",
+  "diagnostics": {
+    "url": "https://objects.example.test/private/history.zip?token=fictional-secret",
+    "message": "fictional-secret raw exception with private URL and response body",
+    "header": "fictional-secret-auth-header",
+    "body": "fictional-secret-response-body"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "grid_resolution": {
+    "rows": {"allowed": {"min": 1}},
+    "columns": {"allowed": {"min": 1}}
+  },
+  "cells": {
+    "row": {"allowed": {"min": 0}},
+    "column": {"allowed": {"min": 0}}
+  },
+  "source_cells": {"allowed": {"min_items": 1}},
+  "destination_cells": {"allowed": {"min_items": 1}},
+  "min_delta": {
+    "label": "Minimum time between passages (s)",
+    "help": "The shortest time, in seconds, from one person's passage from A to B to the next person's passage that counts as tailgating. From 0 to 60.",
+    "allowed": {"min": 0, "max": 60}
+  },
+  "max_delta": {
+    "label": "Maximum time between passages (s)",
+    "help": "The longest time, in seconds, from one person's passage from A to B to the next person's passage that counts as tailgating. At least the minimum and at most 60.",
+    "allowed": {"min": 0, "max": 60}
+  },
+  "enabled": {"type": "boolean"}
+}

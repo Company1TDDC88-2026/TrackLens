@@ -1,0 +1,166 @@
+{
+  "_comment": "Fictional High speed baseline of camera 1 and its saved high_speed.json for the chart route (#1102). The file's percentile (99) and thresholds differ from the saved percentile on purpose: the route must use the saved or previewed percentile. expected holds thresholds worked out by hand with the #928 rule (speeds[ceil(p * n / 100) - 1]).",
+  "camera_id": 1,
+  "baseline": {
+    "id": "hsdist1base0001",
+    "timezone": "UTC",
+    "metric_version": "2",
+    "vehicle_classes": [
+      "Bus",
+      "Car",
+      "Truck"
+    ],
+    "data_period": {
+      "from": "2026-11-16T00",
+      "to": "2026-11-20T23"
+    },
+    "file_percentile": 99,
+    "hours": {
+      "Vehicle": {
+        "8": [
+          0.12,
+          0.14,
+          0.15,
+          0.18,
+          0.21
+        ],
+        "9": [
+          0.1,
+          0.11,
+          0.12,
+          0.13,
+          0.14,
+          0.15,
+          0.16,
+          0.17,
+          0.18,
+          0.19,
+          0.2,
+          0.21,
+          0.22,
+          0.23,
+          0.24,
+          0.25,
+          0.26,
+          0.27,
+          0.28,
+          0.29
+        ]
+      },
+      "Human": {
+        "9": [
+          0.05,
+          0.06,
+          0.07,
+          0.08,
+          0.09,
+          0.1,
+          0.11,
+          0.12,
+          0.13,
+          0.14,
+          0.15,
+          0.16
+        ]
+      }
+    }
+  },
+  "older_baseline": {
+    "id": "hsdist1base0000",
+    "hours": {
+      "Vehicle": {
+        "9": [
+          0.5,
+          0.6
+        ]
+      },
+      "Human": {}
+    }
+  },
+  "configuration": {
+    "Vehicle": {
+      "rule_enabled": false,
+      "speed_limit": 0.4,
+      "t_speed": 2,
+      "statistical_enabled": true,
+      "percentile": 95
+    },
+    "Human": {
+      "rule_enabled": false,
+      "speed_limit": 0.2,
+      "t_speed": 3,
+      "statistical_enabled": true,
+      "percentile": 90
+    },
+    "n_min": 10,
+    "timezone": "UTC"
+  },
+  "rule_changes": {
+    "Vehicle": {
+      "rule_enabled": true,
+      "speed_limit": 0.15
+    },
+    "Human": {
+      "rule_enabled": true,
+      "speed_limit": 0.06
+    }
+  },
+  "active_hour": 9,
+  "small_hour": 8,
+  "preview": 90,
+  "expected": {
+    "Vehicle": {
+      "9": {
+        "95": 0.28,
+        "90": 0.27
+      }
+    },
+    "Human": {
+      "9": {
+        "90": 0.15
+      }
+    }
+  },
+  "invalid": [
+    {
+      "query": "hour=9",
+      "field": "class"
+    },
+    {
+      "query": "class=Bicycle&hour=9",
+      "field": "class"
+    },
+    {
+      "query": "class=Vehicle",
+      "field": "hour"
+    },
+    {
+      "query": "class=Vehicle&hour=24",
+      "field": "hour"
+    },
+    {
+      "query": "class=Vehicle&hour=9&percentile=89",
+      "field": "percentile"
+    },
+    {
+      "query": "class=Vehicle&hour=9&percentile=100",
+      "field": "percentile"
+    },
+    {
+      "query": "class=Vehicle&hour=abc",
+      "field": "hour"
+    },
+    {
+      "query": "class=Vehicle&hour=9&percentile=abc",
+      "field": "percentile"
+    },
+    {
+      "query": "class=Vehicle&hour=9&percentile=nan",
+      "field": "percentile"
+    },
+    {
+      "query": "class=Vehicle&hour=9&percentile=inf",
+      "field": "percentile"
+    }
+  ]
+}

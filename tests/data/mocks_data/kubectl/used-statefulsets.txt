@@ -1,0 +1,1 @@
+staging-ui-basic-auth-sts0000001 staging-postgres-sts0000002 staging-registry-pull-sts0000003

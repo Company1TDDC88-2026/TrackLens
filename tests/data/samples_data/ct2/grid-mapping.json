@@ -1,0 +1,29 @@
+{
+  "record_type": "track_completed",
+  "schema_version": 1,
+  "record_id": "901cafb2c8bd9089",
+  "camera_id": 1,
+  "published_at": "2026-10-06T09:00:09.000000Z",
+  "source_topic": "com.axis.scene.object_track.v1",
+  "payload": {
+    "track_id": "00000000-0000-4000-8000-000000000100",
+    "start_time": "2026-10-06T09:00:00.000000Z",
+    "end_time": "2026-10-06T09:00:08.000000Z",
+    "duration_s": 8,
+    "class_type": "Human",
+    "class_score": 0.9,
+    "classes": [{"type": "Human", "score": 0.9, "attributes": {}}],
+    "path": [
+      {"t": "2026-10-06T09:00:00.000000Z", "box": {"left": 0.05, "top": 0.15, "right": 0.15, "bottom": 0.35}},
+      {"t": "2026-10-06T09:00:01.000000Z", "box": {"left": 0.20, "top": 0.15, "right": 0.80, "bottom": 0.35}},
+      {"t": "2026-10-06T09:00:02.000000Z", "box": {"left": 0.80, "top": 0.65, "right": 1.00, "bottom": 0.85}},
+      {"t": "2026-10-06T09:00:03.000000Z", "box": {"left": 0.35, "top": 0.35, "right": 0.45, "bottom": 0.45}},
+      {"t": "2026-10-06T09:00:04.000000Z", "box": {"left": 0.45, "top": 0.20, "right": 0.55, "bottom": 0.30}},
+      {"t": "2026-10-06T09:00:05.000000Z", "box": {"left": 0.20, "top": 0.45, "right": 0.30, "bottom": 0.55}},
+      {"t": "2026-10-06T09:00:06.000000Z", "box": {"left": 0.45, "top": 0.45, "right": 0.55, "bottom": 0.55}},
+      {"t": "2026-10-06T09:00:07.000000Z", "box": {"left": 0.80, "top": 0.80, "right": 1.00, "bottom": 1.00}},
+      {"t": "2026-10-06T09:00:08.000000Z", "box": {"left": 1.00, "top": 1.00, "right": 1.00, "bottom": 1.00}}
+    ],
+    "frame_track_ids": []
+  }
+}

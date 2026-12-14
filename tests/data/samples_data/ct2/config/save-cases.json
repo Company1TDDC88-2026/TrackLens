@@ -1,0 +1,44 @@
+{
+  "initial": {
+    "camera_id": 98102,
+    "grid_resolution": {"rows": 3, "columns": 4},
+    "source_cells": [{"row": 0, "column": 1}, {"row": 1, "column": 1}],
+    "destination_cells": [{"row": 2, "column": 3}]
+  },
+  "replacement": {
+    "camera_id": 98102,
+    "grid_resolution": {"rows": 4, "columns": 5},
+    "source_cells": [{"row": 2, "column": 0}],
+    "destination_cells": [{"row": 0, "column": 4}, {"row": 1, "column": 4}]
+  },
+  "other_camera": {
+    "camera_id": 98103,
+    "grid_resolution": {"rows": 2, "columns": 3},
+    "source_cells": [{"row": 1, "column": 0}],
+    "destination_cells": [{"row": 0, "column": 2}]
+  },
+  "invalid_empty_source": {
+    "camera_id": 98104,
+    "grid_resolution": {"rows": 3, "columns": 4},
+    "source_cells": [],
+    "destination_cells": [{"row": 2, "column": 3}]
+  },
+  "invalid_empty_destination": {
+    "camera_id": 98104,
+    "grid_resolution": {"rows": 3, "columns": 4},
+    "source_cells": [{"row": 0, "column": 1}],
+    "destination_cells": []
+  },
+  "invalid_both_empty": {
+    "camera_id": 98104,
+    "grid_resolution": {"rows": 3, "columns": 4},
+    "source_cells": [],
+    "destination_cells": []
+  },
+  "previously_saved": {
+    "camera_id": 98104,
+    "grid_resolution": {"rows": 2, "columns": 2},
+    "source_cells": [{"row": 0, "column": 0}],
+    "destination_cells": [{"row": 1, "column": 1}]
+  }
+}

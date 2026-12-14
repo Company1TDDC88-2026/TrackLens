@@ -1,0 +1,207 @@
+{
+  "_comment": "Fictional rule configurations for camera 1 in the ADR 0016 shape (#295, #272, #273, #274). Cells are zero-based, row 0 at the top, column 0 at the left.",
+  "camera_id": 1,
+  "default_resolution": {
+    "rows": 6,
+    "columns": 8
+  },
+  "saved": {
+    "wrong_direction": {
+      "version": "a1b2c3d4e5f60718",
+      "camera_id": 1,
+      "grid_resolution": {
+        "rows": 12,
+        "columns": 16
+      },
+      "source_cells": [
+        {
+          "row": 0,
+          "column": 1
+        },
+        {
+          "row": 2,
+          "column": 5
+        }
+      ],
+      "destination_cells": [
+        {
+          "row": 9,
+          "column": 14
+        },
+        {
+          "row": 11,
+          "column": 0
+        }
+      ]
+    },
+    "forbidden_zone": {
+      "version": "0f1e2d3c4b5a6978",
+      "camera_id": 1,
+      "grid_resolution": {
+        "rows": 12,
+        "columns": 16
+      },
+      "forbidden_cells": [
+        {
+          "row": 1,
+          "column": 1
+        },
+        {
+          "row": 7,
+          "column": 12
+        },
+        {
+          "row": 11,
+          "column": 15
+        }
+      ]
+    },
+    "long_dwell": {
+      "version": "9a8b7c6d5e4f3021",
+      "camera_id": 1,
+      "max_seconds": 412
+    }
+  },
+  "wrong_way_edit": {
+    "clear": {
+      "row": 0,
+      "column": 1
+    },
+    "add_a": {
+      "row": 3,
+      "column": 3
+    }
+  },
+  "forbidden_cells": [
+    {
+      "row": 0,
+      "column": 0
+    },
+    {
+      "row": 2,
+      "column": 3
+    },
+    {
+      "row": 5,
+      "column": 7
+    }
+  ],
+  "wrong_way_cells": {
+    "a": {
+      "row": 0,
+      "column": 0
+    },
+    "b": {
+      "row": 5,
+      "column": 7
+    }
+  },
+  "long_dwell": {
+    "valid": {
+      "minutes": "6",
+      "seconds": "52",
+      "max_seconds": 412
+    },
+    "saved_fields": {
+      "minutes": "6",
+      "seconds": "52"
+    },
+    "limit": {
+      "minutes": "10",
+      "seconds": "0",
+      "max_seconds": 600
+    },
+    "empty_as_zero": [
+      {
+        "minutes": "",
+        "seconds": "45",
+        "max_seconds": 45
+      },
+      {
+        "minutes": "7",
+        "seconds": "",
+        "max_seconds": 420
+      }
+    ],
+    "invalid": [
+      {
+        "minutes": "0",
+        "seconds": "60",
+        "field": "Seconds"
+      },
+      {
+        "minutes": "-1",
+        "seconds": "0",
+        "field": "Minutes"
+      },
+      {
+        "minutes": "1.5",
+        "seconds": "0",
+        "field": "Minutes"
+      },
+      {
+        "minutes": "0",
+        "seconds": "0",
+        "field": null
+      },
+      {
+        "minutes": "10",
+        "seconds": "1",
+        "field": null
+      }
+    ]
+  },
+  "warning": "The camera splits tracks after 10 minutes, so this limit may never be exceeded.",
+  "errors": {
+    "wrong_direction": {
+      "errors": [
+        {
+          "field": "destination_cells",
+          "message": "Value error, source_cells and destination_cells must both be empty or both have cells"
+        }
+      ]
+    },
+    "forbidden_zone": {
+      "errors": [
+        {
+          "field": "forbidden_cells",
+          "message": "Cell row 12 is outside the 12 x 16 grid"
+        }
+      ]
+    },
+    "long_dwell": {
+      "errors": [
+        {
+          "field": "max_seconds",
+          "message": "Must be an integer from 1 to 600"
+        }
+      ]
+    },
+    "read_failure": {
+      "error": "internal_error"
+    }
+  },
+  "camera_2": {
+    "camera_id": 2,
+    "wrong_direction": {
+      "version": "2b2b2b2b2b2b2b2b",
+      "camera_id": 2,
+      "grid_resolution": {
+        "rows": 6,
+        "columns": 8
+      },
+      "source_cells": [
+        {
+          "row": 1,
+          "column": 1
+        }
+      ],
+      "destination_cells": [
+        {
+          "row": 4,
+          "column": 6
+        }
+      ]
+    }
+  }
+}

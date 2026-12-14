@@ -1,0 +1,8 @@
+{
+  "version": "fictional-sudden-scatter-9",
+  "camera_id": 9,
+  "host": "scatter-9.invalid",
+  "channel_id": 1,
+  "capture_topics": ["com.axis.scene.object_track.v1"],
+  "image": {"width": 1280, "height": 640}
+}

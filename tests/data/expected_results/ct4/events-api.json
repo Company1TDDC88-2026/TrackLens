@@ -1,0 +1,124 @@
+{
+  "_comment": "Fictional Man down events as the Query API returns them (data model 01, sections 4.2 and 8; company1.api.app.Event), for #547. Producer fields and deterministic ids verified by #552, W-T 46-222; _image supplies the fictional image geometry for the ratio check. The feed wraps the same events in {\"events\": [...], \"cursor\": n}. config_version is the saved version in configuration-api.json.",
+  "_image": {"width": 2688, "height": 1512},
+  "unreviewed_clip_pending": {
+    "event_id": "b9f365c1972a4b0d",
+    "camera_id": 1,
+    "object_track_id": "0f6c2b8e-5d14-4a73-9e21-7b3d8c4a1f52",
+    "event_type": "man_down",
+    "event_time": "2026-11-10T09:14:03.200000Z",
+    "reviewed_at": null,
+    "class_type": "Human",
+    "bounding_box": {
+      "left": 0.4,
+      "right": 0.6,
+      "top": 0.7,
+      "bottom": 0.8
+    },
+    "zone_id": null,
+    "related_track_id": null,
+    "attributes": {
+      "ratio": 0.28
+    },
+    "detector": "rule",
+    "anomaly": null,
+    "schema_version": 1,
+    "clip": {
+      "status": "pending",
+      "path": null,
+      "start_time": null
+    },
+    "image_path": null,
+    "config_version": "117942336943b53c"
+  },
+  "unreviewed_clip_ready": {
+    "event_id": "b9f365c1972a4b0d",
+    "camera_id": 1,
+    "object_track_id": "0f6c2b8e-5d14-4a73-9e21-7b3d8c4a1f52",
+    "event_type": "man_down",
+    "event_time": "2026-11-10T09:14:03.200000Z",
+    "reviewed_at": null,
+    "class_type": "Human",
+    "bounding_box": {
+      "left": 0.4,
+      "right": 0.6,
+      "top": 0.7,
+      "bottom": 0.8
+    },
+    "zone_id": null,
+    "related_track_id": null,
+    "attributes": {
+      "ratio": 0.28
+    },
+    "detector": "rule",
+    "anomaly": null,
+    "schema_version": 1,
+    "clip": {
+      "status": "ready",
+      "path": "clips/b9f365c1972a4b0d.mp4",
+      "start_time": "2026-11-10T09:13:58.200000Z"
+    },
+    "image_path": "clips/b9f365c1972a4b0d.jpg",
+    "config_version": "117942336943b53c"
+  },
+  "reviewed_clip_ready": {
+    "event_id": "b9f365c1972a4b0d",
+    "camera_id": 1,
+    "object_track_id": "0f6c2b8e-5d14-4a73-9e21-7b3d8c4a1f52",
+    "event_type": "man_down",
+    "event_time": "2026-11-10T09:14:03.200000Z",
+    "reviewed_at": "2026-11-10T09:16:41.512000Z",
+    "class_type": "Human",
+    "bounding_box": {
+      "left": 0.4,
+      "right": 0.6,
+      "top": 0.7,
+      "bottom": 0.8
+    },
+    "zone_id": null,
+    "related_track_id": null,
+    "attributes": {
+      "ratio": 0.28
+    },
+    "detector": "rule",
+    "anomaly": null,
+    "schema_version": 1,
+    "clip": {
+      "status": "ready",
+      "path": "clips/b9f365c1972a4b0d.mp4",
+      "start_time": "2026-11-10T09:13:58.200000Z"
+    },
+    "image_path": "clips/b9f365c1972a4b0d.jpg",
+    "config_version": "117942336943b53c"
+  },
+  "reviewed_clip_pending": {
+    "event_id": "163abbf78d7b843a",
+    "camera_id": 1,
+    "object_track_id": "a3e81d55-2c7b-4f09-8d6a-1e4f9b0c7d23",
+    "event_type": "man_down",
+    "event_time": "2026-11-10T10:02:47.900000Z",
+    "reviewed_at": "2026-11-10T10:03:05.004000Z",
+    "class_type": "Human",
+    "bounding_box": {
+      "left": 0.15,
+      "right": 0.33,
+      "top": 0.62,
+      "bottom": 0.71
+    },
+    "zone_id": null,
+    "related_track_id": null,
+    "attributes": {
+      "ratio": 0.28
+    },
+    "detector": "rule",
+    "anomaly": null,
+    "schema_version": 1,
+    "clip": {
+      "status": "pending",
+      "path": null,
+      "start_time": null
+    },
+    "image_path": null,
+    "config_version": "117942336943b53c"
+  }
+}

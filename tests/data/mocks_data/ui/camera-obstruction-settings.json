@@ -1,0 +1,118 @@
+{
+  "description": "Fictional Camera obstruction settings for the Admin editor tests of #1166 (test issue #1184). saved and camera_2 are the saved camera_obstruction.json of cameras 1 and 2 (#1170). defaults are what GET answers, with saved false and version null, for a camera with nothing saved. parameters is the table GET answers with the settings: labels, help, defaults and limits from #1170's recommended starting settings. help_facts are regular expressions (case-insensitive) that each help text must meet: the parameter help of FR-206 and the (i) text \"About Camera obstruction\" of FR-207.",
+  "event": "Camera obstruction",
+  "detector": "Statistical",
+  "keys": ["enabled", "window_seconds", "k_windows", "a_min", "lower_percentile", "n_min_baseline", "timezone", "baseline_reset"],
+  "main": ["enabled", "k_windows"],
+  "shown": ["window_seconds", "a_min"],
+  "advanced": ["window_seconds", "a_min", "lower_percentile", "n_min_baseline"],
+  "defaults": {
+    "enabled": false,
+    "window_seconds": 60,
+    "k_windows": 3,
+    "a_min": 1,
+    "lower_percentile": 10,
+    "n_min_baseline": 30,
+    "timezone": "Europe/Stockholm",
+    "baseline_reset": null
+  },
+  "saved": {
+    "version": "obstruction-c1-v3",
+    "enabled": true,
+    "window_seconds": 45,
+    "k_windows": 4,
+    "a_min": 3,
+    "lower_percentile": 15,
+    "n_min_baseline": 40,
+    "timezone": "Europe/Stockholm",
+    "baseline_reset": null
+  },
+  "camera_2": {
+    "version": "obstruction-c2-v7",
+    "enabled": false,
+    "window_seconds": 90,
+    "k_windows": 2,
+    "a_min": 5,
+    "lower_percentile": 20,
+    "n_min_baseline": 60,
+    "timezone": "Europe/Stockholm",
+    "baseline_reset": "reset-2026-11-20T08:00:00Z"
+  },
+  "parameters": {
+    "enabled": {
+      "label": "Enabled",
+      "default": false,
+      "help": "Turns obstruction detection on or off for this camera. Learning is off until the detector is first saved as enabled. Saving it as disabled pauses learning and keeps the baseline; saving it as enabled again resumes learning from the compatible samples already collected."
+    },
+    "window_seconds": {
+      "label": "Observation window (W)",
+      "unit": "s",
+      "default": 60,
+      "min": 10,
+      "max": 180,
+      "help": "Length of each observation window in seconds. Changing W starts a new baseline: learning restarts, since samples of another window length are not comparable."
+    },
+    "k_windows": {
+      "label": "Consecutive empty windows (K)",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "help": "How many healthy windows in a row must show unexpectedly low activity before an event is raised. W × K is the confirmation period."
+    },
+    "a_min": {
+      "label": "Minimum expected activity (A_min)",
+      "unit": "tracks per window",
+      "default": 1,
+      "min": 1,
+      "max": 100,
+      "help": "An hour whose expected activity is below this is too quiet to alert on: it shows Low expected activity and raises no event."
+    },
+    "lower_percentile": {
+      "label": "Lower activity percentile",
+      "default": 10,
+      "min": 5,
+      "max": 25,
+      "help": "The percentile of the hour's learned activity that counts as expected. Changing it reuses the existing samples: the baseline is not restarted."
+    },
+    "n_min_baseline": {
+      "label": "Minimum baseline count (N_activity)",
+      "unit": "windows",
+      "default": 30,
+      "min": 10,
+      "max": 1000,
+      "help": "Healthy windows needed for a local hour before it can alert. Changing it reuses the existing samples: the baseline is not restarted."
+    },
+    "timezone": {
+      "label": "Time zone",
+      "default": "Europe/Stockholm",
+      "help": "The time zone whose local hours group the baseline."
+    }
+  },
+  "help_facts": {
+    "enabled": ["learning is off until", "pauses learning", "resumes learning", "compatible"],
+    "window_seconds": ["(new baseline|restarts?)"],
+    "lower_percentile": ["reuses? the existing samples"],
+    "n_min_baseline": ["reuses? the existing samples"],
+    "event": [
+      "suspected",
+      "activity",
+      "(loss|lost|drops?|stops?|absence)",
+      "empty frames?",
+      "(missing|no) (frame )?delivery|frames? (are|is) missing|missing frames",
+      "W\\s*[×x]\\s*K",
+      "(not|never|no)[^.]{0,80}(guarantee|exact|delay)|unknown"
+    ]
+  },
+  "edits": {
+    "main": [{ "setting": "k_windows", "value": 5 }, { "setting": "enabled", "value": false }],
+    "advanced": [
+      { "setting": "window_seconds", "value": 30 },
+      { "setting": "a_min", "value": 2 },
+      { "setting": "lower_percentile", "value": 20 },
+      { "setting": "n_min_baseline", "value": 50 }
+    ],
+    "first_save": [{ "setting": "enabled", "value": true }, { "setting": "k_windows", "value": 2 }],
+    "camera_2": [{ "setting": "k_windows", "value": 6 }],
+    "after": { "setting": "k_windows", "value": 7 }
+  }
+}

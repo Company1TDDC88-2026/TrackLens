@@ -1,0 +1,43 @@
+{
+  "_comment": "Fictional lab files for the sender of #724 (FR-183, IF-008, SC-011, SC-012). cameras are the CT1 sample camera configs: camera 7 (mock-camera.invalid) captures object_track and frame, camera 9 (mock-camera-2.invalid) object_track only. raw_since is UPLINK_RAW_SINCE; hours.before is older and must never be sent. now is the tests' clock (UTC); ages are seconds before it, and the receiver refuses frame files and video older than 590 s. lines are file contents; markers must never appear in the sender's log.",
+  "cameras": [
+    "tests/data/samples_data/ct1/config/camera.json",
+    "tests/data/samples_data/ct1/config/camera_2.json"
+  ],
+  "now": "2026-11-17T09:30:00Z",
+  "raw_since": "2026-11-17T08",
+  "hours": {
+    "before": "2026-11-17T07",
+    "first": "2026-11-17T08",
+    "second": "2026-11-17T09"
+  },
+  "topics": {
+    "track": "com.axis.scene.object_track.v1",
+    "frame": "com.axis.scene.frame.v1",
+    "not_captured": "com.axis.event.v1"
+  },
+  "ages": {
+    "fresh_s": 5,
+    "expiring_s": 585,
+    "expired_s": 600
+  },
+  "run": "1789000000000",
+  "lines": {
+    "first": "{\"fictional\": 1}\n",
+    "next": "{\"fictional\": 2}\n{\"fictional\": 3}\n",
+    "third": "{\"fictional\": 4}\n",
+    "unfinished": "{\"fictional\": 5",
+    "rest": "}\n",
+    "status": "{\"camera_id\": 7, \"connected\": true}\n",
+    "status_next": "{\"camera_id\": 7, \"connected\": false}\n"
+  },
+  "segments": {
+    "first": "fictional segment bytes 1",
+    "second": "fictional segment bytes 2",
+    "unlisted": "fictional segment bytes 3"
+  },
+  "markers": {
+    "password": "fictional-uplink-password-marker",
+    "body": "fictional-body-marker"
+  }
+}

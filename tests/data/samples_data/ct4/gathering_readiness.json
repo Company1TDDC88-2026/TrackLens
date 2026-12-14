@@ -1,0 +1,75 @@
+{
+  "now": "2026-11-17T10:00:00.000000Z",
+  "hour": 11,
+  "settings": {
+    "enabled": true,
+    "gathering_percentile": 0.9,
+    "r_gather": 0.125,
+    "t_confirm": 2,
+    "t_gap": 10,
+    "n_min_group": 3,
+    "n_min_baseline": 10,
+    "learning_window_days": 7,
+    "timezone": "Europe/Stockholm"
+  },
+  "sizes": [
+    3,
+    3,
+    4,
+    4,
+    5,
+    3,
+    3,
+    4,
+    4,
+    5
+  ],
+  "other_sizes": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "percentile": 0.9,
+  "boundary_counts": [
+    9,
+    10,
+    11
+  ],
+  "records_file": "2026-11-17T10.jsonl",
+  "invalid_parameters": [
+    {
+      "hour": -1
+    },
+    {
+      "hour": 24
+    },
+    {
+      "input": "video"
+    },
+    {
+      "gathering_percentile": 0
+    },
+    {
+      "gathering_percentile": 1
+    },
+    {
+      "input": "track"
+    }
+  ],
+  "pairs": [
+    2,
+    2,
+    2,
+    2,
+    2
+  ]
+}

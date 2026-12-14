@@ -1,0 +1,341 @@
+{
+  "approval": "https://gitlab.liu.se/tddc88-2026/company1/-/work_items/158#note_660175",
+  "required": [
+    {
+      "name": "camera_id-missing",
+      "input": {
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "camera_id-null",
+      "input": {
+        "camera_id": null,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "camera_id-empty",
+      "input": {
+        "camera_id": "",
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "object_track_id-empty",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "event_type-missing",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "event_type-null",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": null,
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "event_type-empty",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "detector-missing",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "detector-null",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": null,
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "detector-empty",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "event_time-missing",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "event_time-null",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": null,
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "event_time-empty",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "schema_version-missing",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "schema_version-null",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": null,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "schema_version-empty",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": "",
+        "config_version": "cfg-test",
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "missing-optional",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1
+      }
+    },
+    {
+      "name": "config_version-null",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": null,
+        "baseline_id": null
+      }
+    },
+    {
+      "name": "config_version-empty",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "",
+        "baseline_id": null
+      }
+    }
+  ],
+  "event_time": [
+    {
+      "name": "no-fraction",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "event_time_type": "string"
+    },
+    {
+      "name": "three-decimals",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "event_time_type": "string"
+    },
+    {
+      "name": "utc-offset",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426+00:00",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "event_time_type": "string"
+    },
+    {
+      "name": "space-separator",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24 17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "event_time_type": "string"
+    },
+    {
+      "name": "datetime-object",
+      "input": {
+        "camera_id": 1,
+        "object_track_id": "00000000-0000-4000-8000-000000000001",
+        "event_type": "wrong_direction",
+        "detector": "rule",
+        "zone_id": "whole_frame",
+        "event_time": "2026-09-24T17:32:26.234426Z",
+        "schema_version": 1,
+        "config_version": "cfg-test",
+        "baseline_id": null
+      },
+      "event_time_type": "datetime"
+    }
+  ]
+}

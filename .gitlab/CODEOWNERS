@@ -1,0 +1,20 @@
+# Documentation
+/docs/guidelines @isaka283
+/docs/architecture @prias732 @johlo529
+/docs/qa-plan @dzegr019 @johlo529
+/docs/system-specification @hanhe442 @arvky509 @melki871 @turfr082
+/docs/test-plan @erand459 @johhu973 @hugwa027
+/docs/how-to-test-metrics @hugwa027
+
+# Source code
+/src/ @johhu973 @hugwa027 @erand459 @isama856 @dzegr019 @prias732 @jonbl638 @nilvo233 @gusko433 @leofo500 @ebbka919 @tyrka731 @aleer595 @johla909 @linal488 @johlo529
+/.gitignore @johhu973 @hugwa027 @erand459 @isama856 @dzegr019 @prias732 @jonbl638 @nilvo233 @gusko433 @leofo500 @ebbka919 @tyrka731 @aleer595 @johla909 @linal488 @johlo529
+
+# CI/CD
+/.gitlab-ci.yml @isama856
+
+# Deployment
+/deployment/ @isama856
+
+#Code Owners
+/CODEOWNERS @isaka283

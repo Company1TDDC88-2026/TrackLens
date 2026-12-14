@@ -1,0 +1,18 @@
+{
+  "camera_1": {
+    "learning_enabled": true,
+    "baselines": [
+      { "feature": "direction", "n": 42, "built_at": "2026-11-09T08:15:00Z" },
+      { "feature": "dwell", "n": 17, "built_at": "2026-11-09T09:45:00Z" }
+    ]
+  },
+  "camera_2": {
+    "learning_enabled": false,
+    "baselines": [
+      { "feature": "direction", "n": 8, "built_at": "2026-11-10T10:30:00Z" }
+    ]
+  },
+  "loading": { "learning_enabled": true, "baselines": null },
+  "empty": { "learning_enabled": true, "baselines": [] },
+  "failed": { "learning_enabled": true, "baselines": null }
+}

@@ -1,0 +1,509 @@
+{
+  "complete": {
+    "seed": 1,
+    "held_out": "2026-10-12T00:00:00",
+    "detectors": {
+      "wrong_direction": {
+        "A": {
+          "value": 0.01,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 2,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 3,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "recall": {
+          "1.5": {
+            "hits": 1,
+            "expected": 2
+          },
+          "2.0": {
+            "hits": 1,
+            "expected": 2
+          },
+          "3.0": {
+            "hits": 1,
+            "expected": 2
+          }
+        },
+        "cause": "none"
+      },
+      "long_dwell": {
+        "A": {
+          "value": 0.01,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 2,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 3,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "recall": {
+          "1.5": {
+            "hits": 1,
+            "expected": 2
+          },
+          "2.0": {
+            "hits": 1,
+            "expected": 2
+          },
+          "3.0": {
+            "hits": 1,
+            "expected": 2
+          }
+        },
+        "cause": "none"
+      },
+      "high_speed": {
+        "A": {
+          "value": 0.01,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 2,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 3,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "recall": {
+          "1.5": {
+            "hits": 1,
+            "expected": 2
+          },
+          "2.0": {
+            "hits": 1,
+            "expected": 2
+          },
+          "3.0": {
+            "hits": 1,
+            "expected": 2
+          }
+        },
+        "cause": "none"
+      },
+      "overcrowding": {
+        "A": {
+          "value": 0.01,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 2,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 3,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "recall": {
+          "1.5": {
+            "hits": 1,
+            "expected": 2
+          },
+          "2.0": {
+            "hits": 1,
+            "expected": 2
+          },
+          "3.0": {
+            "hits": 1,
+            "expected": 2
+          }
+        },
+        "cause": "none"
+      },
+      "camera_obstruction": {
+        "A": {
+          "value": 0.01,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 2,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 3,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "recall": null,
+        "cause": "none"
+      },
+      "gathering": {
+        "A": {
+          "value": 0.01,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 2,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 3,
+          "units": 100,
+          "rate": 0.02,
+          "interval": [
+            0,
+            6
+          ],
+          "passed": true
+        },
+        "recall": {
+          "1.5": {
+            "hits": 1,
+            "expected": 2
+          },
+          "2.0": {
+            "hits": 1,
+            "expected": 2
+          },
+          "3.0": {
+            "hits": 1,
+            "expected": 2
+          }
+        },
+        "cause": "none"
+      },
+      "sudden_scatter": {
+        "A": null,
+        "B": null,
+        "C": {
+          "count": 3,
+          "units": null,
+          "rate": null,
+          "interval": null,
+          "passed": null
+        },
+        "recall": null,
+        "cause": "none"
+      }
+    }
+  },
+  "partial": {
+    "seed": 2,
+    "held_out": "2026-10-12T00:00:00",
+    "detectors": {
+      "wrong_direction": {
+        "A": {
+          "value": 0.02,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 4,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 6,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "recall": {
+          "1.5": {
+            "hits": 2,
+            "expected": 4
+          },
+          "2.0": {
+            "hits": 2,
+            "expected": 4
+          }
+        },
+        "cause": "none"
+      },
+      "long_dwell": {
+        "A": {
+          "value": 0.02,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 4,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 6,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "recall": {
+          "1.5": {
+            "hits": 2,
+            "expected": 4
+          },
+          "2.0": {
+            "hits": 2,
+            "expected": 4
+          }
+        },
+        "cause": "none"
+      },
+      "high_speed": {
+        "A": {
+          "value": 0.02,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 4,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 6,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "recall": {
+          "1.5": {
+            "hits": 2,
+            "expected": 4
+          },
+          "2.0": {
+            "hits": 2,
+            "expected": 4
+          }
+        },
+        "cause": "none"
+      },
+      "overcrowding": {
+        "A": {
+          "value": 0.02,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 4,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 6,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "recall": {
+          "1.5": {
+            "hits": 2,
+            "expected": 4
+          },
+          "2.0": {
+            "hits": 2,
+            "expected": 4
+          }
+        },
+        "cause": "none"
+      },
+      "camera_obstruction": {
+        "A": {
+          "value": 0.02,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 4,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 6,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "recall": null,
+        "cause": "none"
+      },
+      "gathering": {
+        "A": {
+          "value": 0.02,
+          "passed": true,
+          "calculated": "fictional"
+        },
+        "B": {
+          "count": 4,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "C": {
+          "count": 6,
+          "units": 200,
+          "rate": 0.02,
+          "interval": [
+            0,
+            10
+          ],
+          "passed": true
+        },
+        "recall": {
+          "1.5": {
+            "hits": 2,
+            "expected": 4
+          },
+          "2.0": {
+            "hits": 2,
+            "expected": 4
+          }
+        },
+        "cause": "none"
+      },
+      "sudden_scatter": {
+        "A": null,
+        "B": null,
+        "C": {
+          "count": 6,
+          "units": null,
+          "rate": null,
+          "interval": null,
+          "passed": null
+        },
+        "recall": null,
+        "cause": "none"
+      }
+    },
+    "missing": {
+      "recall 3.0": "time budget"
+    },
+    "seconds": {
+      "generate": 600.0,
+      "A": 1.0,
+      "C": 900.0,
+      "B": 900.0,
+      "recall 1.5": 1500.0,
+      "recall 2.0": 1500.0
+    }
+  }
+}

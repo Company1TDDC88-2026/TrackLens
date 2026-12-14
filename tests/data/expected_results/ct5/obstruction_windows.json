@@ -1,0 +1,79 @@
+{
+  "description": "The closed windows of each case in tests/data/samples_data/ct5/obstruction_windows.json (#1164, test issue #1172). start, end and closed_by are seconds after origin; closed_by is the frame whose processing returns the window. count is null for an unhealthy window.",
+  "cases": {
+    "alignment": [
+      {"camera_id": 1, "start": -6, "end": 1, "healthy": false, "count": null, "closed_by": 1},
+      {"camera_id": 1, "start": 1, "end": 8, "healthy": true, "count": 0, "closed_by": 8},
+      {"camera_id": 1, "start": 8, "end": 15, "healthy": true, "count": 0, "closed_by": 15},
+      {"camera_id": 1, "start": 15, "end": 22, "healthy": true, "count": 0, "closed_by": 22}
+    ],
+    "boundary": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": true, "count": 1, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": true, "count": 1, "closed_by": 20}
+    ],
+    "distinct": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": true, "count": 3, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": true, "count": 1, "closed_by": 20}
+    ],
+    "empty": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": true, "count": 0, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": true, "count": 0, "closed_by": 20},
+      {"camera_id": 1, "start": 20, "end": 30, "healthy": true, "count": 0, "closed_by": 30}
+    ],
+    "five_seconds": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": true, "count": 0, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": true, "count": 0, "closed_by": 22},
+      {"camera_id": 1, "start": 20, "end": 30, "healthy": true, "count": 0, "closed_by": 30}
+    ],
+    "over_five_seconds": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": false, "count": null, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": true, "count": 0, "closed_by": 20}
+    ],
+    "boundary_gap": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": true, "count": 0, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": false, "count": null, "closed_by": 22.5},
+      {"camera_id": 1, "start": 20, "end": 30, "healthy": false, "count": null, "closed_by": 30},
+      {"camera_id": 1, "start": 30, "end": 40, "healthy": true, "count": 0, "closed_by": 40}
+    ],
+    "reader_gap": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": true, "count": 0, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": false, "count": null, "closed_by": 20},
+      {"camera_id": 1, "start": 20, "end": 30, "healthy": true, "count": 0, "closed_by": 30},
+      {"camera_id": 1, "start": 30, "end": 40, "healthy": true, "count": 0, "closed_by": 40}
+    ],
+    "reader_gap_long": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": true, "count": 0, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": false, "count": null, "closed_by": 61},
+      {"camera_id": 1, "start": 60, "end": 70, "healthy": false, "count": null, "closed_by": 70},
+      {"camera_id": 1, "start": 70, "end": 80, "healthy": true, "count": 0, "closed_by": 80}
+    ],
+    "rejected": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": true, "count": 0, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": false, "count": null, "closed_by": 20},
+      {"camera_id": 1, "start": 20, "end": 30, "healthy": true, "count": 0, "closed_by": 30}
+    ],
+    "incomplete": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": false, "count": null, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": true, "count": 0, "closed_by": 20}
+    ],
+    "two_cameras": [
+      {"camera_id": 1, "start": 0, "end": 10, "healthy": true, "count": 1, "closed_by": 10},
+      {"camera_id": 2, "start": 0, "end": 10, "healthy": true, "count": 1, "closed_by": 10},
+      {"camera_id": 1, "start": 10, "end": 20, "healthy": false, "count": null, "closed_by": 20},
+      {"camera_id": 2, "start": 10, "end": 20, "healthy": true, "count": 1, "closed_by": 20}
+    ]
+  },
+  "readiness": {
+    "case": "rejected",
+    "after": [
+      [9, null],
+      [10, "Available"],
+      [19, "Available"],
+      [20, "Data unavailable"],
+      [29, "Data unavailable"],
+      [30, "Available"]
+    ]
+  },
+  "two_cameras_readiness": {"1": "Data unavailable", "2": "Available"},
+  "runtime_readiness": {"first_file": "Available", "second_file": "Data unavailable"}
+}

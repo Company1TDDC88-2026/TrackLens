@@ -1,0 +1,17 @@
+{
+  "_comment": "Expected texts of the Long dwell baseline chart (#676) for the answers in baseline-distribution.json. hours_pooled [9, 10, 11] reads 09:00 to 12:00. The saved answer is inclusive (of 50 s or longer); the preview is not (longer than 35 s). The inactive texts give n_min - n more tracks. custom_values are typed in quick succession into dwell_percentile to check that the chart is asked at most once per 300 ms.",
+  "hour_label": "Hour",
+  "default_hour": 10,
+  "sentences": {
+    "saved": "Stays of 50 s or longer that start between 09:00 and 12:00 are flagged.",
+    "preview": "Stays longer than 35 s that start between 09:00 and 12:00 are flagged.",
+    "typical": "A typical stay is 35 s."
+  },
+  "fallback": "whole day",
+  "inactive": "Not active: 185 more tracks needed",
+  "empty_inactive": "Not active: 10 more tracks needed",
+  "preview_label": "Preview, not saved",
+  "preview_value": 0.55,
+  "custom_values": ["0.5", "0.51", "0.52", "0.53", "0.54", "0.55"],
+  "throttle_ms": 300
+}

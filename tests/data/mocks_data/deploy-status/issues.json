@@ -1,0 +1,41 @@
+{
+  "rows": {
+    "280": {
+      "iid": 280,
+      "title": "Fictional forbidden zone <img src=x onerror=window.statusInjected=true>",
+      "state": "closed",
+      "web_url": "https://example.test/issues/280",
+      "assignees": [
+        {
+          "username": "example-owner",
+          "email": "fictional-secret"
+        }
+      ],
+      "description": "fictional-secret"
+    },
+    "320": {
+      "iid": 320,
+      "title": "Fictional video buffer",
+      "state": "opened",
+      "web_url": "https://example.test/issues/320",
+      "assignees": [],
+      "description": "fictional-secret"
+    }
+  },
+  "multiIssueTest": "tests/python/level1/ct2/test_rule.py::test_rule",
+  "multiIssues": [
+    "280",
+    "320"
+  ],
+  "batchTestIssueEnd": 301,
+  "annotations": [
+    {
+      "iid": "320",
+      "impact": "Fictional playback gap <img src=x onerror=window.statusInjected=true>",
+      "nextStep": "Reproduce the fictional buffer boundary",
+      "source": "docs/planning/fictional-buffer.md",
+      "commit": "1111111",
+      "observedAt": "2026-10-16T10:00:00+00:00"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Stub openssl for the deploy check's password in scripts/deploy.sh (#332):
+# `rand -hex 32` prints $STUB_CHECK_PASSWORD, `passwd -6 -stdin` a fixed line
+# in the SHA-crypt shape. macOS's LibreSSL has no -6, so the tests do not use
+# the real one. Every value is fictional.
+case "$*" in
+"rand -hex 32") printf '%s\n' "$STUB_CHECK_PASSWORD" ;;
+"passwd -6 -stdin")
+	cat >/dev/null
+	printf '%s\n' '$6$fictionalsalt$fictionalhash'
+	;;
+*)
+	echo "stub openssl: unexpected arguments: $*" >&2
+	exit 1
+	;;
+esac

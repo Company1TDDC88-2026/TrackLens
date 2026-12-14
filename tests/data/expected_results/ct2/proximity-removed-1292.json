@@ -1,0 +1,7 @@
+{
+  "description": "Expected Wrong way and Long dwell files of camera 1 for 49-CT2-14 (#1292), the same as 46-293 gave before #1292 (tests/data/samples_data/ct2/proximity-removed-1292): tracks 063, 071 and 070 by Wrong way, and 072, 073, 074 and the two 30 s stays of added-tracks.jsonl by Long dwell.",
+  "other_detectors": {
+    "wrong_direction.statistical.jsonl": {"sha256": "c51b3c61bf888dcd13d07686ffc9173cfe4c6a5e0db225cf6973f5be2aeb5c22", "events": 3},
+    "long_dwell.statistical.jsonl": {"sha256": "f240408be3bc554a0259bf17a0f6509379dfa88c9c971b6a1660d3e68c0449f4", "events": 5}
+  }
+}

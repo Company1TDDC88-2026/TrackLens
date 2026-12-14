@@ -1,0 +1,80 @@
+{
+  "base": "2026-11-17T10:30:00.000000Z",
+  "seed_base": "2026-11-17T10:29:00.000000Z",
+  "settings": {
+    "version": "fictional-scatter-frames-v1",
+    "enabled": true,
+    "r_origin": 0.1,
+    "t_window": 3,
+    "speed_floor": 0.7,
+    "n_min_scatter": 3,
+    "n_min_baseline": 50,
+    "learning_window_days": 7,
+    "scatter_percentile": 0.98,
+    "sensitivity_level": "rare",
+    "timezone": "Europe/Stockholm"
+  },
+  "seeds": {
+    "ready": [[3, 0, 50]],
+    "low_rank": [[3, 3, 50, 1.0]],
+    "insufficient": [[3, 0, 49]]
+  },
+  "not_qualifying": {
+    "low_value": {"scenario": "scatter2", "seeds": "ready"},
+    "low_rank": {"scenario": "scatter3", "seeds": "low_rank"},
+    "insufficient": {"scenario": "scatter3", "seeds": "insufficient"}
+  },
+  "restart_after": 6.5,
+  "checkpoint_after": 6.5,
+  "replacement_settings": {"sensitivity_level": "custom", "scatter_percentile": 0.5},
+  "media_base_offset_s": -4,
+  "image_event": {
+    "object_track_id": "00000000-0000-4000-8000-00000000000a",
+    "related_track_id": null,
+    "event_type": "sudden_scatter",
+    "detector": "statistical",
+    "class_type": "Human",
+    "zone_id": null,
+    "schema_version": 1,
+    "config_version": "fictional-scatter-frames-v1",
+    "attributes": {
+      "track_ids": ["00000000-0000-4000-8000-00000000000a", "00000000-0000-4000-8000-00000000000b", "00000000-0000-4000-8000-00000000000c"],
+      "origin": [0.5, 0.5]
+    },
+    "anomaly": {
+      "feature_name": "scatter_size",
+      "value": 3,
+      "percentile_rank": 1.0,
+      "threshold": 0.98,
+      "baseline_id": "fictional-frame-baseline",
+      "n": 50
+    }
+  },
+  "scenarios": {
+    "scatter3": {
+      "end": 12,
+      "tracks": {
+        "00000000-0000-4000-8000-00000000000a": {"path": [[0, 0.41, 0.5], [4, 0.41, 0.5], [7, 0.05, 0.5], [12, 0.05, 0.5]]},
+        "00000000-0000-4000-8000-00000000000b": {"path": [[0, 0.5, 0.55], [4, 0.5, 0.55], [7, 0.5, 0.91], [12, 0.5, 0.91]]},
+        "00000000-0000-4000-8000-00000000000c": {"path": [[0, 0.59, 0.5], [4, 0.59, 0.5], [7, 0.95, 0.5], [12, 0.95, 0.5]]}
+      }
+    },
+    "scatter2": {
+      "end": 12,
+      "tracks": {
+        "00000000-0000-4000-8000-00000000000a": {"path": [[0, 0.41, 0.5], [4, 0.41, 0.5], [7, 0.05, 0.5], [12, 0.05, 0.5]]},
+        "00000000-0000-4000-8000-00000000000b": {"path": [[0, 0.5, 0.55], [4, 0.5, 0.55], [7, 0.5, 0.91], [12, 0.5, 0.91]]},
+        "00000000-0000-4000-8000-00000000000c": {"path": [[0, 0.59, 0.5], [12, 0.59, 0.5]]}
+      }
+    },
+    "repeat": {
+      "end": 12,
+      "tracks": {
+        "00000000-0000-4000-8000-00000000000a": {"path": [[0, 0.41, 0.5], [4, 0.41, 0.5], [7, 0.05, 0.5], [12, 0.05, 0.5]]},
+        "00000000-0000-4000-8000-00000000000b": {"path": [[0, 0.5, 0.55], [4, 0.5, 0.55], [7, 0.5, 0.91], [12, 0.5, 0.91]]},
+        "00000000-0000-4000-8000-00000000000c": {"path": [[0, 0.59, 0.5], [4, 0.59, 0.5], [7, 0.95, 0.5], [12, 0.95, 0.5]]},
+        "00000000-0000-4000-8000-00000000000d": {"path": [[0, 0.68, 0.5], [3.5, 0.68, 0.5], [6.5, 0.92, 0.5], [12, 0.92, 0.5]]}
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "enabled": {"default": false, "allowed": {"values": [true, false]}},
+    "max_gap_seconds": {
+        "allowed": {
+            "min_exclusive": 0
+        },
+        "default": 2
+    },
+    "handover_window": {
+        "allowed": {
+            "min_exclusive": 0,
+            "max": 600
+        },
+        "default": 10
+    },
+    "meeting_margin": {
+        "allowed": {
+            "min": 0
+        },
+        "default": 0.5
+    },
+    "minimum_time_seen": {
+        "allowed": {
+            "min": 0
+        },
+        "default": 1
+    },
+    "no_bag_time": {
+        "allowed": {
+            "min_exclusive": 0
+        },
+        "default": 2
+    },
+    "bag_window": {
+        "allowed": {
+            "min_exclusive": 0
+        },
+        "default": 2
+    },
+    "bag_frame_count": {
+        "allowed": {
+            "min": 1
+        },
+        "default": 5
+    },
+    "minimum_class_score": {
+        "allowed": {
+            "min": 0,
+            "max": 1
+        },
+        "default": 0.75
+    }
+}

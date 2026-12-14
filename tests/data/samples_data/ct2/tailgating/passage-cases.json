@@ -1,0 +1,110 @@
+{
+  "camera": 7,
+  "other_camera": 9,
+  "valid": {
+    "grid_resolution": {"rows": 6, "columns": 8},
+    "source_cells": [{"row": 4, "column": 2}, {"row": 4, "column": 3}],
+    "destination_cells": [{"row": 1, "column": 2}, {"row": 1, "column": 3}],
+    "min_delta": 0.5,
+    "max_delta": 4,
+    "enabled": true
+  },
+  "replacement": {
+    "grid_resolution": {"rows": 4, "columns": 5},
+    "source_cells": [{"row": 3, "column": 0}],
+    "destination_cells": [{"row": 0, "column": 4}],
+    "min_delta": 1,
+    "max_delta": 10,
+    "enabled": false
+  },
+  "third": {
+    "grid_resolution": {"rows": 3, "columns": 3},
+    "source_cells": [{"row": 2, "column": 1}],
+    "destination_cells": [{"row": 0, "column": 1}],
+    "min_delta": 2,
+    "max_delta": 3,
+    "enabled": true
+  },
+  "valid_for_other_camera": {
+    "grid_resolution": {"rows": 3, "columns": 4},
+    "source_cells": [{"row": 2, "column": 0}],
+    "destination_cells": [{"row": 0, "column": 3}],
+    "min_delta": 0,
+    "max_delta": 2.5,
+    "enabled": true
+  },
+  "boundaries": {
+    "min_delta_zero": {
+      "grid_resolution": {"rows": 6, "columns": 8},
+      "source_cells": [{"row": 4, "column": 2}],
+      "destination_cells": [{"row": 1, "column": 2}],
+      "min_delta": 0,
+      "max_delta": 4,
+      "enabled": true
+    },
+    "min_delta_equal_to_max_delta": {
+      "grid_resolution": {"rows": 6, "columns": 8},
+      "source_cells": [{"row": 4, "column": 2}],
+      "destination_cells": [{"row": 1, "column": 2}],
+      "min_delta": 3,
+      "max_delta": 3,
+      "enabled": true
+    },
+    "both_deltas_zero": {
+      "grid_resolution": {"rows": 6, "columns": 8},
+      "source_cells": [{"row": 4, "column": 2}],
+      "destination_cells": [{"row": 1, "column": 2}],
+      "min_delta": 0,
+      "max_delta": 0,
+      "enabled": true
+    },
+    "max_delta_sixty": {
+      "grid_resolution": {"rows": 6, "columns": 8},
+      "source_cells": [{"row": 4, "column": 2}],
+      "destination_cells": [{"row": 1, "column": 2}],
+      "min_delta": 0,
+      "max_delta": 60,
+      "enabled": false
+    },
+    "both_deltas_sixty": {
+      "grid_resolution": {"rows": 6, "columns": 8},
+      "source_cells": [{"row": 4, "column": 2}],
+      "destination_cells": [{"row": 1, "column": 2}],
+      "min_delta": 60,
+      "max_delta": 60,
+      "enabled": true
+    },
+    "fractional_deltas": {
+      "grid_resolution": {"rows": 6, "columns": 8},
+      "source_cells": [{"row": 4, "column": 2}],
+      "destination_cells": [{"row": 1, "column": 2}],
+      "min_delta": 0.25,
+      "max_delta": 59.75,
+      "enabled": true
+    },
+    "cells_in_first_and_last_row_and_column": {
+      "grid_resolution": {"rows": 6, "columns": 8},
+      "source_cells": [{"row": 5, "column": 7}],
+      "destination_cells": [{"row": 0, "column": 0}],
+      "min_delta": 1,
+      "max_delta": 4,
+      "enabled": true
+    },
+    "one_by_two_grid": {
+      "grid_resolution": {"rows": 1, "columns": 2},
+      "source_cells": [{"row": 0, "column": 0}],
+      "destination_cells": [{"row": 0, "column": 1}],
+      "min_delta": 1,
+      "max_delta": 4,
+      "enabled": true
+    },
+    "every_other_cell_in_a_and_b": {
+      "grid_resolution": {"rows": 2, "columns": 2},
+      "source_cells": [{"row": 1, "column": 0}, {"row": 1, "column": 1}],
+      "destination_cells": [{"row": 0, "column": 0}, {"row": 0, "column": 1}],
+      "min_delta": 1,
+      "max_delta": 4,
+      "enabled": true
+    }
+  }
+}

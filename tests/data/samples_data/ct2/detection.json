@@ -1,0 +1,133 @@
+{
+  "grid_resolution": {"rows": 3, "columns": 3},
+  "non_person_classes": ["Head", "Bike"],
+  "boxes": {
+    "source": {"left": 0.10, "top": 0.45, "right": 0.22, "bottom": 0.55},
+    "destination": {"left": 0.77, "top": 0.45, "right": 0.89, "bottom": 0.55},
+    "alternate_source": {"left": 0.10, "top": 0.10, "right": 0.22, "bottom": 0.22},
+    "alternate_destination": {"left": 0.77, "top": 0.77, "right": 0.89, "bottom": 0.89},
+    "outside": {"left": 0.44, "top": 0.10, "right": 0.56, "bottom": 0.22},
+    "neutral": {"left": 0.44, "top": 0.77, "right": 0.56, "bottom": 0.89}
+  },
+  "base_track": {
+    "record_type": "track_completed",
+    "schema_version": 1,
+    "record_id": "1111111111111111",
+    "camera_id": 1,
+    "published_at": "2026-10-06T09:00:05.000000Z",
+    "source_topic": "com.axis.scene.object_track.v1",
+    "payload": {
+      "track_id": "00000000-0000-4000-8000-000000000101",
+      "start_time": "2026-10-06T09:00:00.000000Z",
+      "end_time": "2026-10-06T09:00:03.000000Z",
+      "duration_s": 3,
+      "class_type": "Human",
+      "class_score": 0.9,
+      "classes": [{"type": "Human", "score": 0.9, "attributes": {}}],
+      "path": [],
+      "frame_track_ids": []
+    }
+  },
+  "configurations": {
+    "forward": {
+      "camera_id": 1,
+      "grid_resolution": {"rows": 3, "columns": 3},
+      "source_cells": [{"row": 1, "column": 0}],
+      "destination_cells": [{"row": 1, "column": 2}],
+      "version": "ct2-forward"
+    },
+    "multiple": {
+      "camera_id": 1,
+      "grid_resolution": {"rows": 3, "columns": 3},
+      "source_cells": [{"row": 1, "column": 0}, {"row": 0, "column": 0}],
+      "destination_cells": [{"row": 1, "column": 2}, {"row": 2, "column": 2}],
+      "version": "ct2-multiple"
+    },
+    "reverse_camera": {
+      "camera_id": 2,
+      "grid_resolution": {"rows": 3, "columns": 3},
+      "source_cells": [{"row": 1, "column": 2}],
+      "destination_cells": [{"row": 1, "column": 0}],
+      "version": "ct2-reverse"
+    }
+  },
+  "scenarios": {
+    "source_then_destination": [
+      {"box": "source", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "destination", "t": "2026-10-06T09:00:01.000000Z"}
+    ],
+    "destination_source_destination": [
+      {"box": "destination", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "source", "t": "2026-10-06T09:00:01.000000Z"},
+      {"box": "destination", "t": "2026-10-06T09:00:02.000000Z"}
+    ],
+    "outside_source_destination_outside": [
+      {"box": "outside", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "source", "t": "2026-10-06T09:00:01.000000Z"},
+      {"box": "destination", "t": "2026-10-06T09:00:02.000000Z"},
+      {"box": "neutral", "t": "2026-10-06T09:00:03.000000Z"}
+    ],
+    "alternate_source_then_alternate_destination": [
+      {"box": "alternate_source", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "alternate_destination", "t": "2026-10-06T09:00:01.000000Z"}
+    ],
+    "source_then_alternate_destination": [
+      {"box": "source", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "alternate_destination", "t": "2026-10-06T09:00:01.000000Z"}
+    ],
+    "alternate_source_then_destination": [
+      {"box": "alternate_source", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "destination", "t": "2026-10-06T09:00:01.000000Z"}
+    ],
+    "destination_then_source": [
+      {"box": "destination", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "source", "t": "2026-10-06T09:00:01.000000Z"}
+    ],
+    "source_only": [
+      {"box": "source", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "neutral", "t": "2026-10-06T09:00:01.000000Z"}
+    ],
+    "destination_only": [
+      {"box": "outside", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "destination", "t": "2026-10-06T09:00:01.000000Z"}
+    ],
+    "neither": [
+      {"box": "outside", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "neutral", "t": "2026-10-06T09:00:01.000000Z"}
+    ],
+    "source_destination_outside_destination": [
+      {"box":"source","t":"2026-10-06T09:00:00.000000Z"},
+      {"box":"destination","t":"2026-10-06T09:00:01.000000Z"},
+      {"box":"outside","t":"2026-10-06T09:00:02.000000Z"},
+      {"box":"destination","t":"2026-10-06T09:00:03.000000Z"}
+    ],
+    "two_passages": [
+      {"box":"source","t":"2026-10-06T09:00:00.000000Z"},
+      {"box":"destination","t":"2026-10-06T09:00:01.000000Z"},
+      {"box":"source","t":"2026-10-06T09:00:02.000000Z"},
+      {"box":"destination","t":"2026-10-06T09:00:03.000000Z"}
+    ],
+    "destination_stay": [
+      {"box":"source","t":"2026-10-06T09:00:00.000000Z"},
+      {"box":"destination","t":"2026-10-06T09:00:01.000000Z"},
+      {"box":"destination","t":"2026-10-06T09:00:02.000000Z"},
+      {"box":"destination","t":"2026-10-06T09:00:03.000000Z"}
+    ],
+    "multiple_sources": [
+      {"box":"source","t":"2026-10-06T09:00:00.000000Z"},
+      {"box":"source","t":"2026-10-06T09:00:01.000000Z"},
+      {"box":"alternate_source","t":"2026-10-06T09:00:02.000000Z"},
+      {"box":"destination","t":"2026-10-06T09:00:03.000000Z"}
+    ],
+    "destination_cells_stay": [
+      {"box":"source","t":"2026-10-06T09:00:00.000000Z"},
+      {"box":"destination","t":"2026-10-06T09:00:01.000000Z"},
+      {"box":"alternate_destination","t":"2026-10-06T09:00:02.000000Z"},
+      {"box":"destination","t":"2026-10-06T09:00:03.000000Z"}
+    ],
+    "equal_timestamp": [
+      {"box": "source", "t": "2026-10-06T09:00:00.000000Z"},
+      {"box": "destination", "t": "2026-10-06T09:00:00.000000Z"}
+    ]
+  }
+}

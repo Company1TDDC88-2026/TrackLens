@@ -1,0 +1,34 @@
+{
+  "description": "Fictional PUT /cameras/{id}/rules/camera_obstruction answers for Camera obstruction's save feedback in Admin (FR-211, #1166, test issue #1184). The saved settings are in camera-obstruction-settings.json. validation is a 422 with errors per field, one of them the W × K limit of #1170 (540 s); failure a 500; conflict a 409 whose current_version must never be sent. current is the saved file another operator wrote, read again after the conflict.",
+  "edits": [{ "setting": "k_windows", "value": 5 }],
+  "validation": {
+    "edits": [{ "setting": "window_seconds", "value": 120 }, { "setting": "k_windows", "value": 6 }],
+    "answer": {
+      "status": 422,
+      "body": {
+        "errors": [
+          { "field": "window_seconds", "message": "W × K must be at most 540 seconds (120 × 6 = 720)." },
+          { "field": "k_windows", "message": "K × W must be at most 540 seconds; lower K or W." }
+        ]
+      }
+    },
+    "untouched": "a_min",
+    "corrected": { "setting": "k_windows", "value": 4 }
+  },
+  "failure": { "status": 500, "body": { "error": "internal_error" } },
+  "offline_edit": { "setting": "k_windows", "value": 6 },
+  "conflict": { "status": 409, "body": { "error": "version_conflict", "current_version": "obstruction-c1-v9" } },
+  "current": {
+    "version": "obstruction-c1-v9",
+    "enabled": false,
+    "window_seconds": 30,
+    "k_windows": 2,
+    "a_min": 2,
+    "lower_percentile": 12,
+    "n_min_baseline": 35,
+    "timezone": "Europe/Stockholm",
+    "baseline_reset": null
+  },
+  "after_reload_edit": { "setting": "k_windows", "value": 8 },
+  "camera_2_edit": { "setting": "k_windows", "value": 9 }
+}

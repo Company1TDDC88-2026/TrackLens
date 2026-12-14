@@ -1,0 +1,9 @@
+{
+  "_comment": "Selecting a Home row for the evidence card (#683, FR-035). Events are ids of page-events.json, newest first as Home lists them; arrivals are published while Home is open. five fills the five rows; out_of_view's arrival pushes the last row out. card_title is the card's new title.",
+  "five": ["recent", "older", "day", "week", "outside"],
+  "four": ["older", "day", "week", "outside"],
+  "first_arrival": "recent",
+  "arrival": "partial",
+  "card_title": "Event evidence",
+  "event_label": "Wrong way"
+}

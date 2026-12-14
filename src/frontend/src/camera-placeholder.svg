@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#5b6066"/>
+  <path d="M0 360 L250 150 H390 L640 360 Z" fill="#6d7278"/>
+  <text x="320" y="70" fill="#eef0f2" font-family="system-ui, sans-serif" font-size="22" text-anchor="middle">Camera image placeholder</text>
+  <text x="320" y="100" fill="#d3d6da" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">No camera still yet. Use Take new still.</text>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "event_time": "2026-11-18T10:00:11.000000Z",
+  "frame_box": {
+    "left": 0.40625,
+    "top": 0.46875,
+    "right": 0.59375,
+    "bottom": 0.53125
+  },
+  "track_box": {
+    "left": 0.44875,
+    "top": 0.44875,
+    "right": 0.55125,
+    "bottom": 0.53125
+  },
+  "anomaly": {
+    "feature_name": "group_size",
+    "value": 3,
+    "percentile_rank": 0.5,
+    "threshold": 0.5,
+    "group_size_threshold": 3,
+    "n": 2
+  }
+}

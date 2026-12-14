@@ -1,0 +1,21 @@
+{
+  "camera_id": 7,
+  "unknown_camera_id": 8,
+  "now": 1791480000.0,
+  "width": 64,
+  "height": 48,
+  "segments": [
+    {
+      "file": "older.ts",
+      "start_offset": -2,
+      "end_offset": -1
+    },
+    {
+      "file": "newest.ts",
+      "start_offset": -1,
+      "end_offset": 0
+    }
+  ],
+  "fresh_seconds": 0,
+  "stale_seconds": 60
+}

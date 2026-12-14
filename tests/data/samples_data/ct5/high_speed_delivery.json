@@ -1,0 +1,85 @@
+{
+  "_comment": "Fictional High speed events for #920 (test issue #958) in #901's event shape, without event_id: the test computes it with company1.store.event_id, with baseline_id for statistics only. Times are UTC.",
+  "events": {
+    "rule_vehicle_first": {
+      "camera_id": 7,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000f1",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T09:00:02.250000Z",
+      "class_type": "Vehicle",
+      "bounding_box": {"left": 0.3125, "top": 0.4375, "right": 0.4375, "bottom": 0.5625},
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {"confirmation_time": 2, "speed": 0.45, "speed_unit": "image units per second", "threshold": 0.4},
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "a1b2c3d4e5f60718"
+    },
+    "rule_vehicle_second": {
+      "camera_id": 7,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000f1",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T09:00:09.750000Z",
+      "class_type": "Vehicle",
+      "bounding_box": {"left": 0.5, "top": 0.4375, "right": 0.625, "bottom": 0.5625},
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {"confirmation_time": 2, "speed": 0.53, "speed_unit": "image units per second", "threshold": 0.4},
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "a1b2c3d4e5f60718"
+    },
+    "statistical_vehicle": {
+      "camera_id": 7,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000f2",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T09:00:02.000000Z",
+      "class_type": "Vehicle",
+      "bounding_box": {"left": 0.3125, "top": 0.4375, "right": 0.4375, "bottom": 0.5625},
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {"confirmation_time": 2, "speed": 0.62, "speed_unit": "image units per second", "threshold": 0.47, "baseline_id": "7f3e9a1c2b4d6e80", "percentile": 95},
+      "detector": "statistical",
+      "anomaly": {"reason": "Faster than 95 % of Vehicle tracks at camera 7 in this hour"},
+      "schema_version": 1,
+      "config_version": "a1b2c3d4e5f60718"
+    },
+    "rule_human": {
+      "camera_id": 7,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000f3",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T09:01:04.000000Z",
+      "class_type": "Human",
+      "bounding_box": {"left": 0.5, "top": 0.25, "right": 0.5625, "bottom": 0.4375},
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {"confirmation_time": 2, "speed": 0.27, "speed_unit": "image units per second", "threshold": 0.2},
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "a1b2c3d4e5f60718"
+    },
+    "statistical_human_other_camera": {
+      "camera_id": 9,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000f4",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T09:02:00.500000Z",
+      "class_type": "Human",
+      "bounding_box": {"left": 0.625, "top": 0.25, "right": 0.6875, "bottom": 0.4375},
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {"confirmation_time": 3, "speed": 0.21, "speed_unit": "image units per second", "threshold": 0.17, "baseline_id": "0c5d8e2f4a6b1c39", "percentile": 98},
+      "detector": "statistical",
+      "anomaly": {"reason": "Faster than 98 % of Human tracks at camera 9 in this hour"},
+      "schema_version": 1,
+      "config_version": "9e8d7c6b5a4f3e21"
+    }
+  },
+  "files": {
+    "rule": "high_speed.rule.jsonl",
+    "statistical": "high_speed.statistical.jsonl"
+  },
+  "event_time_format": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+}

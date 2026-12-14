@@ -1,0 +1,545 @@
+{
+  "_comment": "Synthetic #1102 review fixture. Input: samples_data/ct1/baseline-distribution/high-speed.json. Worked-out thresholds: Vehicle P95 0.28, P90 0.27; Human P90 0.15. Twenty equal-width bins; inactive Vehicle hour 8 retains bins with null flags.",
+  "cases": [
+    {
+      "query": "class=Vehicle&hour=9&percentile=95",
+      "answer": {
+        "baseline_id": "hsdist1base0001",
+        "class": "Vehicle",
+        "hour": 9,
+        "n": 20,
+        "n_min": 10,
+        "active": true,
+        "percentile": 95,
+        "threshold": 0.28,
+        "bins": [
+          {
+            "from": 0.1,
+            "to": 0.1095,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1095,
+            "to": 0.119,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.119,
+            "to": 0.1285,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1285,
+            "to": 0.138,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.138,
+            "to": 0.1475,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1475,
+            "to": 0.157,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.157,
+            "to": 0.16649999999999998,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.16649999999999998,
+            "to": 0.176,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.176,
+            "to": 0.1855,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1855,
+            "to": 0.19499999999999998,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.19499999999999998,
+            "to": 0.2045,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.2045,
+            "to": 0.21399999999999997,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.21399999999999997,
+            "to": 0.22349999999999998,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.22349999999999998,
+            "to": 0.23299999999999998,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.23299999999999998,
+            "to": 0.24249999999999997,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.24249999999999997,
+            "to": 0.252,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.252,
+            "to": 0.26149999999999995,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.26149999999999995,
+            "to": 0.27099999999999996,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.27099999999999996,
+            "to": 0.28049999999999997,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.28049999999999997,
+            "to": 0.2899999999999999,
+            "count": 1,
+            "flagged": true
+          }
+        ]
+      }
+    },
+    {
+      "query": "class=Vehicle&hour=9&percentile=90",
+      "answer": {
+        "baseline_id": "hsdist1base0001",
+        "class": "Vehicle",
+        "hour": 9,
+        "n": 20,
+        "n_min": 10,
+        "active": true,
+        "percentile": 90,
+        "threshold": 0.27,
+        "bins": [
+          {
+            "from": 0.1,
+            "to": 0.1095,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1095,
+            "to": 0.119,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.119,
+            "to": 0.1285,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1285,
+            "to": 0.138,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.138,
+            "to": 0.1475,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1475,
+            "to": 0.157,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.157,
+            "to": 0.16649999999999998,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.16649999999999998,
+            "to": 0.176,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.176,
+            "to": 0.1855,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1855,
+            "to": 0.19499999999999998,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.19499999999999998,
+            "to": 0.2045,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.2045,
+            "to": 0.21399999999999997,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.21399999999999997,
+            "to": 0.22349999999999998,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.22349999999999998,
+            "to": 0.23299999999999998,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.23299999999999998,
+            "to": 0.24249999999999997,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.24249999999999997,
+            "to": 0.252,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.252,
+            "to": 0.26149999999999995,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.26149999999999995,
+            "to": 0.27099999999999996,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.27099999999999996,
+            "to": 0.28049999999999997,
+            "count": 1,
+            "flagged": true
+          },
+          {
+            "from": 0.28049999999999997,
+            "to": 0.2899999999999999,
+            "count": 1,
+            "flagged": true
+          }
+        ]
+      }
+    },
+    {
+      "query": "class=Human&hour=9&percentile=90",
+      "answer": {
+        "baseline_id": "hsdist1base0001",
+        "class": "Human",
+        "hour": 9,
+        "n": 12,
+        "n_min": 10,
+        "active": true,
+        "percentile": 90,
+        "threshold": 0.15,
+        "bins": [
+          {
+            "from": 0.05,
+            "to": 0.0555,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.0555,
+            "to": 0.061,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.061,
+            "to": 0.0665,
+            "count": 0,
+            "flagged": false
+          },
+          {
+            "from": 0.0665,
+            "to": 0.07200000000000001,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.07200000000000001,
+            "to": 0.0775,
+            "count": 0,
+            "flagged": false
+          },
+          {
+            "from": 0.0775,
+            "to": 0.083,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.083,
+            "to": 0.0885,
+            "count": 0,
+            "flagged": false
+          },
+          {
+            "from": 0.0885,
+            "to": 0.094,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.094,
+            "to": 0.0995,
+            "count": 0,
+            "flagged": false
+          },
+          {
+            "from": 0.0995,
+            "to": 0.105,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.105,
+            "to": 0.1105,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1105,
+            "to": 0.116,
+            "count": 0,
+            "flagged": false
+          },
+          {
+            "from": 0.116,
+            "to": 0.1215,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1215,
+            "to": 0.127,
+            "count": 0,
+            "flagged": false
+          },
+          {
+            "from": 0.127,
+            "to": 0.1325,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1325,
+            "to": 0.138,
+            "count": 0,
+            "flagged": false
+          },
+          {
+            "from": 0.138,
+            "to": 0.14350000000000002,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.14350000000000002,
+            "to": 0.149,
+            "count": 0,
+            "flagged": false
+          },
+          {
+            "from": 0.149,
+            "to": 0.1545,
+            "count": 1,
+            "flagged": false
+          },
+          {
+            "from": 0.1545,
+            "to": 0.15999999999999998,
+            "count": 1,
+            "flagged": true
+          }
+        ]
+      }
+    },
+    {
+      "query": "class=Vehicle&hour=8&percentile=95",
+      "answer": {
+        "baseline_id": "hsdist1base0001",
+        "class": "Vehicle",
+        "hour": 8,
+        "n": 5,
+        "n_min": 10,
+        "active": false,
+        "percentile": 95,
+        "threshold": null,
+        "bins": [
+          {
+            "from": 0.12,
+            "to": 0.1245,
+            "count": 1,
+            "flagged": null
+          },
+          {
+            "from": 0.1245,
+            "to": 0.129,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.129,
+            "to": 0.1335,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.1335,
+            "to": 0.13799999999999998,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.13799999999999998,
+            "to": 0.1425,
+            "count": 1,
+            "flagged": null
+          },
+          {
+            "from": 0.1425,
+            "to": 0.147,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.147,
+            "to": 0.1515,
+            "count": 1,
+            "flagged": null
+          },
+          {
+            "from": 0.1515,
+            "to": 0.156,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.156,
+            "to": 0.16049999999999998,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.16049999999999998,
+            "to": 0.16499999999999998,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.16499999999999998,
+            "to": 0.16949999999999998,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.16949999999999998,
+            "to": 0.174,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.174,
+            "to": 0.1785,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.1785,
+            "to": 0.183,
+            "count": 1,
+            "flagged": null
+          },
+          {
+            "from": 0.183,
+            "to": 0.1875,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.1875,
+            "to": 0.192,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.192,
+            "to": 0.1965,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.1965,
+            "to": 0.20099999999999998,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.20099999999999998,
+            "to": 0.2055,
+            "count": 0,
+            "flagged": null
+          },
+          {
+            "from": 0.2055,
+            "to": 0.21,
+            "count": 1,
+            "flagged": null
+          }
+        ]
+      }
+    }
+  ]
+}

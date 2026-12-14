@@ -1,0 +1,20 @@
+{
+  "camera_id": 1,
+  "start": 1790000000.0,
+  "segments": ["red", "red", "red", "green"],
+  "segment_s": 1.0,
+  "pre_s": 2.0,
+  "post_s": 1.0,
+  "now_offset_s": 100.0,
+  "width": 64,
+  "height": 48,
+  "event_box": {"left": 0.625, "top": 0.125, "right": 0.8125, "bottom": 0.375},
+  "event_box_edge_pixels": [[46, 6], [40, 12], [51, 12], [46, 17]],
+  "event_box_interior_pixel": [46, 12],
+  "events": {
+    "red": {"event_id": "evt_image_red", "offset_s": 2.5, "color": "red"},
+    "green": {"event_id": "evt_image_green", "offset_s": 3.5, "color": "green"},
+    "after_video": {"event_id": "evt_image_after_video", "offset_s": 4.6},
+    "old": {"event_id": "evt_image_old", "offset_s": -3600.0}
+  }
+}

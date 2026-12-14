@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-11-05T02:25:00+00:00",
+  "pipeline": {
+    "id": "261000",
+    "url": "https://gitlab.liu.se/tddc88-2026/company1/-/pipelines/261000",
+    "commit": "0123456789abcdef0123456789abcdef01234567"
+  },
+  "suites": [
+    {
+      "suite": "capacity",
+      "state": "missing",
+      "measuredAt": null
+    },
+    {
+      "suite": "fuzz",
+      "state": "invalid",
+      "measuredAt": null
+    },
+    {
+      "suite": "latency",
+      "state": "available",
+      "measuredAt": "2026-11-05T02:14:52+00:00"
+    },
+    {
+      "suite": "smoke",
+      "state": "available",
+      "measuredAt": "2026-11-05T02:01:10+00:00"
+    }
+  ],
+  "metrics": [
+    {
+      "suite": "latency",
+      "goal": "Performance",
+      "name": "Notification latency p95",
+      "unit": "s",
+      "target": "<= 1 s",
+      "requirement": "NFR-001",
+      "group": "Notification latency",
+      "wt": "47-1",
+      "what": "95 % of the 30 events were at or below this latency. With 30 events it is in practice the second-slowest event.",
+      "why": "If p95 climbs toward the target while max still passes, max is likely to miss soon.",
+      "value": 0.62,
+      "met": true
+    },
+    {
+      "suite": "latency",
+      "goal": "Performance",
+      "name": "Clip latency p95",
+      "unit": "s",
+      "target": "<= 2 s",
+      "requirement": "NFR-002 | #122",
+      "group": "Clip latency",
+      "wt": "47-2",
+      "what": "95 % of the 30 events were at or below this latency.",
+      "why": null,
+      "value": 15.8,
+      "met": false
+    },
+    {
+      "suite": "latency",
+      "goal": "Performance",
+      "name": "Replay runs completed",
+      "unit": null,
+      "target": null,
+      "requirement": null,
+      "group": null,
+      "wt": null,
+      "what": null,
+      "why": null,
+      "value": null,
+      "met": null
+    },
+    {
+      "suite": "smoke",
+      "goal": "Pipeline",
+      "name": "Nightly pipeline ran",
+      "unit": "",
+      "target": "1",
+      "requirement": "Test plan: testing on main",
+      "group": null,
+      "wt": null,
+      "what": null,
+      "why": null,
+      "value": 1,
+      "met": true
+    }
+  ],
+  "history": []
+}

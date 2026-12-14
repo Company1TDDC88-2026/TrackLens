@@ -1,0 +1,127 @@
+{
+  "_comment": "Fictional GET /health/cameras entries (#324) and the time a mocked PUT /events/{id}/reviewed records (#264).",
+  "now": "2026-10-07T12:00:00Z",
+  "reviewed_at": "2026-10-07T12:00:00.000000Z",
+  "all_ok": [
+    {
+      "camera_id": 1,
+      "metadata": {
+        "ok": true,
+        "since": "2026-10-07T08:00:00Z",
+        "reason": null,
+        "http_status": null
+      },
+      "video": {
+        "ok": true,
+        "age_s": 1.2
+      }
+    },
+    {
+      "camera_id": 2,
+      "metadata": {
+        "ok": true,
+        "since": "2026-10-07T08:00:00Z",
+        "reason": null,
+        "http_status": null
+      },
+      "video": {
+        "ok": true,
+        "age_s": 0.8
+      }
+    }
+  ],
+  "metadata_stopped": [
+    {
+      "camera_id": 1,
+      "metadata": {
+        "ok": true,
+        "since": "2026-10-07T08:00:00Z",
+        "reason": null,
+        "http_status": null
+      },
+      "video": {
+        "ok": true,
+        "age_s": 1.2
+      }
+    },
+    {
+      "camera_id": 2,
+      "metadata": {
+        "ok": false,
+        "since": "2026-10-07T11:58:00Z",
+        "reason": "heartbeat",
+        "http_status": null
+      },
+      "video": {
+        "ok": true,
+        "age_s": 0.8
+      }
+    }
+  ],
+  "video_stopped": [
+    {
+      "camera_id": 1,
+      "metadata": {
+        "ok": true,
+        "since": "2026-10-07T08:00:00Z",
+        "reason": null,
+        "http_status": null
+      },
+      "video": {
+        "ok": true,
+        "age_s": 1.2
+      }
+    },
+    {
+      "camera_id": 2,
+      "metadata": {
+        "ok": true,
+        "since": "2026-10-07T08:00:00Z",
+        "reason": null,
+        "http_status": null
+      },
+      "video": {
+        "ok": false,
+        "age_s": 90.0
+      }
+    }
+  ],
+  "video_health_down": {
+    "detail": "No video for 90 s"
+  },
+  "frames_stopped": [
+    {
+      "camera_id": 1,
+      "metadata": {
+        "ok": true,
+        "since": "2026-10-07T08:00:00Z",
+        "reason": null,
+        "http_status": null
+      },
+      "video": {
+        "ok": true,
+        "age_s": 1.2
+      },
+      "frames": null
+    },
+    {
+      "camera_id": 2,
+      "metadata": {
+        "ok": true,
+        "since": "2026-10-07T08:00:00Z",
+        "reason": null,
+        "http_status": null
+      },
+      "video": {
+        "ok": true,
+        "age_s": 0.8
+      },
+      "frames": {
+        "ok": false,
+        "since": "2026-10-07T11:59:52Z",
+        "reason": "frame_timeout",
+        "http_status": null
+      }
+    }
+  ]
+}

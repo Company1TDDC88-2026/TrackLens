@@ -1,0 +1,122 @@
+{
+  "_comment": "Fictional saved GET /cameras/1/rules/gathering for #886, FR-244. Flat response follows the agreed #883 contract; metadata uses app.py parameter_table/level_table conventions. Defaults and ranges follow reviewed W-T 47-CT4-2. Labels and help are fictional API-provided copy. Saved numeric values deliberately differ from defaults. No real camera data.",
+  "get": {
+    "camera_id": 1,
+    "version": "a8c75d03f4b129e6",
+    "saved": true,
+    "enabled": true,
+    "sensitivity_level": "very_rare",
+    "gathering_percentile": 0.995,
+    "r_gather": 0.16,
+    "t_confirm": 12,
+    "t_gap": 14,
+    "n_min_group": 5,
+    "n_min_baseline": 75,
+    "learning_window_days": 4,
+    "timezone": "Europe/Stockholm",
+    "parameters": {
+      "enabled": {
+        "default": false,
+        "label": "Gathering enabled",
+        "help": "Enable the Gathering detector for this camera.",
+        "editable": true
+      },
+      "r_gather": {
+        "default": 0.1,
+        "label": "Gathering radius",
+        "help": "Maximum neighbour distance as a share of the image size.",
+        "min_exclusive": 0,
+        "max": 1,
+        "recommended_min": 0.02,
+        "recommended_max": 0.2,
+        "editable": true
+      },
+      "t_confirm": {
+        "default": 5,
+        "label": "Gathering confirmation time",
+        "help": "Seconds a group must remain together before confirmation.",
+        "min": 0.1,
+        "max": 600,
+        "recommended_min": 1,
+        "recommended_max": 30,
+        "editable": true
+      },
+      "t_gap": {
+        "default": 10,
+        "label": "Gathering gap tolerance",
+        "help": "Seconds a group may be absent before it ends.",
+        "min": 0,
+        "max": 600,
+        "recommended_min": 2,
+        "recommended_max": 30,
+        "editable": true
+      },
+      "n_min_group": {
+        "default": 3,
+        "label": "Gathering minimum group size",
+        "help": "Minimum number of people in a group.",
+        "min": 2,
+        "max": 100,
+        "recommended_min": 3,
+        "recommended_max": 10,
+        "editable": true,
+        "integer": true
+      },
+      "n_min_baseline": {
+        "default": 50,
+        "label": "Gathering minimum baseline samples",
+        "help": "Minimum number of samples needed for a baseline.",
+        "min": 10,
+        "max": 1000,
+        "recommended_min": 50,
+        "recommended_max": 500,
+        "editable": true,
+        "integer": true
+      },
+      "gathering_percentile": {
+        "default": 0.98,
+        "label": "Gathering percentile",
+        "help": "The baseline percentile used to identify unusually large groups.",
+        "min_exclusive": 0,
+        "max": 0.999,
+        "recommended_min": 0.8,
+        "recommended_max": 0.999,
+        "editable": true
+      },
+      "learning_window_days": {
+        "default": 7,
+        "label": "Gathering learning window",
+        "help": "Number of days included when learning the baseline.",
+        "min": 1,
+        "max": 7,
+        "recommended_min": 3,
+        "recommended_max": 7,
+        "editable": true,
+        "integer": true
+      },
+      "timezone": {
+        "default": "Europe/Stockholm",
+        "label": "Gathering timezone",
+        "help": "Timezone for the camera baseline hours.",
+        "editable": false
+      }
+    },
+    "levels": [
+      {
+        "level": "rare",
+        "label": "Rare",
+        "gathering_percentile": 0.98
+      },
+      {
+        "level": "very_rare",
+        "label": "Very rare",
+        "gathering_percentile": 0.995
+      },
+      {
+        "level": "extremely_rare",
+        "label": "Extremely rare",
+        "gathering_percentile": 0.999
+      }
+    ]
+  }
+}

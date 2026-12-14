@@ -1,0 +1,70 @@
+{
+  "_comment": "#849 (FR-252, FR-258 to FR-260, FR-286): the Overcrowding events the frames in tests/data/simulations_data/overcrowding/ give, in event_time order. Camera 2 gives none. Fields as FR-260; event_id, baseline_id and config_version are computed by the test. restarts are the frame times (seconds after origin) before which the frame rules process is stopped and started again: after the baseline, with the high at 1000 pending, with the event of 1000 active, after the low at 1030 and with the high at 1040 pending.",
+  "origin": "2026-11-10T09:00:00.000000Z",
+  "schema_version": 1,
+  "cameras": [
+    1,
+    2
+  ],
+  "events": [
+    {
+      "camera_id": 1,
+      "event_time": "2026-11-10T09:16:40.000000Z",
+      "event_type": "overcrowding",
+      "detector": "statistical",
+      "class_type": "Human",
+      "zone_id": null,
+      "object_track_id": "00000000-0000-4000-8000-000000c84911",
+      "related_track_id": null,
+      "track_ids": [
+        "00000000-0000-4000-8000-000000c84911",
+        "00000000-0000-4000-8000-000000c84912",
+        "00000000-0000-4000-8000-000000c84913"
+      ],
+      "bounding_box": {
+        "left": 0.125,
+        "top": 0.25,
+        "right": 0.625,
+        "bottom": 0.875
+      },
+      "anomaly": {
+        "feature_name": "people_count",
+        "value": 3,
+        "threshold": 1
+      }
+    },
+    {
+      "camera_id": 1,
+      "event_time": "2026-11-10T09:17:20.000000Z",
+      "event_type": "overcrowding",
+      "detector": "statistical",
+      "class_type": "Human",
+      "zone_id": null,
+      "object_track_id": "00000000-0000-4000-8000-000000c84921",
+      "related_track_id": null,
+      "track_ids": [
+        "00000000-0000-4000-8000-000000c84921",
+        "00000000-0000-4000-8000-000000c84922",
+        "00000000-0000-4000-8000-000000c84923"
+      ],
+      "bounding_box": {
+        "left": 0.625,
+        "top": 0.125,
+        "right": 1.0,
+        "bottom": 0.875
+      },
+      "anomaly": {
+        "feature_name": "people_count",
+        "value": 3,
+        "threshold": 1
+      }
+    }
+  ],
+  "restarts": [
+    1000,
+    1010,
+    1030,
+    1040,
+    1050
+  ]
+}

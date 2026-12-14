@@ -1,0 +1,371 @@
+{
+  "_comment": "Fictional High speed events for #920 (test issue #958, W-T 47-CT5-60 to 67) in the Query API shape: #901's event fields, the API's clip, image_path and reviewed_at, and loaded_at, new in #920. Rule events name the frame track, statistical ones the completed track. Speeds have two decimals so the UI shows them as given. Times are UTC. #904 (test issue #967, W-T 47-CT5-152 to 158) adds Human events of other types, so the High speed filter has something to remove, and an interval that splits the history.",
+  "now": "2026-11-10T12:00:00Z",
+  "reviewed_at": "2026-11-10T11:59:00.000000Z",
+  "unit": "image units per second",
+  "events": {
+    "rule_vehicle": {
+      "event_id": "fict-hs-rule-vehicle",
+      "camera_id": 7,
+      "object_track_id": "fictional-track-hs-vehicle-a",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T10:30:02.250000Z",
+      "reviewed_at": null,
+      "class_type": "Vehicle",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": 2,
+        "speed": 0.45,
+        "speed_unit": "image units per second",
+        "threshold": 0.4
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-high-speed-ui",
+      "clip": {
+        "status": "ready",
+        "path": "clips/hs-rule-vehicle.mp4",
+        "start_time": "2026-11-10T10:29:57.250000Z"
+      },
+      "image_path": "clips/hs-rule-vehicle.jpg",
+      "loaded_at": "2026-11-10T10:30:03.100000Z"
+    },
+    "rule_vehicle_second": {
+      "event_id": "fict-hs-rule-vehicle-2",
+      "camera_id": 7,
+      "object_track_id": "fictional-track-hs-vehicle-a",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T10:30:09.750000Z",
+      "reviewed_at": null,
+      "class_type": "Vehicle",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": 2,
+        "speed": 0.53,
+        "speed_unit": "image units per second",
+        "threshold": 0.4
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-high-speed-ui",
+      "clip": {
+        "status": "pending",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "loaded_at": "2026-11-10T10:30:10.400000Z"
+    },
+    "statistical_vehicle": {
+      "event_id": "fict-hs-stat-vehicle",
+      "camera_id": 7,
+      "object_track_id": "fictional-track-hs-vehicle-a-completed",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T10:30:02.000000Z",
+      "reviewed_at": null,
+      "class_type": "Vehicle",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": 2,
+        "speed": 0.62,
+        "speed_unit": "image units per second",
+        "threshold": 0.47,
+        "baseline_id": "7f3e9a1c2b4d6e80",
+        "percentile": 95
+      },
+      "detector": "statistical",
+      "anomaly": {
+        "reason": "Faster than 95 % of Vehicle tracks at camera 7 in this hour"
+      },
+      "schema_version": 1,
+      "config_version": "cfg-high-speed-ui",
+      "clip": {
+        "status": "partial",
+        "path": "clips/hs-stat-vehicle.mp4",
+        "start_time": "2026-11-10T10:29:59.000000Z"
+      },
+      "image_path": "clips/hs-stat-vehicle.jpg",
+      "loaded_at": "2026-11-10T10:30:31.000000Z"
+    },
+    "statistical_human": {
+      "event_id": "fict-hs-stat-human",
+      "camera_id": 7,
+      "object_track_id": "fictional-track-hs-human-b-completed",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T10:40:00.500000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": 3,
+        "speed": 0.27,
+        "speed_unit": "image units per second",
+        "threshold": 0.21,
+        "baseline_id": "0c5d8e2f4a6b1c39",
+        "percentile": 98
+      },
+      "detector": "statistical",
+      "anomaly": {
+        "reason": "Faster than 98 % of Human tracks at camera 7 in this hour"
+      },
+      "schema_version": 1,
+      "config_version": "cfg-high-speed-ui",
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "loaded_at": "2026-11-10T10:40:24.000000Z"
+    },
+    "rule_vehicle_camera_9": {
+      "event_id": "fict-hs-rule-vehicle-cam9",
+      "camera_id": 9,
+      "object_track_id": "fictional-track-hs-vehicle-c",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T10:50:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Vehicle",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": 2,
+        "speed": 0.35,
+        "speed_unit": "image units per second",
+        "threshold": 0.3
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-high-speed-ui",
+      "clip": {
+        "status": "pending",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "loaded_at": "2026-11-10T10:50:00.800000Z"
+    },
+    "rule_human_camera_9": {
+      "event_id": "fict-hs-rule-human-cam9",
+      "camera_id": 9,
+      "object_track_id": "fictional-track-hs-human-d",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T10:51:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": 2,
+        "speed": 0.23,
+        "speed_unit": "image units per second",
+        "threshold": 0.2
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-high-speed-ui",
+      "clip": {
+        "status": "pending",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "loaded_at": "2026-11-10T10:51:00.900000Z"
+    },
+    "arriving_camera_7": {
+      "event_id": "fict-hs-rule-vehicle-arriving",
+      "camera_id": 7,
+      "object_track_id": "fictional-track-hs-vehicle-e",
+      "event_type": "high_speed",
+      "event_time": "2026-11-10T11:58:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Vehicle",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": 2,
+        "speed": 0.41,
+        "speed_unit": "image units per second",
+        "threshold": 0.4
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-high-speed-ui",
+      "clip": {
+        "status": "pending",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "loaded_at": "2026-11-10T11:58:00.700000Z"
+    },
+    "wrong_way_camera_7": {
+      "event_id": "fict-hs-other-wd-cam7",
+      "camera_id": 7,
+      "object_track_id": "fictional-track-hs-other-f",
+      "event_type": "wrong_direction",
+      "event_time": "2026-11-10T10:35:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-high-speed-ui",
+      "clip": {
+        "status": "pending",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    },
+    "long_dwell_camera_9": {
+      "event_id": "fict-hs-other-ld-cam9",
+      "camera_id": 9,
+      "object_track_id": "fictional-track-hs-other-g",
+      "event_type": "long_dwell",
+      "event_time": "2026-11-10T10:45:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "detector": "statistical",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-high-speed-ui",
+      "clip": {
+        "status": "pending",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    },
+    "wrong_way_camera_9": {
+      "event_id": "fict-hs-other-wd-cam9",
+      "camera_id": 9,
+      "object_track_id": "fictional-track-hs-other-h",
+      "event_type": "wrong_direction",
+      "event_time": "2026-11-10T10:52:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.3125,
+        "top": 0.4375,
+        "right": 0.4375,
+        "bottom": 0.5625
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-high-speed-ui",
+      "clip": {
+        "status": "pending",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    }
+  },
+  "history": [
+    "rule_vehicle",
+    "statistical_vehicle",
+    "statistical_human",
+    "rule_vehicle_camera_9",
+    "rule_human_camera_9"
+  ],
+  "other_types": [
+    "wrong_way_camera_7",
+    "long_dwell_camera_9",
+    "wrong_way_camera_9"
+  ],
+  "interval": {
+    "from": "2026-11-10T10:35",
+    "to": "2026-11-10T10:55",
+    "start": "2026-11-10T10:35:00Z",
+    "end": "2026-11-10T10:55:00Z"
+  },
+  "media": {
+    "rule_vehicle": "ready",
+    "rule_vehicle_second": "pending",
+    "statistical_vehicle": "partial",
+    "statistical_human": "unavailable"
+  },
+  "media_texts": {
+    "pending": "Video pending",
+    "partial": "Incomplete",
+    "unavailable": "No video"
+  },
+  "labels": {
+    "rule": "Rule-based",
+    "statistical": "Statistical"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "48-CT3-15": {
+    "latch": [
+      {"at": 0.2, "check": "is_person", "track": "P", "expected": false},
+      {"at": 0.4, "check": "is_person", "track": "P", "expected": true},
+      {"at": 1.4, "check": "has_bag", "track": "P", "expected": false},
+      {"at": 1.6, "check": "has_bag", "track": "P", "expected": true},
+      {"at": 2.0, "check": "is_person", "track": "Q", "expected": false},
+      {"at": 2.0, "check": "has_bag", "track": "Q", "expected": false}
+    ]
+  },
+  "48-CT3-16": {
+    "possession": [
+      {"at": 1.6, "check": "has_bag", "track": "P", "expected": false},
+      {"at": 1.8, "check": "has_bag", "track": "P", "expected": false},
+      {"at": 2.0, "check": "has_bag", "track": "P", "expected": true}
+    ]
+  },
+  "48-CT3-17": {
+    "gap": [
+      {"at": 2.8, "check": "ended", "track": "X", "expected": false},
+      {"at": 3.2, "check": "ended", "track": "X", "expected": true},
+      {"at": 3.4, "check": "ended", "track": "Y", "expected": false}
+    ],
+    "track-ended": [
+      {"at": 1.0, "check": "ended", "track": "Z", "expected": false},
+      {"at": 1.2, "check": "ended", "track": "Z", "expected": true},
+      {"at": 2.0, "check": "ended", "track": "Y", "expected": false}
+    ]
+  },
+  "48-CT3-18": {
+    "handover": [
+      {"at": 8.0, "check": "gained", "track": "B", "expected": true},
+      {"at": 8.0, "check": "lost", "track": "A", "expected": true},
+      {"at": 8.0, "check": "gained", "track": "A", "expected": false},
+      {"at": 8.0, "check": "lost", "track": "B", "expected": false}
+    ]
+  },
+  "48-CT3-19": {
+    "giver-leaves": [
+      {"at": 8.0, "check": "ended", "track": "A", "expected": true},
+      {"at": 8.0, "check": "ended", "track": "C", "expected": true},
+      {"at": 8.0, "check": "lost", "track": "A", "expected": true},
+      {"at": 8.0, "check": "lost", "track": "C", "expected": false}
+    ]
+  },
+  "48-CT3-20": {
+    "handover": [
+      {"at": 5.8, "check": "lost", "track": "A", "expected": false},
+      {"at": 6.2, "check": "lost", "track": "A", "expected": true}
+    ]
+  },
+  "48-CT3-21": {
+    "both-carry": [
+      {"at": 8.0, "check": "has_bag", "track": "A", "expected": true},
+      {"at": 8.0, "check": "has_bag", "track": "B", "expected": true},
+      {"at": 8.0, "check": "gained", "track": "A", "expected": false},
+      {"at": 8.0, "check": "gained", "track": "B", "expected": false},
+      {"at": 8.0, "check": "lost", "track": "A", "expected": false},
+      {"at": 8.0, "check": "lost", "track": "B", "expected": false}
+    ],
+    "neither-carries": [
+      {"at": 8.0, "check": "is_person", "track": "A", "expected": true},
+      {"at": 8.0, "check": "is_person", "track": "B", "expected": true},
+      {"at": 8.0, "check": "gained", "track": "A", "expected": false},
+      {"at": 8.0, "check": "gained", "track": "B", "expected": false},
+      {"at": 8.0, "check": "lost", "track": "A", "expected": false},
+      {"at": 8.0, "check": "lost", "track": "B", "expected": false}
+    ]
+  },
+  "48-CT3-22": {
+    "receiver-entry": [
+      {"at": 8.0, "check": "has_bag", "track": "C", "expected": true},
+      {"at": 8.0, "check": "gained", "track": "C", "expected": false},
+      {"at": 8.0, "check": "gained", "track": "D", "expected": true},
+      {"at": 8.0, "check": "gained", "track": "E", "expected": false}
+    ]
+  },
+  "48-CT3-23": {
+    "window": [
+      {"at": 15.0, "check": "gained", "track": "B", "expected": true},
+      {"at": 15.0, "check": "gained", "track": "C", "expected": false}
+    ]
+  },
+  "48-CT3-24": {
+    "occlusion": [
+      {"at": 5.4, "check": "ended", "track": "A", "expected": false},
+      {"at": 9.0, "check": "has_bag", "track": "A", "expected": true},
+      {"at": 9.0, "check": "ended", "track": "A", "expected": false},
+      {"at": 9.0, "check": "lost", "track": "A", "expected": false},
+      {"at": 9.0, "check": "gained", "track": "B", "expected": true}
+    ]
+  }
+}

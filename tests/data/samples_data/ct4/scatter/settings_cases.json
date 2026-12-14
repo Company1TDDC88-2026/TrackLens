@@ -1,0 +1,27 @@
+{
+  "camera": 7,
+  "other_camera": 9,
+  "replacement": {"r_origin": 0.01, "speed_floor": 0.25, "timezone": "Asia/Kolkata"},
+  "invalid_put": [
+    {"id": "missing", "remove": ["speed_floor"], "errors": ["speed_floor"]},
+    {"id": "missing-version", "remove": ["version"], "errors": ["version"]},
+    {"id": "missing-level", "remove": ["sensitivity_level"], "errors": ["sensitivity_level"]},
+    {"id": "multiple", "values": {"r_origin": 0, "t_window": "2", "timezone": "Mars/Olympus"}, "errors": ["r_origin", "t_window", "timezone"]},
+    {"id": "null", "values": {"speed_floor": null}, "errors": ["speed_floor"]},
+    {"id": "numeric-bool", "values": {"r_origin": true}, "errors": ["r_origin"]},
+    {"id": "fractional-count", "values": {"n_min_scatter": 2.5}, "errors": ["n_min_scatter"]},
+    {"id": "baseline-too-large", "values": {"n_min_baseline": 1001}, "errors": ["n_min_baseline"]},
+    {"id": "window-too-long", "values": {"learning_window_days": 8}, "errors": ["learning_window_days"]},
+    {"id": "non-finite", "raw": "NaN", "errors": ["speed_floor"]},
+    {"id": "infinite", "raw": "Infinity", "errors": ["speed_floor"]}
+  ],
+  "numeric_boundary_cases": [
+    ["r_origin", 0.01, true], ["r_origin", 1, true], ["r_origin", 0, false], ["r_origin", 1.01, false],
+    ["t_window", 1, true], ["t_window", 10, true], ["t_window", 0.99, false], ["t_window", 10.01, false],
+    ["speed_floor", 0, true], ["speed_floor", 5, true], ["speed_floor", -0.01, false], ["speed_floor", 5.01, false],
+    ["n_min_scatter", 2, true], ["n_min_scatter", 100, true], ["n_min_scatter", 1, false], ["n_min_scatter", 101, false],
+    ["n_min_baseline", 10, true], ["n_min_baseline", 1000, true], ["n_min_baseline", 9, false], ["n_min_baseline", 1001, false],
+    ["learning_window_days", 1, true], ["learning_window_days", 7, true], ["learning_window_days", 0, false], ["learning_window_days", 8, false]
+  ],
+  "custom_percentile_cases": [[0.0001, true], [0.999, true], [0, false], [1, false], [null, false], [true, false]]
+}

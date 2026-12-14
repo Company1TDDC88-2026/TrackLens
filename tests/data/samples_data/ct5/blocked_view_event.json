@@ -1,0 +1,44 @@
+{
+  "_comment": "The fields of a fictional Blocked camera view event (FR-412) for the clip tests of #1289 (test issue #1311, W-T 49-CT5-99 to 101).",
+  "event_offsets_s": {
+    "green": 3,
+    "old": -3600
+  },
+  "event": {
+    "event_type": "blocked_view",
+    "detector": "rule",
+    "object_track_id": null,
+    "class_type": null,
+    "zone_id": null,
+    "related_track_id": null,
+    "anomaly": null,
+    "schema_version": 1,
+    "config_version": "cfg-test",
+    "bounding_box": {
+      "left": 0,
+      "top": 0,
+      "right": 1,
+      "bottom": 1
+    },
+    "attributes": {
+      "confirmation_seconds": 120,
+      "usable_regions": 12,
+      "changed_regions": 10,
+      "region_losses": {
+        "0": 1.0,
+        "1": 1.0,
+        "2": 0.94,
+        "3": 1.0,
+        "4": 0.88,
+        "5": 1.0,
+        "6": 0.75,
+        "7": 1.0,
+        "8": 0.63,
+        "9": 1.0,
+        "10": 0.25,
+        "11": 0.13
+      },
+      "reference_version": "fict-reference-1"
+    }
+  }
+}

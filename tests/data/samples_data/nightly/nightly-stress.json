@@ -1,0 +1,131 @@
+{
+  "metrics": [
+    {
+      "goal": "Performance",
+      "name": "Replay speed: highest level held",
+      "value": 5,
+      "unit": "x",
+      "target": null,
+      "met": null,
+      "requirement": "NFR-004",
+      "group": "Stress · Replay speed",
+      "wt": "49-QA-22",
+      "what": "The highest level at which a 90 s step broke nothing.",
+      "why": "Fictional sample for the status page tests (#1303).",
+      "suite": "stress"
+    },
+    {
+      "goal": "Performance",
+      "name": "Replay speed: first level not run (time budget)",
+      "value": 10,
+      "unit": "x",
+      "target": null,
+      "met": null,
+      "requirement": "NFR-004",
+      "group": "Stress · Replay speed",
+      "wt": "49-QA-22",
+      "what": "The job's 60 min ran short, so this level and those above it were not started.",
+      "why": "Fictional sample for the status page tests (#1303).",
+      "suite": "stress"
+    },
+    {
+      "goal": "Performance",
+      "name": "Cameras: highest level held",
+      "value": 4,
+      "unit": "cameras",
+      "target": null,
+      "met": null,
+      "requirement": "NFR-004",
+      "group": "Stress · Cameras",
+      "wt": "49-QA-22",
+      "what": "The highest level at which a 90 s step broke nothing.",
+      "why": "Fictional sample for the status page tests (#1303).",
+      "suite": "stress"
+    },
+    {
+      "goal": "Performance",
+      "name": "Cameras: first level broken",
+      "value": 8,
+      "unit": "cameras",
+      "target": null,
+      "met": null,
+      "requirement": "NFR-004",
+      "group": "Stress · Cameras",
+      "wt": "49-QA-22",
+      "what": "Broken by: clip latency, schedule lag. The first level that broke; the ramp stopped there. Its logs are in reports/stress/.",
+      "why": "Fictional sample for the status page tests (#1303).",
+      "suite": "stress"
+    },
+    {
+      "goal": "Performance",
+      "name": "UI users: highest level held",
+      "value": 25,
+      "unit": "users",
+      "target": null,
+      "met": null,
+      "requirement": "NFR-004",
+      "group": "Stress · UI users",
+      "wt": "49-QA-22",
+      "what": "The highest level at which a 90 s step broke nothing.",
+      "why": "Fictional sample for the status page tests (#1303).",
+      "suite": "stress"
+    }
+  ],
+  "nights": [
+    {
+      "measuredAt": "2026-11-16T02:25:00+00:00",
+      "values": {
+        "Cameras: highest level held": 2,
+        "Cameras: first level broken": 4,
+        "UI users: highest level held": 10,
+        "UI users: first level broken": 25,
+        "Replay speed: highest level held": 5,
+        "Replay speed: first level broken": 10
+      }
+    },
+    {
+      "measuredAt": "2026-11-17T02:25:00+00:00",
+      "values": {
+        "Cameras: highest level held": 4,
+        "Cameras: first level broken": 8,
+        "UI users: highest level held": 25,
+        "Replay speed: highest level held": 10,
+        "Replay speed: first level broken": 20
+      }
+    },
+    {
+      "measuredAt": "2026-11-18T02:25:00+00:00",
+      "values": {}
+    },
+    {
+      "measuredAt": "2026-11-19T02:25:00+00:00",
+      "values": {
+        "Cameras: highest level held": 4,
+        "Cameras: first level broken": 8,
+        "UI users: highest level held": 25,
+        "Replay speed: highest level held": 10,
+        "Replay speed: first level broken": 20
+      }
+    },
+    {
+      "measuredAt": "2026-11-20T02:25:00+00:00",
+      "values": {
+        "Cameras: highest level held": 2,
+        "Cameras: first level broken": 4,
+        "UI users: highest level held": 25,
+        "Replay speed: highest level held": 5,
+        "Replay speed: first level broken": 10
+      }
+    },
+    {
+      "measuredAt": "2026-11-21T02:25:00+00:00",
+      "values": {
+        "Replay speed: highest level held": 5,
+        "Replay speed: first level not run (time budget)": 10,
+        "Cameras: highest level held": 4,
+        "Cameras: first level broken": 8,
+        "UI users: highest level held": 25
+      }
+    }
+  ]
+}

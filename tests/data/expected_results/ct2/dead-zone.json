@@ -1,0 +1,121 @@
+{
+  "_comment": "Expected Dead Zone date-hour aggregates (#1076, FR-289, test issue #1084) for the sequences in tests/data/samples_data/ct2/dead_zone/, per camera, sorted by local date and hour in Europe/Stockholm. observed is null while a date-hour is open. A test compares only the keys listed. Expected intervals: 360, or 720 for the repeated hour of 2026-10-25, so 0.9 needs 324 or 648.",
+  "date_hours": {
+    "flag_local_date": {
+      "a": [
+        {"date": "2026-11-21", "hour": 0, "human": true, "coverage": 360, "observed": true},
+        {"date": "2026-11-21", "hour": 1, "human": false, "coverage": 0, "observed": null}
+      ],
+      "b": [
+        {"date": "2026-11-21", "hour": 0, "human": false, "coverage": 360, "observed": true},
+        {"date": "2026-11-21", "hour": 1, "human": false, "coverage": 0, "observed": null}
+      ]
+    },
+    "earlier_human": {
+      "a": [
+        {"date": "2026-11-10", "hour": 10, "human": true, "coverage": 360, "observed": true},
+        {"date": "2026-11-10", "hour": 11, "human": true, "coverage": 360, "observed": true},
+        {"date": "2026-11-10", "hour": 12, "human": false, "coverage": 0, "observed": null}
+      ]
+    },
+    "flagged_low_coverage": {
+      "a": [
+        {"date": "2026-11-10", "hour": 10, "human": true, "coverage": 60, "observed": true},
+        {"date": "2026-11-10", "hour": 11, "human": false, "coverage": 0, "observed": null}
+      ]
+    },
+    "coverage_324": {
+      "a": [
+        {"date": "2026-11-10", "hour": 10, "human": false, "coverage": 324, "observed": true},
+        {"date": "2026-11-10", "hour": 11, "human": false, "coverage": 0, "observed": null}
+      ]
+    },
+    "coverage_323": {
+      "a": [
+        {"date": "2026-11-10", "hour": 10, "human": false, "coverage": 323, "observed": false},
+        {"date": "2026-11-10", "hour": 11, "human": false, "coverage": 0, "observed": null}
+      ]
+    },
+    "dst_skipped_hour": {
+      "a": [
+        {"date": "2026-03-29", "hour": 1, "human": false, "coverage": 360, "observed": true},
+        {"date": "2026-03-29", "hour": 3, "human": false, "coverage": 360, "observed": true},
+        {"date": "2026-03-29", "hour": 4, "human": false, "coverage": 0, "observed": null}
+      ]
+    },
+    "dst_repeated_both": {
+      "a": [
+        {"date": "2026-10-25", "hour": 1, "human": false, "coverage": 360, "observed": true},
+        {"date": "2026-10-25", "hour": 2, "human": true, "coverage": 720, "observed": true},
+        {"date": "2026-10-25", "hour": 3, "human": false, "coverage": 0, "observed": null}
+      ]
+    },
+    "dst_repeated_second_fold": {
+      "a": [
+        {"date": "2026-10-25", "hour": 2, "human": false, "coverage": 360, "observed": false},
+        {"date": "2026-10-25", "hour": 3, "human": false, "coverage": 0, "observed": null}
+      ]
+    },
+    "dst_repeated_648": {
+      "a": [
+        {"date": "2026-10-25", "hour": 2, "human": false, "coverage": 648, "observed": true},
+        {"date": "2026-10-25", "hour": 3, "human": false, "coverage": 0, "observed": null}
+      ]
+    },
+    "dst_repeated_647": {
+      "a": [
+        {"date": "2026-10-25", "hour": 2, "human": false, "coverage": 647, "observed": false},
+        {"date": "2026-10-25", "hour": 3, "human": false, "coverage": 0, "observed": null}
+      ]
+    }
+  },
+  "completion": {
+    "sequence": "full_hour",
+    "before": [
+      {"date": "2026-11-10", "hour": 10, "human": false, "coverage": 359, "observed": null}
+    ],
+    "after": [
+      {"date": "2026-11-10", "hour": 10, "human": false, "coverage": 360, "observed": true},
+      {"date": "2026-11-10", "hour": 11, "human": false, "coverage": 0, "observed": null}
+    ]
+  },
+  "rejected": {
+    "kinds": ["frame", "rejection", "frame", "frame", "frame", "frame", "frame"],
+    "date_hours": [
+      {"date": "2026-11-10", "hour": 10, "human": false},
+      {"date": "2026-11-10", "hour": 11, "human": true}
+    ]
+  },
+  "kept": {
+    "sequence": "forty_days",
+    "count": 960,
+    "first": {"date": "2026-11-01", "hour": 1},
+    "last": {"date": "2026-12-11", "hour": 0}
+  },
+  "events": {
+    "_comment": "Expected Dead Zone events (#1078, FR-291, test issue #1086) per sequence: the event_time of each event in order, which is also the frame_time of the frame whose process() returns it. Human-presence share = flagged / observed prior dates, allowed up to 0.05: 0/7, 1/20 and 0/19 events; 1/7 (0.143), 2/21 (0.095) and 1/19 (0.053) none. today_coverage has 6 prior dates. The twins of the no-event sequences (#1156) give an event: share_21_1 1/21 (0.048), observed_prior 1/20, today_coverage_7_prior 7 prior dates. The #1080 sequences (FR-293) rearm only when a healthy interval whose first frame counts no Human closes; that interval closes on the first frame at or after its end, before the frame is evaluated, so a track already seen when it closes gives no event. Each ends with a rearm and a new Human, so its second event needs rearming.",
+    "share_7_0": ["2026-11-22T02:30:00Z"],
+    "share_7_1": [],
+    "share_20_1": ["2026-11-22T02:30:00Z"],
+    "share_21_2": [],
+    "share_21_1": ["2026-11-22T02:30:00Z"],
+    "unobserved_prior": [],
+    "observed_prior": ["2026-11-22T02:30:00Z"],
+    "first_sighting": ["2026-11-22T02:30:00Z"],
+    "identifies_human": ["2026-11-22T02:30:06Z"],
+    "several_tracks": ["2026-11-22T02:30:00Z"],
+    "today_coverage": [],
+    "today_coverage_7_prior": ["2026-11-22T02:59:58Z"],
+    "unavailable_interval": ["2026-11-22T02:30:00Z"],
+    "earlier_hour": ["2026-11-22T02:10:00Z"],
+    "continuing_track": ["2026-11-22T02:30:00Z", "2026-11-22T02:32:00Z"],
+    "rearm_empty": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"],
+    "rearm_vehicle": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"],
+    "earlier_human_sample": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"],
+    "no_sample_no_rearm": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"],
+    "unavailable_no_rearm": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"],
+    "closes_before_evaluate": ["2026-11-22T02:30:00Z", "2026-11-22T02:30:20Z"],
+    "second_person": ["2026-11-22T02:30:00Z", "2026-11-22T02:32:00Z"],
+    "joins_before_close": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"]
+  }
+}

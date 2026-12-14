@@ -1,0 +1,12 @@
+{
+  "frame_count": 15,
+  "frame_rate": 15,
+  "frame_ticks": 5760,
+  "time_base": 90000,
+  "segment_count": 11,
+  "segment_s": 1.0,
+  "start_epoch": 1790600000,
+  "event_offset_s": 5.9,
+  "pre_s": 5.0,
+  "post_s": 5.0
+}

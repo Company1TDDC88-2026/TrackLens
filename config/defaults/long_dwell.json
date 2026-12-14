@@ -1,0 +1,1 @@
+{"max_seconds": {"allowed": {"min": 1, "max": 600}, "warning_at": 600}, "max_gap_seconds": {"default": 2}}

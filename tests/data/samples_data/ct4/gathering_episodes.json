@@ -1,0 +1,41 @@
+{
+  "r_gather": 0.3125,
+  "t_gap": 60,
+  "episode": {
+    "camera_id": "fictional-gathering-camera",
+    "common_point": [0.25, 0.25],
+    "last_group_moment": 600
+  },
+  "groups": {
+    "distance_below_gap_below": {
+      "camera_id": "fictional-gathering-camera",
+      "common_point": [0.421875, 0.5],
+      "moment": 659
+    },
+    "distance_equal_gap_below": {
+      "camera_id": "fictional-gathering-camera",
+      "common_point": [0.4375, 0.5],
+      "moment": 659
+    },
+    "distance_below_gap_equal": {
+      "camera_id": "fictional-gathering-camera",
+      "common_point": [0.421875, 0.5],
+      "moment": 660
+    },
+    "distance_equal_gap_equal": {
+      "camera_id": "fictional-gathering-camera",
+      "common_point": [0.4375, 0.5],
+      "moment": 660
+    },
+    "distance_above_gap_equal": {
+      "camera_id": "fictional-gathering-camera",
+      "common_point": [0.453125, 0.5],
+      "moment": 660
+    },
+    "distance_equal_gap_above": {
+      "camera_id": "fictional-gathering-camera",
+      "common_point": [0.4375, 0.5],
+      "moment": 661
+    }
+  }
+}

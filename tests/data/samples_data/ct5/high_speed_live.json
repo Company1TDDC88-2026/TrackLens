@@ -1,0 +1,222 @@
+{
+  "_comment": "Fictional frame scenarios for #918 (test issue #963). Each track starts with one frame at start and then follows its runs: [until, speed] adds a frame every step seconds up to until, moving speed box heights per second (#1246); [until, speed, class] also changes the reported class; [\"gap\", until, speed] adds one frame at until after a gap; [\"back\", t] steps the frame time back to t. Positions bounce between x_min and x_max, so each segment moves exactly speed * box_height * seconds. box_height is the box's height in image widths on the 1920x1080 frame camera (2 * half_size * 1080 / 1920). Interrupts are rejected frames or runtime resets of one camera at time t.",
+  "origin": "2026-11-10T09:00:00.000000+00:00",
+  "step": 0.5,
+  "half_size": 0.0625,
+  "box_height": 0.0703125,
+  "y": 0.5,
+  "x_start": 0.125,
+  "x_min": 0.0625,
+  "x_max": 0.9375,
+  "rejected_left": -0.5,
+  "record_filename": "20261110T090000.000000Z.jsonl",
+  "speeds": {
+    "vehicle_fast": 0.75,
+    "vehicle_limit": 0.5,
+    "human_fast": 0.375,
+    "human_limit": 0.25,
+    "human_gap": 0.125,
+    "stationary": 0
+  },
+  "tracks": {
+    "a": "5a0d1e2f-0000-4000-8000-0000000001a1",
+    "b": "5a0d1e2f-0000-4000-8000-0000000001b2",
+    "c": "5a0d1e2f-0000-4000-8000-0000000001c3",
+    "d": "5a0d1e2f-0000-4000-8000-0000000001d4",
+    "e": "5a0d1e2f-0000-4000-8000-0000000001e5",
+    "f": "5a0d1e2f-0000-4000-8000-0000000001f6"
+  },
+  "configurations": {
+    "issue_1015": {
+      "version": "hs-live-1015",
+      "camera_id": 7,
+      "Vehicle": {"rule_enabled": false, "speed_limit": 0.5, "t_speed": 2, "statistical_enabled": false, "percentile": 95},
+      "Human": {"rule_enabled": true, "speed_limit": 0.2, "t_speed": 0.5, "statistical_enabled": false, "percentile": 95},
+      "n_min": 50,
+      "timezone": "UTC",
+      "speed_unit": "box heights per second"
+    },
+    "issue_1015_replay": {
+      "version": "hs-live-1015-replay",
+      "camera_id": 7,
+      "Vehicle": {"rule_enabled": false, "speed_limit": 0.5, "t_speed": 2, "statistical_enabled": false, "percentile": 95},
+      "Human": {"rule_enabled": true, "speed_limit": 0.25, "t_speed": 1, "statistical_enabled": false, "percentile": 95},
+      "n_min": 50,
+      "timezone": "UTC",
+      "speed_unit": "box heights per second"
+    },
+    "standard": {
+      "version": "hs-live-standard",
+      "camera_id": 7,
+      "Vehicle": {"rule_enabled": true, "speed_limit": 0.5, "t_speed": 2, "statistical_enabled": false, "percentile": 95},
+      "Human": {"rule_enabled": true, "speed_limit": 0.25, "t_speed": 3, "statistical_enabled": false, "percentile": 95},
+      "n_min": 50,
+      "timezone": "UTC",
+      "speed_unit": "box heights per second"
+    },
+    "vehicle_only": {
+      "version": "hs-live-vehicle-only",
+      "camera_id": 7,
+      "Vehicle": {"rule_enabled": true, "speed_limit": 0.5, "t_speed": 2, "statistical_enabled": false, "percentile": 95},
+      "Human": {"rule_enabled": false, "speed_limit": 0.25, "t_speed": 3, "statistical_enabled": false, "percentile": 95},
+      "n_min": 50,
+      "timezone": "UTC",
+      "speed_unit": "box heights per second"
+    },
+    "disabled": {
+      "version": "hs-live-disabled",
+      "camera_id": 7,
+      "Vehicle": {"rule_enabled": false, "speed_limit": 0.5, "t_speed": 2, "statistical_enabled": true, "percentile": 95},
+      "Human": {"rule_enabled": false, "speed_limit": 0.25, "t_speed": 3, "statistical_enabled": true, "percentile": 95},
+      "n_min": 50,
+      "timezone": "UTC",
+      "speed_unit": "box heights per second"
+    },
+    "gap": {
+      "version": "hs-live-gap",
+      "camera_id": 7,
+      "Vehicle": {"rule_enabled": true, "speed_limit": 0.5, "t_speed": 2, "statistical_enabled": false, "percentile": 95},
+      "Human": {"rule_enabled": true, "speed_limit": 0.0625, "t_speed": 2, "statistical_enabled": false, "percentile": 95},
+      "n_min": 50,
+      "timezone": "UTC",
+      "speed_unit": "box heights per second"
+    },
+    "other_camera": {
+      "version": "hs-live-camera-9",
+      "camera_id": 9,
+      "Vehicle": {"rule_enabled": true, "speed_limit": 0.5, "t_speed": 4, "statistical_enabled": false, "percentile": 95},
+      "Human": {"rule_enabled": true, "speed_limit": 0.25, "t_speed": 3, "statistical_enabled": false, "percentile": 95},
+      "n_min": 50,
+      "timezone": "UTC",
+      "speed_unit": "box heights per second"
+    }
+  },
+  "scenarios": {
+    "classes": {
+      "configurations": {"7": "standard"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Human", "start": 0, "runs": [[4, "human_fast"]]},
+        {"camera": 7, "track": "b", "class": "Car", "start": 0, "runs": [[4, "human_fast"]]},
+        {"camera": 7, "track": "c", "class": "Car", "start": 0, "runs": [[3, "vehicle_fast"]]}
+      ]
+    },
+    "equal_to_limit": {
+      "configurations": {"7": "standard"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[10, "vehicle_limit"]]},
+        {"camera": 7, "track": "b", "class": "Human", "start": 0, "runs": [[10, "human_limit"]]}
+      ]
+    },
+    "exactly_t_speed": {
+      "configurations": {"7": "standard"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[2, "vehicle_fast"]]},
+        {"camera": 7, "track": "b", "class": "Human", "start": 0, "runs": [[3, "human_fast"]]},
+        {"camera": 7, "track": "c", "class": "Car", "start": 0, "runs": [[1.5, "vehicle_fast"], [5, "vehicle_limit"]]}
+      ]
+    },
+    "one_event": {
+      "configurations": {"7": "standard"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[2, "vehicle_fast"]]}
+      ]
+    },
+    "stop_then_speed": {
+      "configurations": {"7": "issue_1015"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Human", "start": 0, "runs": [[1, "human_fast"], [3, "stationary"], [4, "human_fast"]]}
+      ]
+    },
+    "pending_interrupted": {
+      "configurations": {"7": "standard"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[1.5, "vehicle_fast"], [2, "vehicle_limit"], [4, "vehicle_fast"]]},
+        {"camera": 7, "track": "b", "class": "Car", "start": 0, "runs": [[1.5, "vehicle_fast"], [2, "stationary"], [4, "vehicle_fast"]]}
+      ]
+    },
+    "brief_dip": {
+      "configurations": {"7": "standard"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[4, "vehicle_fast"], [4.5, "vehicle_limit"], [6.5, "vehicle_fast"]]},
+        {"camera": 7, "track": "b", "class": "Human", "start": 0, "runs": [[4, "human_fast"], [4.5, "human_limit"], [7.5, "human_fast"]]}
+      ],
+      "interrupts": [{"t": 3.25, "camera": 7, "kind": "rejected"}]
+    },
+    "gap_allowed": {
+      "configurations": {"7": "gap"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Human", "start": 0, "runs": [[1, "human_gap"], ["gap", 6, "human_gap"]]}
+      ]
+    },
+    "gap_too_long": {
+      "configurations": {"7": "gap"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Human", "start": 0, "runs": [[1, "human_gap"], ["gap", 6.5, "human_gap"], [8.5, "human_gap"]]}
+      ]
+    },
+    "step_back": {
+      "configurations": {"7": "standard"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[1.5, "vehicle_fast"], ["back", 0], [4, "vehicle_fast"]]}
+      ]
+    },
+    "interrupt_pending": {
+      "configurations": {"7": "standard", "9": "standard"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[5, "vehicle_fast"]]},
+        {"camera": 9, "track": "a", "class": "Car", "start": 0, "runs": [[2, "vehicle_fast"]]}
+      ],
+      "interrupts": [{"t": 1.75, "camera": 7, "kind": "KIND"}]
+    },
+    "interrupt_active": {
+      "configurations": {"7": "standard"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[6.5, "vehicle_fast"], [7, "vehicle_limit"], [9, "vehicle_fast"]]}
+      ],
+      "interrupts": [{"t": 3.25, "camera": 7, "kind": "KIND"}]
+    },
+    "class_retention": {
+      "configurations": {"7": "standard"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Human", "start": 0, "runs": [[1, "human_fast"], [4, "human_fast", "Car"]]},
+        {"camera": 7, "track": "b", "class": null, "start": 0, "runs": [[1, "vehicle_fast"], [4, "vehicle_fast", "Car"]]},
+        {"camera": 7, "track": "c", "class": "Truck", "start": 0, "runs": [[2, "vehicle_fast"]]},
+        {"camera": 7, "track": "d", "class": "Bus", "start": 0, "runs": [[2, "vehicle_fast"]]},
+        {"camera": 7, "track": "e", "class": "Head", "start": 0, "runs": [[1, "human_fast"], [5, "human_fast", "Human"]]},
+        {"camera": 7, "track": "f", "class": "Bike", "start": 0, "runs": [[1, "vehicle_fast"], [5, "vehicle_fast", "Car"]]}
+      ]
+    },
+    "vehicle_only": {
+      "configurations": {"7": "vehicle_only"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[2, "vehicle_fast"]]},
+        {"camera": 7, "track": "b", "class": "Human", "start": 0, "runs": [[4, "human_fast"]]}
+      ]
+    },
+    "cameras": {
+      "configurations": {"7": "standard", "9": "other_camera"},
+      "tracks": [
+        {"camera": 7, "track": "a", "class": "Car", "start": 0, "runs": [[4, "vehicle_fast"]]},
+        {"camera": 9, "track": "a", "class": "Car", "start": 0, "runs": [[4, "vehicle_fast"]]},
+        {"camera": 7, "track": "b", "class": "Car", "start": 1, "runs": [[3, "vehicle_fast"]]}
+      ]
+    }
+  },
+  "interrupt_kinds": ["rejected", "missing_buffer", "backwards_time"],
+  "restart_splits": [3, 9],
+  "statistical_event": {
+    "camera_id": 7,
+    "object_track_id": "5a0d1e2f-0000-4000-8000-0000000002a1",
+    "event_type": "high_speed",
+    "event_time": "2026-11-10T09:00:02.000000Z",
+    "class_type": "Vehicle",
+    "bounding_box": {"left": 0.3125, "top": 0.4375, "right": 0.4375, "bottom": 0.5625},
+    "zone_id": null,
+    "related_track_id": null,
+    "attributes": {"confirmation_time": 2, "speed": 0.75, "speed_unit": "image units per second", "threshold": 0.6, "baseline_id": "7f3e9a1c2b4d6e80", "percentile": 95},
+    "detector": "statistical",
+    "anomaly": {"reason": "Faster than 95 % of Vehicle tracks at camera 7 in this hour"},
+    "schema_version": 1,
+    "config_version": "hs-live-standard"
+  }
+}

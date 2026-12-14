@@ -1,0 +1,25 @@
+{
+  "_comment": "Admin controls across the seven editor views (#669, FR-103). controls counts each view's visible selects, number inputs, text inputs and checkboxes with Advanced settings open (the statistical views as split by #672: each shows only its own detector); advanced_field is a field each statistical view shows only with Advanced settings open; buttons are the view's action and toggle buttons by today's names. Info buttons are not listed. Sizes are in px; tolerance_px applies to the heights. pill_groups lists the pill groups whose pills share one height on load in the first view: the one-line Detector and Mark cells as pills together, the two-line Event rows on their own.",
+  "viewport": { "width": 1440, "height": 900 },
+  "radius_px": 6,
+  "text_like_height_px": 36,
+  "select_height_px": 28,
+  "tolerance_px": 0.5,
+  "pill_groups": [["Event"], ["Detector", "Mark cells as"]],
+  "views": [
+    { "event": "Wrong way", "detector": "Rule-based", "heading": "Wrong way configuration",
+      "controls": { "select": 2 }, "buttons": ["Save rule", "Delete rule", "Clear grid", "Take new still"] },
+    { "event": "Wrong way", "detector": "Statistical", "heading": "Statistical settings", "advanced": true,
+      "advanced_field": "alpha", "controls": { "select": 1, "number": 4, "text": 1, "checkbox": 1 }, "buttons": ["Save settings", "Take new still"] },
+    { "event": "Forbidden zone", "detector": "Rule-based", "heading": "Forbidden zone configuration",
+      "controls": { "select": 2 }, "buttons": ["Save rule", "Delete rule", "Clear grid", "Take new still"] },
+    { "event": "Long dwell", "detector": "Rule-based", "heading": "Long dwell configuration",
+      "controls": { "select": 1, "number": 2 }, "buttons": ["Save rule", "Delete rule", "Take new still"] },
+    { "event": "Long dwell", "detector": "Statistical", "heading": "Statistical settings", "advanced": true,
+      "advanced_field": "dwell_percentile", "controls": { "select": 2, "number": 3, "text": 1, "checkbox": 1 }, "buttons": ["Save settings", "Take new still"] },
+    { "event": "Tailgating", "detector": "Rule-based", "heading": "Tailgating configuration",
+      "controls": { "select": 2, "checkbox": 1, "number": 2 }, "buttons": ["Save rule", "Clear grid", "Take new still"] },
+    { "event": "Man down", "detector": "Rule-based", "heading": "Man down configuration", "advanced": true,
+      "controls": { "select": 1, "number": 4, "checkbox": 1 }, "buttons": ["Advanced settings", "Save rule", "Take new still"] }
+  ]
+}

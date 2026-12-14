@@ -1,0 +1,20 @@
+{
+  "_comment": "Hand-derived readiness for #930: the local hours whose sample count is at least n_min, per camera, class and n_min. Every other hour, empty ones included, is Insufficient baseline.",
+  "active_hours": {
+    "1": {
+      "9": {"Vehicle": [8, 9], "Human": [8, 9]},
+      "10": {"Vehicle": [9], "Human": [8]},
+      "11": {"Vehicle": [], "Human": []},
+      "50": {"Vehicle": [], "Human": []}
+    },
+    "2": {
+      "10": {"Vehicle": [8, 9, 10], "Human": [8]},
+      "11": {"Vehicle": [], "Human": []}
+    }
+  },
+  "total_samples": {"1": 38, "2": 40},
+  "class_fields": ["statistical_enabled", "sample_counts", "active"],
+  "entry_fields": ["feature", "baseline_id", "n_min", "timezone", "classes"],
+  "feature": "high_speed",
+  "defaults_n_min": 50
+}

@@ -1,0 +1,28 @@
+{
+  "version": "851a000000000003",
+  "camera_id": 31,
+  "grid_resolution": {
+    "rows": 4,
+    "columns": 4
+  },
+  "tailgating_cells": [
+    {
+      "row": 2,
+      "column": 1
+    },
+    {
+      "row": 2,
+      "column": 2
+    },
+    {
+      "row": 3,
+      "column": 1
+    },
+    {
+      "row": 3,
+      "column": 2
+    }
+  ],
+  "proximity_threshold": 0.3,
+  "enabled": true
+}

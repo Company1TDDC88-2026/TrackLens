@@ -1,0 +1,22 @@
+{
+  "about": "Watcher state saved before #1239 for the records in tests/data/simulations_data/tailgating/records/51: line 1 read, and the tailgating window's position window_from",
+  "camera": {
+    "version": "ct2-tailgating-frames-1239-watch",
+    "camera_id": 51,
+    "host": "fictional-1239-camera-51.invalid",
+    "channel_id": 1,
+    "capture_topics": ["com.axis.scene.object_track.v1"]
+  },
+  "records_file": "2026-11-21T10.jsonl",
+  "cursor_after": ["2026-11-21T10.jsonl", 2],
+  "state": {
+    "cameras": [
+      {
+        "camera_id": 51,
+        "cursor": ["2026-11-21T10.jsonl", 1],
+        "seen": {"2026-11-21T10.jsonl": ["8580000000085801"]},
+        "window_from": ["2026-11-21T10.jsonl", 1]
+      }
+    ]
+  }
+}

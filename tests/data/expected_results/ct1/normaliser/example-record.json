@@ -1,0 +1,69 @@
+{
+  "record_type": "track_completed",
+  "schema_version": 1,
+  "record_id": "3228c6d93f5fd498",
+  "camera_id": 1,
+  "published_at": "2026-09-24T17:32:46.852000Z",
+  "source_topic": "com.axis.scene.object_track.v1",
+  "raw_ref": "hallway-camera.invalid/com.axis.scene.object_track.v1/2026-09-24T17.jsonl:5",
+  "payload": {
+    "track_id": "7c2e9d44-1b6f-4a0e-9d3c-5e8f2a1b0c47",
+    "start_time": "2026-09-24T17:32:20.434411Z",
+    "end_time": "2026-09-24T17:32:26.234426Z",
+    "duration_s": 5.8,
+    "class_type": "Human",
+    "class_score": 0.7829,
+    "classes": [
+      {
+        "type": "Human",
+        "score": 0.7829,
+        "attributes": {
+          "upper_clothing_colors": [
+            {
+              "name": "white",
+              "score": 0.3329
+            }
+          ],
+          "lower_clothing_colors": [
+            {
+              "name": "black",
+              "score": 0.3812
+            }
+          ]
+        }
+      }
+    ],
+    "path": [
+      {
+        "t": "2026-09-24T17:32:20.434411Z",
+        "box": {
+          "left": 0.4026,
+          "top": 0.2766,
+          "right": 0.4259,
+          "bottom": 0.4579
+        }
+      },
+      {
+        "t": "2026-09-24T17:32:20.534412Z",
+        "box": {
+          "left": 0.405,
+          "top": 0.2554,
+          "right": 0.4396,
+          "bottom": 0.5039
+        }
+      },
+      {
+        "t": "2026-09-24T17:32:26.234426Z",
+        "box": {
+          "left": 0.7644,
+          "top": 0.7916,
+          "right": 0.999,
+          "bottom": 0.9983
+        }
+      }
+    ],
+    "frame_track_ids": [
+      "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+    ]
+  }
+}

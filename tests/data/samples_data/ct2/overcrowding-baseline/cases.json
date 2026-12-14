@@ -1,0 +1,30 @@
+{
+  "_comment": "#1229 (test issue #1230): synthetic frames for Overcrowding's baseline copy, status and distribution. Each batch is one frame every 10 s from its start, with that many Human detections; an empty closer frame follows learn, so its last interval closes. In Europe/Stockholm (UTC+1 in November) earlier is local hour 9 and counts local hour 10. counts hold 40 samples: 8 x 0, 12 x 1, 10 x 2, 6 x 3, 2 x 4, 1 x 5 and 1 x 7, so the nearest-rank 95th percentile is 4 (rank 38). high gives two high intervals in a row after learn, which decide one event. now is 09:30 UTC, local hour 10; earlier_now is local hour 9.",
+  "camera_id": 1,
+  "camera_without_baseline": 2,
+  "unknown_camera": 99999,
+  "timezone": "Europe/Stockholm",
+  "now": "2026-11-10T09:30:00+00:00",
+  "earlier_now": "2026-11-10T08:30:00+00:00",
+  "hour": 10,
+  "earlier_hour": 9,
+  "batches": {
+    "learn": [
+      {"start": "2026-11-10T08:00:00.000000Z", "counts": [2, 0, 3]},
+      {"start": "2026-11-10T09:00:00.000000Z", "counts": [1, 2, 0, 1, 2, 3, 1, 0, 2, 1, 3, 2, 1, 0, 4, 1, 2, 1, 0, 3, 2, 1, 5, 2, 0, 1, 3, 2, 1, 0, 2, 3, 1, 4, 0, 2, 1, 7, 3, 0]},
+      {"start": "2026-11-10T09:06:40.000000Z", "counts": [0]}
+    ],
+    "high": [
+      {"start": "2026-11-10T09:10:00.000000Z", "counts": [8, 8, 0, 0]}
+    ]
+  },
+  "last_learned": "2026-11-10T09:06:30.000000Z",
+  "boundary": [29, 30, 31],
+  "invalid_queries": [
+    {"query": "", "field": "hour"},
+    {"query": "hour=-1", "field": "hour"},
+    {"query": "hour=24", "field": "hour"},
+    {"query": "hour=x", "field": "hour"}
+  ],
+  "ignored_percentile": 50
+}

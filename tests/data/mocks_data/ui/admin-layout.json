@@ -1,0 +1,24 @@
+{
+  "_comment": "Admin layout across the seven editor views (#668, FR-103). actions are each view's existing action buttons; status says whether its action row shows a status line before any save. Positions may differ by tolerance_px.",
+  "viewports": {
+    "wide": { "width": 1440, "height": 900 },
+    "narrow": { "width": 390, "height": 844 }
+  },
+  "tolerance_px": 1,
+  "views": [
+    { "event": "Wrong way", "detector": "Rule-based", "heading": "Wrong way configuration",
+      "actions": ["Save rule", "Delete rule", "Clear grid"], "status": true },
+    { "event": "Wrong way", "detector": "Statistical", "heading": "Statistical settings",
+      "actions": ["Save settings"], "status": false },
+    { "event": "Forbidden zone", "detector": "Rule-based", "heading": "Forbidden zone configuration",
+      "actions": ["Save rule", "Delete rule", "Clear grid"], "status": true },
+    { "event": "Long dwell", "detector": "Rule-based", "heading": "Long dwell configuration",
+      "actions": ["Save rule", "Delete rule"], "status": true },
+    { "event": "Long dwell", "detector": "Statistical", "heading": "Statistical settings",
+      "actions": ["Save settings"], "status": false },
+    { "event": "Tailgating", "detector": "Rule-based", "heading": "Tailgating configuration",
+      "actions": ["Save rule", "Clear grid"], "status": true },
+    { "event": "Man down", "detector": "Rule-based", "heading": "Man down configuration",
+      "actions": ["Save rule"], "status": true }
+  ]
+}

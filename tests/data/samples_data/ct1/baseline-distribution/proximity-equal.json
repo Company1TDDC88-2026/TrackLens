@@ -1,0 +1,16 @@
+{
+  "_comment": "Synthetic #1104 regression: equal distances form a zero-width bin at the cut-off; none of the samples is anomalous.",
+  "hour": 9,
+  "distance": 0.2,
+  "count": 20,
+  "percentile": 0.1,
+  "timestamp": "2026-11-16T09:00:00Z",
+  "expected_bins": [
+    {
+      "from": 0.2,
+      "to": 0.2,
+      "count": 20,
+      "flagged": false
+    }
+  ]
+}

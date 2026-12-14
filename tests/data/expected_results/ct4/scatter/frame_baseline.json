@@ -1,0 +1,19 @@
+{
+  "input": "frame",
+  "date": "2026-11-17",
+  "hour": 11,
+  "learned": {"2": {"1": 1}},
+  "size_3_value_0": {"3": {"0": 1}},
+  "score": {"status": "scored", "percentile_rank": 1.0, "sample_count": 10},
+  "rank": {"status": "scored", "percentile_rank": 1.0, "sample_count": 50},
+  "readiness": [
+    {"status": "insufficient_baseline", "sample_count": 49},
+    {"status": "scored", "sample_count": 50}
+  ],
+  "window": {
+    "before": ["2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17"],
+    "after": ["2026-11-15", "2026-11-16", "2026-11-17"]
+  },
+  "expiry": [{"date": "2026-12-01", "hour": 9}],
+  "copy": {"folder": "sudden_scatter", "baseline": "frame.json", "manifest": "frame.manifest.json"}
+}

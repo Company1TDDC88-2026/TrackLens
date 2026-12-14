@@ -1,0 +1,11 @@
+{
+  "version": "ct1-frame-rules-camera-2",
+  "camera_id": 2,
+  "host": "ct1-frame-rules-camera-2.invalid",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.frame.v1",
+    "com.axis.scene.object_track.v1"
+  ],
+  "image": {"width": 100, "height": 100}
+}

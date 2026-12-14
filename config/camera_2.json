@@ -1,0 +1,14 @@
+{
+  "version": "cfg-v1",
+  "camera_id": 2,
+  "host": "192.168.0.93",
+  "channel_id": 1,
+  "capture_topics": [
+    "com.axis.scene.frame.v1",
+    "com.axis.scene.object_track.v1"
+  ],
+  "image": {
+    "width": 2688,
+    "height": 1512
+  }
+}

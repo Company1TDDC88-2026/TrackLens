@@ -1,0 +1,7 @@
+{
+  "activation_label": "Enable",
+  "sensitivity_help": "Controls how unusual a group size must be compared with this camera's learned baseline before Gathering is flagged. Rare can flag smaller groups than Very rare or Extremely rare. Custom lets you enter the percentile directly. Different levels can flag the same minimum group size; they do not guarantee a fixed number of alerts.",
+  "draft_radius": "0.24",
+  "other_radius": 0.07,
+  "custom_percentile": "0.91"
+}

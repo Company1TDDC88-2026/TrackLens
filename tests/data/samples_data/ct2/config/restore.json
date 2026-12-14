@@ -1,0 +1,20 @@
+{
+  "first_camera": {
+    "camera_id": 1,
+    "grid_resolution": {"rows": 3, "columns": 5},
+    "source_cells": [{"row": 0, "column": 1}, {"row": 0, "column": 2}],
+    "destination_cells": [{"row": 2, "column": 3}]
+  },
+  "second_camera": {
+    "camera_id": 2,
+    "grid_resolution": {"rows": 4, "columns": 2},
+    "source_cells": [{"row": 3, "column": 0}],
+    "destination_cells": [{"row": 0, "column": 1}]
+  },
+  "replacement_for_first_camera": {
+    "camera_id": 1,
+    "grid_resolution": {"rows": 2, "columns": 4},
+    "source_cells": [{"row": 1, "column": 3}],
+    "destination_cells": [{"row": 0, "column": 0}, {"row": 0, "column": 1}]
+  }
+}

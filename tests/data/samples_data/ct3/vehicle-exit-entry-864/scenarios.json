@@ -1,0 +1,238 @@
+{
+  "groups": {
+    "default_minimum": [
+      "case-08-minimum-one-second-below",
+      "case-08-minimum-one-second-equal",
+      "case-08-minimum-one-second-above"
+    ],
+    "configured_minimum": [
+      "minimum-lowered-half-second",
+      "minimum-raised-two-seconds-below",
+      "minimum-raised-two-seconds-equal"
+    ],
+    "exit_stopped_snapshot": [
+      "exit-moving-at-first-stops-later",
+      "exit-stopped-at-first-moves-later"
+    ],
+    "entry_stopped_snapshot": [
+      "entry-moving-at-last-stops-before-timeout",
+      "entry-stopped-at-last-moves-before-timeout"
+    ],
+    "nearest_exit": [
+      "case-13-nearest-exit-far-first",
+      "case-13-nearest-exit-near-first",
+      "case-13-nearest-exit-anchor-snapshot"
+    ],
+    "nearest_entry": [
+      "case-13-nearest-entry-far-first",
+      "case-13-nearest-entry-near-first",
+      "case-13-nearest-entry-anchor-snapshot"
+    ],
+    "nearest_qualified": [
+      "nearest-exit-excludes-closer-moving",
+      "nearest-exit-excludes-closer-outside-next-to",
+      "nearest-entry-excludes-closer-moving",
+      "nearest-entry-excludes-closer-outside-next-to"
+    ],
+    "distance_basis": [
+      "nearest-exit-centre-euclidean-not-box-edge",
+      "nearest-exit-centre-euclidean-not-manhattan",
+      "nearest-entry-centre-euclidean-not-box-edge",
+      "nearest-entry-centre-euclidean-not-manhattan"
+    ]
+  },
+  "scenarios": {
+    "case-01-exit-first-observation": {
+      "description": "A car has stopped for over 2 s before a person starts next to it. The person moves away, lives 1.5 s, and ends far away; exit keeps the first person time and box.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "case-02-entry-explicit-end": {
+      "description": "A person starts far from the parked car, approaches with changing boxes, and ends explicitly next to it; entry uses the last observation, not TrackEnded or an earlier near box.",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "no_events_before": "2026-11-18T10:00:05.250000Z"
+    },
+    "entry-timeout-last-observation": {
+      "description": "The same arrival ends by absence longer than 2 s; event time and box remain the last person observation rather than the later timeout frame.",
+      "configuration_overrides": {},
+      "frame_count": 14,
+      "no_events_before": "2026-11-18T10:00:07.000001Z"
+    },
+    "case-03-moving-vehicle-without-person": {
+      "description": "A car moves through the image with no person appearing or ending; a stopped-car/person exit control makes an empty adapter fail.",
+      "configuration_overrides": {},
+      "frame_count": 9,
+      "positive_control": "case-01-exit-first-observation"
+    },
+    "case-04-person-walks-past-parked-car": {
+      "description": "A continuous person track starts and ends outside next-to, traverses it without stopping, and has an explicit end; neither event qualifies.",
+      "configuration_overrides": {},
+      "frame_count": 11,
+      "positive_control": "case-02-entry-explicit-end"
+    },
+    "case-08-minimum-one-second-below": {
+      "description": "Observed person duration 0.999999 s around the inclusive default 1 s minimum; end occurs later and must not lengthen the observed track.",
+      "configuration_overrides": {},
+      "frame_count": 11,
+      "positive_control": "case-08-minimum-one-second-equal"
+    },
+    "case-08-minimum-one-second-equal": {
+      "description": "Observed person duration 1 s around the inclusive default 1 s minimum; end occurs later and must not lengthen the observed track.",
+      "configuration_overrides": {},
+      "frame_count": 11,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "case-08-minimum-one-second-above": {
+      "description": "Observed person duration 1.000001 s around the inclusive default 1 s minimum; end occurs later and must not lengthen the observed track.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "minimum-lowered-half-second": {
+      "description": "Configured minimum_exit_length=0.5, observed duration=0.5: a lowered setting admits a below-default track and a raised one excludes otherwise valid duration.",
+      "configuration_overrides": {
+        "minimum_exit_length": 0.5
+      },
+      "frame_count": 10,
+      "no_events_before": "2026-11-18T10:00:04.000000Z"
+    },
+    "minimum-raised-two-seconds-below": {
+      "description": "Configured minimum_exit_length=2, observed duration=1.5: a lowered setting admits a below-default track and a raised one excludes otherwise valid duration.",
+      "configuration_overrides": {
+        "minimum_exit_length": 2
+      },
+      "frame_count": 12,
+      "positive_control": "minimum-raised-two-seconds-equal"
+    },
+    "minimum-raised-two-seconds-equal": {
+      "description": "Configured minimum_exit_length=2, observed duration=2: a lowered setting admits a below-default track and a raised one excludes otherwise valid duration.",
+      "configuration_overrides": {
+        "minimum_exit_length": 2
+      },
+      "frame_count": 13,
+      "no_events_before": "2026-11-18T10:00:05.500000Z"
+    },
+    "exit-starts-far-then-visits-next-to": {
+      "description": "Entering next-to during an existing track is not an exit when the first person observation was far away; last observation is also far to rule out entry.",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "positive_control": "case-01-exit-first-observation"
+    },
+    "exit-moving-at-first-stops-later": {
+      "description": "The car is moving at the first near person observation, then becomes stopped while the person remains alive; qualification must use the first observation snapshot.",
+      "configuration_overrides": {},
+      "frame_count": 14,
+      "positive_control": "case-01-exit-first-observation"
+    },
+    "exit-stopped-at-first-moves-later": {
+      "description": "The vehicle is stopped at the first near person observation and moves before exit confirmation; the qualifying first snapshot remains valid.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "entry-visits-next-to-then-ends-far": {
+      "description": "A person visits next-to but its last observation is outside before explicit end; earlier near positions must not create an entry.",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "positive_control": "case-02-entry-explicit-end"
+    },
+    "entry-moving-at-last-stops-before-timeout": {
+      "description": "Vehicle was moving at last person observation but is stopped by timeout; its later stopped state must not turn that ending into an entry.",
+      "configuration_overrides": {},
+      "frame_count": 14,
+      "positive_control": "entry-timeout-last-observation"
+    },
+    "entry-stopped-at-last-moves-before-timeout": {
+      "description": "Vehicle was stopped at last person observation, then moves before timeout; entry keeps the person-last snapshot.",
+      "configuration_overrides": {},
+      "frame_count": 14,
+      "no_events_before": "2026-11-18T10:00:07.000001Z"
+    },
+    "case-13-nearest-exit-far-first": {
+      "description": "Two stopped qualifying cars; the nearest centre must win regardless of detection ordering.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "case-13-nearest-exit-near-first": {
+      "description": "Two stopped qualifying cars; the nearest centre must win regardless of detection ordering.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "case-13-nearest-entry-far-first": {
+      "description": "Two stopped qualifying cars; the nearest centre must win regardless of detection ordering.",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "no_events_before": "2026-11-18T10:00:05.250000Z"
+    },
+    "case-13-nearest-entry-near-first": {
+      "description": "Two stopped qualifying cars; the nearest centre must win regardless of detection ordering.",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "no_events_before": "2026-11-18T10:00:05.250000Z"
+    },
+    "case-13-nearest-exit-anchor-snapshot": {
+      "description": "Both cars qualify at the person anchor. The nearest car moves only afterward while the farther car stays stopped; preserve the anchor vehicle and distance instead of reselecting at confirmation/end.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "case-13-nearest-entry-anchor-snapshot": {
+      "description": "Both cars qualify at the person anchor. The nearest car moves only afterward while the farther car stays stopped; preserve the anchor vehicle and distance instead of reselecting at confirmation/end.",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "no_events_before": "2026-11-18T10:00:05.250000Z"
+    },
+    "nearest-exit-excludes-closer-moving": {
+      "description": "A closer car is unqualified (moving or outside next-to); choose the farther stopped car whose expanded box includes the person.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "nearest-exit-excludes-closer-outside-next-to": {
+      "description": "A closer car is unqualified (moving or outside next-to); choose the farther stopped car whose expanded box includes the person.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "nearest-entry-excludes-closer-moving": {
+      "description": "A closer car is unqualified (moving or outside next-to); choose the farther stopped car whose expanded box includes the person.",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "no_events_before": "2026-11-18T10:00:05.250000Z"
+    },
+    "nearest-entry-excludes-closer-outside-next-to": {
+      "description": "A closer car is unqualified (moving or outside next-to); choose the farther stopped car whose expanded box includes the person.",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "no_events_before": "2026-11-18T10:00:05.250000Z"
+    },
+    "nearest-exit-centre-euclidean-not-box-edge": {
+      "description": "Square image: centre-to-centre Euclidean distance chooses a different car from box-edge distance or Manhattan distance; assert the same numeric distance in attributes.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "nearest-exit-centre-euclidean-not-manhattan": {
+      "description": "Square image: centre-to-centre Euclidean distance chooses a different car from box-edge distance or Manhattan distance; assert the same numeric distance in attributes.",
+      "configuration_overrides": {},
+      "frame_count": 12,
+      "no_events_before": "2026-11-18T10:00:04.500000Z"
+    },
+    "nearest-entry-centre-euclidean-not-box-edge": {
+      "description": "Square image: centre-to-centre Euclidean distance chooses a different car from box-edge distance or Manhattan distance; assert the same numeric distance in attributes.",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "no_events_before": "2026-11-18T10:00:05.250000Z"
+    },
+    "nearest-entry-centre-euclidean-not-manhattan": {
+      "description": "Square image: centre-to-centre Euclidean distance chooses a different car from box-edge distance or Manhattan distance; assert the same numeric distance in attributes.",
+      "configuration_overrides": {},
+      "frame_count": 10,
+      "no_events_before": "2026-11-18T10:00:05.250000Z"
+    }
+  }
+}

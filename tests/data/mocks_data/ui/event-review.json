@@ -1,0 +1,67 @@
+{
+  "_comment": "Fictional events for marking and showing the reviewed state (#265, #266).",
+  "now": "2026-10-07T12:00:00Z",
+  "history": [
+    {
+      "event_id": "unreviewed",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-r1",
+      "event_type": "wrong_direction",
+      "event_time": "2026-10-07T11:00:00.000000Z",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": null,
+      "detector": "rule",
+      "reviewed_at": null,
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test"
+    },
+    {
+      "event_id": "reviewed",
+      "camera_id": 2,
+      "object_track_id": "fictional-track-r2",
+      "event_type": "forbidden_zone",
+      "event_time": "2026-10-07T10:00:00.000000Z",
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "top": 0.3,
+        "right": 0.5,
+        "bottom": 0.7
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "anomaly": null,
+      "detector": "rule",
+      "reviewed_at": "2026-10-07T10:30:00.000000Z",
+      "image_path": null,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "config_version": "cfg-test"
+    }
+  ],
+  "reviewed_at": "2026-10-07T11:59:00.000000Z",
+  "error": {
+    "error": "database_unavailable"
+  },
+  "not_found": {
+    "error": "unknown_event"
+  }
+}

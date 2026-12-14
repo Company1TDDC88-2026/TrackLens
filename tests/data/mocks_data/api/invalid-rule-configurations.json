@@ -1,0 +1,126 @@
+[
+  {
+    "name": "long_dwell_zero",
+    "type": "long_dwell",
+    "body": {
+      "max_seconds": 0
+    },
+    "fields": [
+      "max_seconds"
+    ]
+  },
+  {
+    "name": "long_dwell_above_600",
+    "type": "long_dwell",
+    "body": {
+      "max_seconds": 601
+    },
+    "fields": [
+      "max_seconds"
+    ]
+  },
+  {
+    "name": "long_dwell_not_integer",
+    "type": "long_dwell",
+    "body": {
+      "max_seconds": 1.5
+    },
+    "fields": [
+      "max_seconds"
+    ]
+  },
+  {
+    "name": "long_dwell_missing",
+    "type": "long_dwell",
+    "body": {},
+    "fields": [
+      "max_seconds"
+    ]
+  },
+  {
+    "name": "wrong_direction_only_a",
+    "type": "wrong_direction",
+    "body": {
+      "grid_resolution": {
+        "rows": 3,
+        "columns": 4
+      },
+      "source_cells": [
+        {
+          "row": 0,
+          "column": 0
+        }
+      ],
+      "destination_cells": []
+    },
+    "fields": [
+      "source_cells",
+      "destination_cells"
+    ]
+  },
+  {
+    "name": "wrong_direction_only_b",
+    "type": "wrong_direction",
+    "body": {
+      "grid_resolution": {
+        "rows": 3,
+        "columns": 4
+      },
+      "source_cells": [],
+      "destination_cells": [
+        {
+          "row": 2,
+          "column": 3
+        }
+      ]
+    },
+    "fields": [
+      "source_cells",
+      "destination_cells"
+    ]
+  },
+  {
+    "name": "forbidden_zone_cell_outside_grid",
+    "type": "forbidden_zone",
+    "body": {
+      "grid_resolution": {
+        "rows": 3,
+        "columns": 4
+      },
+      "forbidden_cells": [
+        {
+          "row": 3,
+          "column": 0
+        }
+      ]
+    },
+    "fields": [
+      "forbidden_cells"
+    ]
+  },
+  {
+    "name": "wrong_direction_cell_outside_grid",
+    "type": "wrong_direction",
+    "body": {
+      "grid_resolution": {
+        "rows": 3,
+        "columns": 4
+      },
+      "source_cells": [
+        {
+          "row": 0,
+          "column": 4
+        }
+      ],
+      "destination_cells": [
+        {
+          "row": 2,
+          "column": 3
+        }
+      ]
+    },
+    "fields": [
+      "source_cells"
+    ]
+  }
+]

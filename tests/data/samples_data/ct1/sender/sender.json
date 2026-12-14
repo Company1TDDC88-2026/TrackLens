@@ -1,0 +1,96 @@
+{
+  "_comment": "Fictional lab files for the uplink sender of #724 (FR-183, IF-008, SC-011, SC-012). cameras are the CT1 sample camera configs, as for the receiver of #710: camera 7 (mock-camera.invalid) captures object_track and frame, camera 9 (mock-camera-2.invalid) object_track only. The lab folders mirror the upload paths: a path raw/<rest> lies under RAW_DIR, frames/ under FRAMES_DIR, video/ under VIDEO_BUFFER_DIR and status/ under STATUS_DIR; {frame} is replaced with a frame file name from the current UTC time. not_sent are lab files outside #710's paths that the sender must never request. ages are seconds before now: frame files and video expire at 590 s (ADR 0020, decision 4; confirmed for video on #724), so expired_s lies between 590 s and 600 s. raw_hours are one camera's hour files in file order. raw_since is UPLINK_RAW_SINCE, the first raw hour sent (UTC, YYYY-MM-DDTHH, required); raw_before are hour files before it that are never sent. big makes an append over 8 MB; max_request_bytes is the proxy's limit (nginx client_max_body_size 8m, #711). timing are FR-183's limits while connected; margin_s is slack for a slow CI runner, added to each limit. outage_s is how long the proxy drops connections; retry.max_pause_s is #724's cap on the pause after a 507 or a network error, and full_answers how many 507 answers the proxy gives first. credentials and markers are fictional and must never appear in the sender's log.",
+  "cameras": ["tests/data/samples_data/ct1/config/camera.json", "tests/data/samples_data/ct1/config/camera_2.json"],
+  "paths": {
+    "raw": "raw/mock-camera.invalid/com.axis.scene.object_track.v1/2026-11-15T10.jsonl",
+    "raw_other": "raw/mock-camera-2.invalid/_other/2026-11-15T10.jsonl",
+    "raw_unparseable": "raw/mock-camera-2.invalid/_unparseable/2026-11-15T10.jsonl",
+    "raw_9": "raw/mock-camera-2.invalid/com.axis.scene.object_track.v1/2026-11-15T10.jsonl",
+    "frames": "frames/7/{frame}",
+    "segment": "video/7/1789000000000-000001.ts",
+    "segment_next": "video/7/1789000000000-000002.ts",
+    "index": "video/7/1789000000000.csv",
+    "status": "status/7.json",
+    "frames_status": "status/7.frames.json",
+    "status_9": "status/9.json"
+  },
+  "raw_hours": [
+    "raw/mock-camera.invalid/com.axis.scene.object_track.v1/2026-11-15T08.jsonl",
+    "raw/mock-camera.invalid/com.axis.scene.object_track.v1/2026-11-15T09.jsonl",
+    "raw/mock-camera.invalid/com.axis.scene.object_track.v1/2026-11-15T10.jsonl",
+    "raw/mock-camera-2.invalid/_other/2026-11-15T09.jsonl",
+    "raw/mock-camera-2.invalid/_other/2026-11-15T10.jsonl"
+  ],
+  "raw_since": "2026-11-15T08",
+  "raw_before": [
+    "raw/mock-camera.invalid/com.axis.scene.object_track.v1/2026-11-15T06.jsonl",
+    "raw/mock-camera.invalid/com.axis.scene.object_track.v1/2026-11-15T07.jsonl",
+    "raw/mock-camera-2.invalid/_other/2026-11-15T07.jsonl"
+  ],
+  "not_sent": [
+    ["raw/unknown-camera.invalid/com.axis.scene.object_track.v1/2026-11-15T10.jsonl", "host not in CAMERA_CONFIG"],
+    ["raw/mock-camera.invalid/com.axis.scene.frame.v1/2026-11-15T10.jsonl", "the frame topic under raw (SC-011)"],
+    ["raw/mock-camera.invalid/com.axis.event.v1/2026-11-15T10.jsonl", "topic not in capture_topics"],
+    ["raw/mock-camera.invalid/com.axis.scene.object_track.v1/notes.txt", "not an hour file"],
+    ["raw/checkpoint.json", "not a raw path"],
+    ["frames/8/{frame}", "camera id not in CAMERA_CONFIG"],
+    ["frames/7/not-a-time.jsonl", "not a frame file name"],
+    ["video/8/1789000000000-000001.ts", "camera id not in CAMERA_CONFIG"],
+    ["video/8/1789000000000.csv", "camera id not in CAMERA_CONFIG"],
+    ["video/7/clip.mp4", "not a segment or index"],
+    ["video/7/1789000000000.tmp", "a temporary file"],
+    ["status/8.json", "camera id not in CAMERA_CONFIG"],
+    ["status/7.other.json", "not a status file"],
+    ["status/7.tmp", "a temporary file"]
+  ],
+  "ages": {
+    "frame_fresh_s": 5,
+    "frame_fresh_2_s": 15,
+    "expired_s": 595,
+    "video_young_s": 30,
+    "lab_mtime_s": 30,
+    "lab_mtime_next_s": 10
+  },
+  "lines": {
+    "first": "{\"fictional\": 1}\n",
+    "next": "{\"fictional\": 2}\n{\"fictional\": 3}\n",
+    "more": "{\"fictional\": 4}\n",
+    "partial": "{\"fictional\": 5, \"part\": ",
+    "rest": "\"end\"}\n"
+  },
+  "files": {
+    "segment": "fictional segment bytes 1",
+    "segment_next_partial": "fictional segment bytes 2, still written",
+    "segment_next_rest": ", finished",
+    "index": "1789000000000-000001.ts,0.000000,1.000000\n",
+    "index_next": "1789000000000-000001.ts,0.000000,1.000000\n1789000000000-000002.ts,1.000000,2.000000\n",
+    "status": "{\"camera_id\": 7, \"connected\": true}\n",
+    "status_next": "{\"camera_id\": 7, \"connected\": false}\n",
+    "status_9": "{\"camera_id\": 9, \"connected\": true}\n"
+  },
+  "big": {
+    "total_bytes": 9500000,
+    "pad_bytes": 1000
+  },
+  "max_request_bytes": 8388608,
+  "timing": {
+    "raw_s": 1,
+    "frames_s": 1,
+    "video_s": 3,
+    "margin_s": 0.5
+  },
+  "outage_s": 2,
+  "retry": {
+    "max_pause_s": 30,
+    "full_answers": 3
+  },
+  "credentials": {
+    "user": "fictional-uplink-user",
+    "password": "fictional-uplink-password"
+  },
+  "markers": {
+    "body": "fictional-secret-body",
+    "answer": "fictional-secret-answer",
+    "axis_password": "fictional-axis-password"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "camera_id": 1,
+  "image": {"width": 640, "height": 360, "filename": "fictional-camera.jpg"},
+  "placeholder_alt": "Camera image placeholder",
+  "no_still": {"status": 404, "body": {"detail": "no still for camera 1"}},
+  "stale_video": {"status": 503, "body": {"detail": "no new video for 12 s"}},
+  "resolutions": [
+    {"rows": 6, "columns": 8},
+    {"rows": 12, "columns": 16},
+    {"rows": 24, "columns": 32}
+  ],
+  "default_resolution": {"rows": 6, "columns": 8},
+  "marked_cells": {"A": {"row": 0, "column": 0}, "B": {"row": 5, "column": 7}},
+  "narrow_viewport": {"width": 360, "height": 800}
+}

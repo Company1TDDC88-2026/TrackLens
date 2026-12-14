@@ -1,0 +1,19 @@
+{
+  "id": "4ae4326b8f21786d",
+  "camera_id": 1,
+  "dataset_id": "ct3-learning",
+  "schema_version": 1,
+  "k": 8,
+  "n": 120,
+  "counts": [
+    120,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "built_at": "2026-11-10T08:12:44.082848+00:00"
+}

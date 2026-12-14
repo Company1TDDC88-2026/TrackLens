@@ -1,0 +1,17 @@
+{
+  "versions": {
+    "7": {
+      "wrong_direction": "8eb24963fd9a8d92",
+      "forbidden_zone": "fe91b59de1fc2a01",
+      "long_dwell": "d43114250c62cfc2"
+    },
+    "9": {
+      "wrong_direction": "30e61a320b0c167d",
+      "forbidden_zone": "ea5bf873b1214d34",
+      "long_dwell": "7cb861569f3fb7af"
+    }
+  },
+  "unknown_types": ["wrong_way", "Long_dwell"],
+  "unknown_camera": 1,
+  "status": {"missing": 404, "delete": 204, "unknown_type": 404, "unknown_camera": 404, "invalid": 422}
+}

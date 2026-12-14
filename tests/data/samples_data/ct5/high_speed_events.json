@@ -1,0 +1,115 @@
+{
+  "detections": {
+    "rule_vehicle": {
+      "camera_id": 7,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000a1",
+      "class_type": "Vehicle",
+      "detector": "rule",
+      "event_time": "2026-11-10T10:00:02.250000+01:00",
+      "bounding_box": {"left": 0.3125, "top": 0.4375, "right": 0.4375, "bottom": 0.5625},
+      "schema_version": 1,
+      "config_version": "a1b2c3d4e5f60718",
+      "confirmation_time": 2,
+      "speed": 0.4375,
+      "threshold": 0.4
+    },
+    "rule_human": {
+      "camera_id": 7,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000a2",
+      "class_type": "Human",
+      "detector": "rule",
+      "event_time": "2026-11-10T09:00:04.000000Z",
+      "bounding_box": {"left": 0.5, "top": 0.25, "right": 0.5625, "bottom": 0.4375},
+      "schema_version": 1,
+      "config_version": "a1b2c3d4e5f60718",
+      "confirmation_time": 2,
+      "speed": 0.21875,
+      "threshold": 0.2
+    },
+    "statistical_vehicle": {
+      "camera_id": 7,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000b1",
+      "class_type": "Vehicle",
+      "detector": "statistical",
+      "event_time": "2026-11-10T09:00:05.500000Z",
+      "bounding_box": {"left": 0.125, "top": 0.5, "right": 0.25, "bottom": 0.625},
+      "schema_version": 1,
+      "config_version": "a1b2c3d4e5f60718",
+      "confirmation_time": 2,
+      "speed": 0.53125,
+      "threshold": 0.46875,
+      "baseline_id": "7f3e9a1c2b4d6e80",
+      "percentile": 95
+    },
+    "statistical_human": {
+      "camera_id": 7,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000b2",
+      "class_type": "Human",
+      "detector": "statistical",
+      "event_time": "2026-11-10T09:30:00.125000+01:00",
+      "bounding_box": {"left": 0.625, "top": 0.25, "right": 0.6875, "bottom": 0.4375},
+      "schema_version": 1,
+      "config_version": "a1b2c3d4e5f60718",
+      "confirmation_time": 3,
+      "speed": 0.15625,
+      "threshold": 0.125,
+      "baseline_id": "0c5d8e2f4a6b1c39",
+      "percentile": 98
+    },
+    "rule_other_camera": {
+      "camera_id": 9,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000c1",
+      "class_type": "Vehicle",
+      "detector": "rule",
+      "event_time": "2026-11-10T09:01:00.000000Z",
+      "bounding_box": {"left": 0.25, "top": 0.25, "right": 0.375, "bottom": 0.375},
+      "schema_version": 1,
+      "config_version": "9e8d7c6b5a4f3e21",
+      "confirmation_time": 2,
+      "speed": 0.5,
+      "threshold": 0.4
+    },
+    "statistical_other_camera": {
+      "camera_id": 9,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000c2",
+      "class_type": "Human",
+      "detector": "statistical",
+      "event_time": "2026-11-10T09:02:00.000000Z",
+      "bounding_box": {"left": 0.5, "top": 0.5, "right": 0.5625, "bottom": 0.6875},
+      "schema_version": 1,
+      "config_version": "9e8d7c6b5a4f3e21",
+      "confirmation_time": 2,
+      "speed": 0.1875,
+      "threshold": 0.15625,
+      "baseline_id": "3b1a9f8e7d6c5b42",
+      "percentile": 95
+    }
+  },
+  "same_object": {
+    "rule": "rule_vehicle",
+    "statistical": {
+      "camera_id": 7,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000d1",
+      "class_type": "Vehicle",
+      "detector": "statistical",
+      "event_time": "2026-11-10T09:00:02.250000Z",
+      "bounding_box": {"left": 0.3125, "top": 0.4375, "right": 0.4375, "bottom": 0.5625},
+      "schema_version": 1,
+      "config_version": "a1b2c3d4e5f60718",
+      "confirmation_time": 2,
+      "speed": 0.4375,
+      "threshold": 0.40625,
+      "baseline_id": "7f3e9a1c2b4d6e80",
+      "percentile": 95
+    }
+  },
+  "id_changes": {
+    "config_version": "b2c3d4e5f6071829",
+    "event_time": "2026-11-10T09:00:02.250001Z",
+    "baseline_id": "8a4f0b2d3c5e7f91"
+  },
+  "unsupported_detectors": ["hybrid", "Rule", "", null],
+  "unsupported_classes": ["Head", "Car", "", null],
+  "statistical_fields": ["baseline_id", "percentile"],
+  "unfinished_file": "{\"event_id\": \"0123456789abcdef\", \"event_type\": \"high_speed\"}"
+}

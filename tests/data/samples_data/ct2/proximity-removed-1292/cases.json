@@ -1,0 +1,20 @@
+{
+  "description": "Fictional data for #1292 (Statistical Tailgating removed), tests 49-CT2-13 to 49-CT2-18. See README.md.",
+  "camera_id": 1,
+  "saved_proximity": {"version": "1292c00000000001", "camera_id": 1, "percentile": 0.1, "n_min": 50, "timezone": "Europe/Stockholm"},
+  "put_proximity": {"percentile": 0.2, "n_min": 50, "timezone": "Europe/Stockholm"},
+  "baseline_manifest": {
+    "camera_id": 1,
+    "hours": ["2026-09-24T12"],
+    "record_ids": ["592b000000000001"],
+    "parameters": {"n_min": 50, "timezone": "Europe/Stockholm"}
+  },
+  "baseline_hour": 14,
+  "ct3_latest": "2026-10-01T12.jsonl",
+  "ct3_added": ["long-stay-072.jsonl", "new-record.jsonl", "late-arrival.jsonl", "long-stay-073.jsonl", "long-stay-074.jsonl"],
+  "ct3_baselines": [
+    {"name": "direction.json", "event_type": "wrong_direction"},
+    {"name": "track_duration_s.hourly.json", "event_type": "long_dwell"}
+  ],
+  "training": {"from": "2026-10-01T08", "to": "2026-10-01T11", "dataset": "ct3-run"}
+}

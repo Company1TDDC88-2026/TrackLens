@@ -1,0 +1,77 @@
+{
+  "_comment": "Fictional tailgating editor state for #513, saved as in PUT /cameras/{id}/rules/tailgating since #850 (passages from source cells A to destination cells B, #855). Cells use zero-based row and column coordinates.",
+  "invalid_save": {
+    "errors": [
+      {
+        "field": "destination_cells",
+        "message": "destination_cells must lie inside the grid"
+      }
+    ]
+  },
+  "camera_1": {
+    "version": "tailgating-camera-1-v1",
+    "camera_id": 1,
+    "image_alt": "Camera 1 still",
+    "grid_resolution": {
+      "rows": 3,
+      "columns": 4
+    },
+    "source_cells": [
+      {
+        "row": 0,
+        "column": 1
+      }
+    ],
+    "destination_cells": [
+      {
+        "row": 2,
+        "column": 3
+      }
+    ],
+    "min_delta": 0.5,
+    "max_delta": 4,
+    "enabled": true
+  },
+  "camera_2": {
+    "version": "tailgating-camera-2-v1",
+    "camera_id": 2,
+    "image_alt": "Camera 2 still",
+    "grid_resolution": {
+      "rows": 4,
+      "columns": 3
+    },
+    "source_cells": [
+      {
+        "row": 1,
+        "column": 0
+      }
+    ],
+    "destination_cells": [
+      {
+        "row": 3,
+        "column": 2
+      }
+    ],
+    "min_delta": 1,
+    "max_delta": 6,
+    "enabled": false
+  },
+  "new_cell": {
+    "row": 1,
+    "column": 2
+  },
+  "untouched_cell": {
+    "row": 0,
+    "column": 0
+  },
+  "resolutions": [
+    {
+      "rows": 3,
+      "columns": 4
+    },
+    {
+      "rows": 6,
+      "columns": 8
+    }
+  ]
+}

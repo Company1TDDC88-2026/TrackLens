@@ -1,0 +1,63 @@
+{
+  "_comment": "Fictional GET /cameras/{id}/baselines answers with the high_speed entry #930 adds (test issue #966, W-T 47-CT5-108 to 111), and the saved High speed rule of camera 1. Counts per local hour in UTC; n_min 10. Camera 1: Vehicle 9 at 08:00 (Insufficient) and 10 at 09:00 (Active), Human 10 at 08:00 (Active) and 9 at 09:00 (Insufficient). Camera 2: Vehicle 12 at 10:00 (Active).",
+  "n_min": 10,
+  "statistics": {
+    "learning_enabled": true, "learning_window_days": 7, "learning_update_minutes": 60,
+    "timezone": "UTC", "n_min": 50, "direction_enabled": true, "dwell_enabled": true
+  },
+  "baselines": {
+    "1": {
+      "camera_id": 1,
+      "learning_enabled": true,
+      "n_min": 50,
+      "baselines": [
+        {"feature": "dwell", "detector_enabled": true, "baseline_id": "fict-dwell-1", "source": "built", "n": 17, "active": false,
+         "built_at": "2026-11-09T09:45:00Z", "data_from": "2026-11-02T00:00:00Z", "data_to": "2026-11-09T00:00:00Z"},
+        {"feature": "high_speed", "detector_enabled": true, "baseline_id": "hsready1base0001", "source": "built", "n": 38, "active": true,
+         "built_at": null, "data_from": "2026-11-02T08:00:00Z", "data_to": "2026-11-02T10:00:00Z",
+         "n_min": 10, "timezone": "UTC",
+         "classes": {
+           "Vehicle": {"statistical_enabled": true,
+             "sample_counts": [0,0,0,0,0,0,0,0,9,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+             "active": [false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},
+           "Human": {"statistical_enabled": true,
+             "sample_counts": [0,0,0,0,0,0,0,0,10,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+             "active": [false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+         }}
+      ]
+    },
+    "2": {
+      "camera_id": 2,
+      "learning_enabled": true,
+      "n_min": 50,
+      "baselines": [
+        {"feature": "high_speed", "detector_enabled": true, "baseline_id": "hsready2base0001", "source": "built", "n": 12, "active": true,
+         "built_at": null, "data_from": "2026-11-02T08:00:00Z", "data_to": "2026-11-02T11:00:00Z",
+         "n_min": 10, "timezone": "UTC",
+         "classes": {
+           "Vehicle": {"statistical_enabled": true,
+             "sample_counts": [0,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0],
+             "active": [false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false]},
+           "Human": {"statistical_enabled": true,
+             "sample_counts": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+             "active": [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]}
+         }}
+      ]
+    },
+    "empty": {"camera_id": 1, "learning_enabled": true, "n_min": 50, "baselines": []}
+  },
+  "rows": {
+    "1": {"Vehicle": [["08:00", "9", "Insufficient baseline"], ["09:00", "10", "Active"], ["00:00", "0", "Insufficient baseline"]],
+          "Human": [["08:00", "10", "Active"], ["09:00", "9", "Insufficient baseline"]]},
+    "2": {"Vehicle": [["10:00", "12", "Active"], ["08:00", "0", "Insufficient baseline"]],
+          "Human": [["10:00", "0", "Insufficient baseline"]]}
+  },
+  "saved_high_speed": {
+    "version": "hs-ready-1",
+    "camera_id": 1,
+    "Vehicle": {"rule_enabled": true, "speed_limit": 0.4, "t_speed": 2, "statistical_enabled": true, "percentile": 95},
+    "Human": {"rule_enabled": true, "speed_limit": 0.2, "t_speed": 3, "statistical_enabled": true, "percentile": 95},
+    "n_min": 10,
+    "timezone": "UTC"
+  }
+}

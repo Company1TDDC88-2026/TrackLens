@@ -1,0 +1,53 @@
+{
+  "about": "Fictional detector event lines of the three FR-143 event types (data model 01, sections 4.2 and 9.4), one per file, for #593.",
+  "files": {
+    "tailgating.rule.jsonl": {
+      "event_id": "fr143tailgating1",
+      "camera_id": 1,
+      "object_track_id": "00000000-0000-4000-8000-00000000000a",
+      "related_track_id": "00000000-0000-4000-8000-00000000000b",
+      "event_type": "tailgating",
+      "detector": "rule",
+      "event_time": "2026-11-10T09:15:02.600000Z",
+      "bounding_box": {"left": 0.42, "top": 0.33, "right": 0.55, "bottom": 0.81},
+      "class_type": "Human",
+      "zone_id": null,
+      "attributes": {"min_distance": 0.04},
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-test"
+    },
+    "proximity.statistical.jsonl": {
+      "event_id": "fr143proximity01",
+      "camera_id": 1,
+      "object_track_id": "00000000-0000-4000-8000-00000000000a",
+      "related_track_id": "00000000-0000-4000-8000-00000000000c",
+      "event_type": "proximity",
+      "detector": "statistical",
+      "event_time": "2026-11-10T09:15:03.100000Z",
+      "bounding_box": {"left": 0.44, "top": 0.35, "right": 0.57, "bottom": 0.83},
+      "class_type": "Human",
+      "zone_id": null,
+      "attributes": {"min_distance": 0.03},
+      "anomaly": {"percentile_rank": 0.5, "threshold": 1.0},
+      "schema_version": 1,
+      "config_version": "cfg-test"
+    },
+    "man_down.rule.jsonl": {
+      "event_id": "fr143mandown0001",
+      "camera_id": 1,
+      "object_track_id": "00000000-0000-4000-8000-00000000000d",
+      "related_track_id": null,
+      "event_type": "man_down",
+      "detector": "rule",
+      "event_time": "2026-11-10T09:15:04.000000Z",
+      "bounding_box": {"left": 0.30, "top": 0.70, "right": 0.62, "bottom": 0.86},
+      "class_type": "Human",
+      "zone_id": null,
+      "attributes": {"ratio": 0.28},
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "cfg-test"
+    }
+  }
+}

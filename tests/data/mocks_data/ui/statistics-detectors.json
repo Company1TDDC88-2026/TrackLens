@@ -1,0 +1,33 @@
+{
+  "_comment": "Which statistical settings each Admin view shows (#672, FR-098): Wrong way / Statistical the direction detector, Long dwell / Statistical the dwell detector. own lists the parameter keys only that view shows; every other key (shared and unknown ones) shows in both. unknown_parameter is a fictional key the UI does not know, added by the tests to the statistics.json or statistics-fr120.json answer.",
+  "views": {
+    "direction": {
+      "type": "wrong_direction",
+      "group": "Direction sensitivity",
+      "level": "direction_sensitivity_level",
+      "threshold": "alpha",
+      "own": ["alpha", "d_min", "k", "direction_enabled"]
+    },
+    "dwell": {
+      "type": "long_dwell",
+      "group": "Long dwell sensitivity",
+      "level": "dwell_sensitivity_level",
+      "threshold": "dwell_percentile",
+      "own": ["dwell_percentile", "dwell_neighbour_hours", "dwell_enabled"]
+    }
+  },
+  "shared": ["n_min", "timezone", "learning_enabled", "learning_window_days", "learning_update_minutes"],
+  "unknown_parameter": {
+    "key": "fictional_future_setting",
+    "value": 4,
+    "parameter": {
+      "label": "Fictional future setting label",
+      "help": "Fictional help for a setting the UI does not know.",
+      "default": 4,
+      "min": 1,
+      "max": 9,
+      "integer": true,
+      "editable": true
+    }
+  }
+}

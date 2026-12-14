@@ -1,0 +1,11 @@
+{
+  "grid_resolution": {
+    "rows": {"allowed": {"min": 1}},
+    "columns": {"allowed": {"min": 1}}
+  },
+  "source_cells": {"allowed": {"min_items": 1}},
+  "destination_cells": {"allowed": {"min_items": 1}},
+  "min_delta": {"allowed": {"min": 0, "max": 60}},
+  "max_delta": {"allowed": {"min": 0, "max": 60}},
+  "enabled": {"type": "boolean"}
+}

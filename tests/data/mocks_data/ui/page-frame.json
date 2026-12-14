@@ -1,0 +1,14 @@
+{
+  "_comment": "The shared page frame (#698, FR-020, FR-103): the viewports, the four pages with their unchanged titles, and the tolerances. Header parts are the brand (TrackLens), the navigation and the status button. Above 900 px they share one row (vertical centres within centre_tolerance_px); at 900 px and below the navigation is on a second row. gap_tolerance_px is how far the page may start below the header. No page shows a label matching label_pattern.",
+  "wide": { "width": 1440, "height": 900 },
+  "narrow": [{ "width": 900, "height": 900 }, { "width": 375, "height": 812 }],
+  "centre_tolerance_px": 2,
+  "gap_tolerance_px": 0.5,
+  "label_pattern": "TrackLens\\s*/",
+  "pages": [
+    { "route": "/#/", "title": "Event overview" },
+    { "route": "/#/events", "title": "Events" },
+    { "route": "/#/timeline", "title": "Timeline" },
+    { "route": "/#/admin", "title": "Camera 1" }
+  ]
+}

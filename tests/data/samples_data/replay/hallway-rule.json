@@ -1,0 +1,35 @@
+{
+  "camera_id": 1,
+  "grid_resolution": {
+    "rows": 3,
+    "columns": 4
+  },
+  "source_cells": [
+    {
+      "row": 0,
+      "column": 1
+    },
+    {
+      "row": 1,
+      "column": 1
+    },
+    {
+      "row": 2,
+      "column": 1
+    }
+  ],
+  "destination_cells": [
+    {
+      "row": 0,
+      "column": 3
+    },
+    {
+      "row": 1,
+      "column": 3
+    },
+    {
+      "row": 2,
+      "column": 3
+    }
+  ]
+}

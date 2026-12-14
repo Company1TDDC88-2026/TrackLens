@@ -1,0 +1,36 @@
+{
+  "operator_address": "https://tracklens.example",
+  "header": "event_id,event_time,event_type,camera_id,detection_topic,detection_method,incident_id,clip_url",
+  "detections": {
+    "frame": {
+      "source_file": "gathering_frames.statistical.jsonl",
+      "event": {"event_id": "g-frame", "event_type": "gathering", "detector": "statistical", "camera_id": 1},
+      "clip": ["ready", "clips/g-frame.mp4"]
+    },
+    "track": {
+      "source_file": "gathering.statistical.jsonl",
+      "event": {"event_id": "g-track", "event_type": "gathering", "detector": "statistical", "camera_id": 2},
+      "clip": ["partial", "clips/g-track.mp4"]
+    },
+    "unknown": {
+      "source_file": "misc.statistical.jsonl",
+      "event": {"event_id": "g-legacy", "event_type": "gathering", "detector": null},
+      "clip": ["ready", null]
+    },
+    "before": {
+      "source_file": "long_dwell.rule.jsonl",
+      "event": {"event_id": "before", "event_type": "long_dwell", "detector": "rule"},
+      "clip": ["pending", "clips/before.mp4"]
+    },
+    "between": {
+      "source_file": "wrong_direction.rule.jsonl",
+      "event": {"event_id": "between", "event_type": "wrong_direction", "detector": "rule"},
+      "clip": ["unavailable", "clips/between.mp4"]
+    },
+    "later": {
+      "source_file": "2026-11-25T10.jsonl",
+      "event": {"event_id": "after,\"å\"", "event_type": "wrong_direction", "detector": "rule"}
+    }
+  },
+  "many": 1003
+}

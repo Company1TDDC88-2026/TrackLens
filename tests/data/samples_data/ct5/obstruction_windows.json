@@ -1,0 +1,131 @@
+{
+  "description": "Fictional frame streams for the Camera Obstruction Detector's observation windows (#1164, test issue #1172). Times are seconds after origin. A stream step [from, until, every] gives empty frames from 'from' up to but not including 'until'. An 'at' step adds a frame, or replaces the stream's frame at that time, with its detections as [track, class]. 'rejected' is a frame the normaliser rejects and 'gap' a gap the frame reader reports, each at its place in the stream. origin is a multiple of 10 s since 1970-01-01T00:00:00Z, but not of 7 s.",
+  "origin": "2026-11-17T09:00:00.000000Z",
+  "window_seconds": 10,
+  "image": {"width": 1920, "height": 1080},
+  "box": {"left": 0.25, "top": 0.25, "right": 0.375, "bottom": 0.5},
+  "tracks": {
+    "a": "00000000-0000-4000-8000-00000000c501",
+    "b": "00000000-0000-4000-8000-00000000c502",
+    "c": "00000000-0000-4000-8000-00000000c503"
+  },
+  "cases": {
+    "alignment": {
+      "window_seconds": 7,
+      "cameras": {"1": [{"stream": [0, 23, 1]}]}
+    },
+    "boundary": {
+      "cameras": {
+        "1": [
+          {"stream": [0, 21, 1]},
+          {"at": 9.5, "detections": [["b", "Human"]]},
+          {"at": 10, "detections": [["a", "Human"]]}
+        ]
+      }
+    },
+    "distinct": {
+      "cameras": {
+        "1": [
+          {"stream": [0, 21, 1]},
+          {"at": 1, "detections": [["a", "Human"]]},
+          {"at": 2, "detections": [["a", "Human"]]},
+          {"at": 3, "detections": [["a", "Human"], ["b", null]]},
+          {"at": 4, "detections": [["a", "Car"]]},
+          {"at": 6, "detections": [["c", "Car"]]},
+          {"at": 7, "detections": [["a", "Human"], ["c", "Car"]]},
+          {"at": 11, "detections": [["a", "Human"]]}
+        ]
+      },
+      "restore_after": 4.5
+    },
+    "empty": {
+      "cameras": {"1": [{"stream": [0, 31, 1]}]}
+    },
+    "five_seconds": {
+      "cameras": {
+        "1": [
+          {"stream": [0, 4, 1]},
+          {"stream": [8, 18, 1]},
+          {"stream": [22, 31, 1]}
+        ]
+      }
+    },
+    "over_five_seconds": {
+      "cameras": {
+        "1": [
+          {"stream": [0, 4, 1]},
+          {"at": 1, "detections": [["a", "Human"]]},
+          {"at": 8.001, "detections": []},
+          {"stream": [9, 21, 1]}
+        ]
+      }
+    },
+    "boundary_gap": {
+      "cameras": {
+        "1": [
+          {"stream": [0, 18, 1]},
+          {"at": 22.5, "detections": []},
+          {"stream": [23, 41, 1]}
+        ]
+      }
+    },
+    "reader_gap": {
+      "cameras": {
+        "1": [
+          {"stream": [0, 15, 1]},
+          {"gap": 14.5},
+          {"stream": [15, 41, 1]}
+        ]
+      }
+    },
+    "reader_gap_long": {
+      "cameras": {
+        "1": [
+          {"stream": [0, 15, 1]},
+          {"gap": 14.5},
+          {"stream": [61, 81, 1]}
+        ]
+      }
+    },
+    "rejected": {
+      "cameras": {
+        "1": [
+          {"stream": [0, 31, 1]},
+          {"rejected": 12.5}
+        ]
+      }
+    },
+    "incomplete": {
+      "cameras": {
+        "1": [
+          {"stream": [3, 21, 1]},
+          {"at": 4, "detections": [["a", "Human"]]}
+        ]
+      }
+    },
+    "two_cameras": {
+      "cameras": {
+        "1": [
+          {"stream": [0, 21, 1]},
+          {"at": 3, "detections": [["a", "Human"]]},
+          {"gap": 12.5}
+        ],
+        "2": [
+          {"stream": [0, 21, 1]},
+          {"at": 3, "detections": [["a", "Human"]]},
+          {"at": 15, "detections": [["b", "Human"]]}
+        ]
+      }
+    }
+  },
+  "runtime": {
+    "camera_id": 1,
+    "first_file": [0, 15, 1],
+    "second_file": [15, 26, 1],
+    "refused_upload": {
+      "frame_time": 15,
+      "after_refusal": [16, 26, 1],
+      "receiver_age_seconds": 591
+    }
+  }
+}

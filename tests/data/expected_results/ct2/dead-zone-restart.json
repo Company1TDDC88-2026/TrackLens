@@ -1,0 +1,40 @@
+{
+  "_comment": "Expected Dead Zone events (#1082, FR-293, #983) for tests/data/samples_data/ct2/dead_zone/restart.json, as event_times in dead_zone.statistical.jsonl. restarts: the events published before the restart and in all, the same as without a restart. round_trip: the events of the after frames, per camera. crash: all events of the crash run, the same as without a crash. reset: [camera_id, event_time] in the order published; without_reset is the same frames without the crash and the reset. After the reset, camera 1's continuing p1 gives a new event; camera 2's visit stays active until it rearms.",
+  "restarts": {
+    "open_date_hour": {
+      "before": [],
+      "after": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"]
+    },
+    "open_interval": {
+      "before": ["2026-11-22T02:30:00Z"],
+      "after": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"]
+    },
+    "seen_after_rearm": {
+      "before": ["2026-11-22T02:30:00Z"],
+      "after": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"]
+    },
+    "active_visit": {
+      "before": ["2026-11-22T02:30:00Z"],
+      "after": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"]
+    }
+  },
+  "round_trip": {
+    "1": ["2026-11-22T02:31:00Z"],
+    "2": ["2026-11-22T02:31:00Z"]
+  },
+  "crash": ["2026-11-22T02:30:00Z", "2026-11-22T02:31:00Z"],
+  "reset": {
+    "published": [
+      [2, "2026-11-22T02:30:00Z"],
+      [1, "2026-11-22T02:30:00Z"],
+      [1, "2026-11-22T02:30:06Z"],
+      [2, "2026-11-22T02:31:00Z"]
+    ],
+    "without_reset": [
+      [2, "2026-11-22T02:30:00Z"],
+      [1, "2026-11-22T02:30:00Z"],
+      [2, "2026-11-22T02:31:00Z"]
+    ],
+    "baseline_sample_count": 7
+  }
+}

@@ -1,0 +1,594 @@
+{
+  "rectangle-top-left": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "rectangle-top-right": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "rectangle-bottom-left": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "rectangle-bottom-right": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "side-left-inside": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "side-left-outside": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": false
+  },
+  "side-right-inside": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "side-right-outside": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": false
+  },
+  "side-top-inside": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "side-top-outside": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": false
+  },
+  "side-bottom-inside": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "side-bottom-outside": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": false
+  },
+  "scaled-width-large": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "scaled-width-small": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": false
+  },
+  "scaled-height-large": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "scaled-height-small": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": false
+  },
+  "margin-default": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "margin-zero": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": false
+  },
+  "margin-one": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true
+  },
+  "margin-half-outside": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": false
+  },
+  "case-05-parked": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": true
+      }
+    ]
+  },
+  "case-05-moving": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": false
+      }
+    ]
+  },
+  "vertical-wide": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": true
+      }
+    ]
+  },
+  "vertical-square-fast": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": false
+      }
+    ]
+  },
+  "vertical-square-slow": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": true
+      }
+    ]
+  },
+  "vertical-tall": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": false
+      }
+    ]
+  },
+  "movement-default-below": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": true
+      }
+    ]
+  },
+  "movement-default-above": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": false
+      }
+    ]
+  },
+  "movement-binary-below": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": true
+      }
+    ]
+  },
+  "movement-binary-equal": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": false
+      }
+    ]
+  },
+  "movement-binary-above": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": false
+      }
+    ]
+  },
+  "movement-loose-limit": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": true
+      }
+    ]
+  },
+  "movement-default-strict": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": false
+      }
+    ]
+  },
+  "recent-motion-parked": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": true
+      }
+    ]
+  },
+  "recent-motion": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": false
+      }
+    ]
+  },
+  "old-motion": {
+    "person_observation": 10,
+    "vehicle_observation": 10,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 10,
+        "observation": 10,
+        "stopped": true
+      }
+    ]
+  },
+  "old-motion-long-window": {
+    "person_observation": 10,
+    "vehicle_observation": 10,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 10,
+        "observation": 10,
+        "stopped": false
+      }
+    ]
+  },
+  "recent-motion-short-window": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": true
+      }
+    ]
+  },
+  "recent-motion-default-window": {
+    "person_observation": 6,
+    "vehicle_observation": 6,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 6,
+        "observation": 6,
+        "stopped": false
+      }
+    ]
+  },
+  "case-06-stopped": {
+    "person_observation": 6,
+    "vehicle_observation": 5,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 5,
+        "observation": 5,
+        "stopped": true
+      },
+      {
+        "frame": 6,
+        "observation": 5,
+        "stopped": true
+      },
+      {
+        "frame": 9,
+        "observation": 5,
+        "stopped": true
+      }
+    ]
+  },
+  "case-06-moving": {
+    "person_observation": 6,
+    "vehicle_observation": 5,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 5,
+        "observation": 5,
+        "stopped": false
+      },
+      {
+        "frame": 6,
+        "observation": 5,
+        "stopped": false,
+        "optional": true
+      },
+      {
+        "frame": 9,
+        "observation": 5,
+        "stopped": false,
+        "optional": true
+      }
+    ]
+  },
+  "stopped-then-moving-control": {
+    "person_observation": 12,
+    "vehicle_observation": 11,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 11,
+        "observation": 11,
+        "stopped": true
+      },
+      {
+        "frame": 12,
+        "observation": 11,
+        "stopped": true
+      },
+      {
+        "frame": 15,
+        "observation": 11,
+        "stopped": true
+      }
+    ]
+  },
+  "stopped-then-moving": {
+    "person_observation": 12,
+    "vehicle_observation": 11,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 11,
+        "observation": 11,
+        "stopped": false
+      },
+      {
+        "frame": 12,
+        "observation": 11,
+        "stopped": false,
+        "optional": true
+      },
+      {
+        "frame": 15,
+        "observation": 11,
+        "stopped": false,
+        "optional": true
+      }
+    ]
+  },
+  "latest-box-remembered": {
+    "person_observation": 12,
+    "vehicle_observation": 11,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 11,
+        "observation": 11,
+        "stopped": true
+      },
+      {
+        "frame": 12,
+        "observation": 11,
+        "stopped": true
+      },
+      {
+        "frame": 15,
+        "observation": 11,
+        "stopped": true
+      }
+    ]
+  },
+  "old-box-rejected": {
+    "person_observation": 12,
+    "vehicle_observation": 11,
+    "next_to": false,
+    "checks": [
+      {
+        "frame": 11,
+        "observation": 11,
+        "stopped": true
+      },
+      {
+        "frame": 12,
+        "observation": 11,
+        "stopped": true
+      },
+      {
+        "frame": 15,
+        "observation": 11,
+        "stopped": true
+      }
+    ]
+  },
+  "case-12-before-expiry": {
+    "person_observation": 44,
+    "vehicle_observation": 5,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 5,
+        "observation": 5,
+        "stopped": true
+      },
+      {
+        "frame": 44,
+        "observation": 5,
+        "stopped": true
+      },
+      {
+        "frame": 47,
+        "observation": 5,
+        "stopped": true
+      }
+    ]
+  },
+  "case-12-after-expiry": {
+    "person_observation": 46,
+    "vehicle_observation": 5,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 5,
+        "observation": 5,
+        "stopped": true
+      },
+      {
+        "frame": 46,
+        "observation": null
+      },
+      {
+        "frame": 49,
+        "observation": null
+      }
+    ]
+  },
+  "memory-default-11": {
+    "person_observation": 13,
+    "vehicle_observation": 5,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 5,
+        "observation": 5,
+        "stopped": true
+      },
+      {
+        "frame": 13,
+        "observation": 5,
+        "stopped": true
+      },
+      {
+        "frame": 16,
+        "observation": 5,
+        "stopped": true
+      }
+    ]
+  },
+  "memory-ten-expired": {
+    "person_observation": 13,
+    "vehicle_observation": 5,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 5,
+        "observation": 5,
+        "stopped": true
+      },
+      {
+        "frame": 13,
+        "observation": null
+      },
+      {
+        "frame": 16,
+        "observation": null
+      }
+    ]
+  },
+  "memory-ten-retained": {
+    "person_observation": 11,
+    "vehicle_observation": 5,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 5,
+        "observation": 5,
+        "stopped": true
+      },
+      {
+        "frame": 11,
+        "observation": 5,
+        "stopped": true
+      },
+      {
+        "frame": 14,
+        "observation": 5,
+        "stopped": true
+      }
+    ]
+  },
+  "memory-refreshed-latest-observation": {
+    "person_observation": 74,
+    "vehicle_observation": 40,
+    "next_to": true,
+    "checks": [
+      {
+        "frame": 40,
+        "observation": 40,
+        "stopped": true
+      },
+      {
+        "frame": 74,
+        "observation": 40,
+        "stopped": true
+      },
+      {
+        "frame": 77,
+        "observation": 40,
+        "stopped": true
+      }
+    ]
+  }
+}

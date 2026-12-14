@@ -1,0 +1,42 @@
+{
+  "base_time": "2026-11-10T09:00:00+00:00",
+  "t_speed": 2,
+  "step": 0.5,
+  "tracks": {
+    "a": "5a0d1e2f-0000-4000-8000-0000000000e1",
+    "b": "5a0d1e2f-0000-4000-8000-0000000000e2"
+  },
+  "runs": {
+    "brief_dip": [[0, 2.5, true], [2.5, 3, false], [3, 5.5, true]],
+    "active_with_invalid": [[0, 2, true], [2, 2.5, null], [2.5, 5, true], [5, 5.5, null], [5.5, 8, true]],
+    "pending_reset_by_false": [[0, 1.5, true], [1.5, 2, false], [2, 4, true]],
+    "pending_reset_by_null": [[0, 1.5, true], [1.5, 2, null], [2, 4, true]],
+    "reset_point": [[0, 5, true], [5, 5.5, false], [5.5, 8, true]]
+  },
+  "segments": {
+    "exactly_t_speed": [[0, 2, true]],
+    "just_short": [[0, 1.999999, true]],
+    "short_then_recovery": [[0, 1.5, true], [1.5, 2, false]]
+  },
+  "streams": [
+    {"camera_id": 7, "track": "a", "runs": [[0, 2.5, true]]},
+    {"camera_id": 7, "track": "b", "runs": [[1, 1.5, true], [1.5, 2, false], [2, 4, true]]},
+    {"camera_id": 9, "track": "a", "runs": [[0, 1, true], [1, 1.5, false], [1.5, 3.5, true]]}
+  ],
+  "resets": {
+    "while_pending": 1,
+    "while_active": 2.5
+  },
+  "statistical": {
+    "detection": {
+      "camera_id": 7,
+      "object_track_id": "5a0d1e2f-0000-4000-8000-0000000000e1",
+      "config_version": "a1b2c3d4e5f60718",
+      "baseline_id": "7f3e9a1c2b4d6e80"
+    },
+    "other_baseline": "8a4f0b2d3c5e7f91",
+    "other_config_version": "b2c3d4e5f6071829",
+    "other_track": "5a0d1e2f-0000-4000-8000-0000000000e2",
+    "other_camera": 9
+  }
+}

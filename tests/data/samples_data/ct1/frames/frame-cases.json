@@ -1,0 +1,231 @@
+{
+  "about": "Synthetic frame.v1 lines (R3, #467) for normalise_frame (#597): each invalid line has one fault and the reason of data model 02, sections 5.1 and 12.2; each valid line gives the detections and ended_track_ids shown. Camera: camera.json in this folder.",
+  "invalid": [
+    {
+      "name": "box-left-after-right",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.6,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "box_out_of_range",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "box-above-one",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":1.2,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "box_out_of_range",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "box-below-zero",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":-0.01,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "box_out_of_range",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "box-top-below-bottom",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.9},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "box_out_of_range",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "score-above-one",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":1.3,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "score_out_of_range",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "class-without-score",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\"},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "missing_field:detections.class.score",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "class-without-type",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"score\":0.8},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "missing_field:detections.class.type",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "class-not-an-object",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":\"Human\",\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "wrong_type:detections.class",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "frame-time-without-zone",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "wrong_type:data.timestamp",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "frame-time-not-text",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":1762766100.1},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "wrong_type:data.timestamp",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "frame-time-missing",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}]},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "missing_field:data.timestamp",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "published-missing",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "missing_field:timestamp",
+      "published_at": null
+    },
+    {
+      "name": "published-without-zone",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "wrong_type:timestamp",
+      "published_at": null
+    },
+    {
+      "name": "track-id-missing",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true}}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "missing_field:detections.object_track_id",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "box-missing",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "missing_field:detections.bounding_box",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "box-side-missing",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "missing_field:detections.bounding_box.left",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "detections-not-a-list",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":{\"a\":1},\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "wrong_type:detections",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "detection-not-an-object",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[\"x\"],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "wrong_type:detections",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "track-event-without-type",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\",\"track_events\":[{\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}]},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "missing_field:track_events.type",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "track-ended-without-id",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\",\"track_events\":[{\"type\":\"TrackEnded\"}]},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "missing_field:track_events.object_track_id",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "track-events-not-a-list",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\",\"track_events\":\"TrackEnded\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "wrong_type:track_events",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "track-event-not-an-object",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\",\"track_events\":[1]},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "reason": "wrong_type:track_events",
+      "published_at": "2026-11-10T09:15:00.805000Z"
+    },
+    {
+      "name": "not-json",
+      "line": "{\"jsonrpc\":\"2.0\",\"params\":{\"topic\":\"com.axis.scene.frame.v1\"",
+      "reason": "unparseable_json",
+      "published_at": null
+    }
+  ],
+  "valid": [
+    {
+      "name": "class-null",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":null,\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "detections": [
+        {
+          "object_track_id": "00000000-0000-4000-8000-0000000000f1",
+          "class_type": null,
+          "class_score": null,
+          "box": {
+            "left": 0.42,
+            "top": 0.33,
+            "right": 0.55,
+            "bottom": 0.81
+          }
+        }
+      ],
+      "ended_track_ids": []
+    },
+    {
+      "name": "detections-null",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":null,\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "detections": [],
+      "ended_track_ids": []
+    },
+    {
+      "name": "detections-empty",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "detections": [],
+      "ended_track_ids": []
+    },
+    {
+      "name": "track-events-null",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\",\"track_events\":null},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "detections": [
+        {
+          "object_track_id": "00000000-0000-4000-8000-0000000000f1",
+          "class_type": "Human",
+          "class_score": 0.87,
+          "box": {
+            "left": 0.42,
+            "top": 0.33,
+            "right": 0.55,
+            "bottom": 0.81
+          }
+        }
+      ],
+      "ended_track_ids": []
+    },
+    {
+      "name": "other-track-event-ignored",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"bottom\":0.81,\"left\":0.42,\"right\":0.55,\"top\":0.33},\"class\":{\"type\":\"Human\",\"score\":0.87,\"upper_clothing_colors\":[{\"name\":\"Black\",\"score\":0.62}],\"lower_clothing_colors\":[{\"name\":\"Blue\",\"score\":0.51}],\"carries_bag\":false,\"face_visible\":true},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\",\"track_events\":[{\"type\":\"TrackStarted\"},{\"type\":\"TrackEnded\",\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}]},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "detections": [
+        {
+          "object_track_id": "00000000-0000-4000-8000-0000000000f1",
+          "class_type": "Human",
+          "class_score": 0.87,
+          "box": {
+            "left": 0.42,
+            "top": 0.33,
+            "right": 0.55,
+            "bottom": 0.81
+          }
+        }
+      ],
+      "ended_track_ids": [
+        "00000000-0000-4000-8000-0000000000f1"
+      ]
+    },
+    {
+      "name": "box-edges",
+      "line": "{\"jsonrpc\":\"2.0\",\"method\":\"data-hub_v1:topicSample\",\"params\":{\"data\":{\"channel_id\":1,\"detections\":[{\"bounding_box\":{\"left\":0,\"top\":0,\"right\":1,\"bottom\":1},\"class\":{\"type\":\"Human\",\"score\":1},\"object_track_id\":\"00000000-0000-4000-8000-0000000000f1\"}],\"timestamp\":\"2026-11-10T09:15:00.100000Z\"},\"instance\":{\"channel_id\":1},\"isHistorical\":false,\"subscriptionId\":\"subscription0\",\"timestamp\":\"2026-11-10T09:15:00.805Z\",\"topic\":\"com.axis.scene.frame.v1\"}}",
+      "detections": [
+        {
+          "object_track_id": "00000000-0000-4000-8000-0000000000f1",
+          "class_type": "Human",
+          "class_score": 1,
+          "box": {
+            "left": 0,
+            "top": 0,
+            "right": 1,
+            "bottom": 1
+          }
+        }
+      ],
+      "ended_track_ids": []
+    }
+  ]
+}

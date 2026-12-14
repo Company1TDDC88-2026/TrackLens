@@ -1,0 +1,250 @@
+{
+  "description": "Fictional complete healthy observation windows for #1260. The expected count uses the detector nearest-rank lower percentile. Nonzero count 2 is below expected 4 but cannot qualify. Camera 2 uses a different baseline timezone from camera 1 and the browser.",
+  "now": "2026-12-02T09:30:00Z",
+  "hour": 10,
+  "other_hour": 11,
+  "late_hour": 12,
+  "camera_2_hour": 18,
+  "widths": [
+    1280,
+    375
+  ],
+  "distribution": {
+    "camera_id": 1,
+    "baseline_id": "fictional-obstruction-chart-c1",
+    "timezone": "Europe/Stockholm",
+    "hour": 10,
+    "n": 52,
+    "sample_count": 52,
+    "n_min": 40,
+    "unit": "distinct tracks per window",
+    "window_seconds": 45,
+    "active": true,
+    "detector_enabled": true,
+    "baseline_readiness": "Ready",
+    "readiness": "Ready",
+    "input_readiness": "Available",
+    "expected": 4,
+    "settings": {
+      "enabled": true,
+      "window_seconds": 45,
+      "k_windows": 4,
+      "a_min": 3,
+      "lower_percentile": 15,
+      "n_min_baseline": 40,
+      "timezone": "Europe/Stockholm",
+      "baseline_reset": null
+    },
+    "condition": {
+      "operator": "==",
+      "value": 0,
+      "consecutive_windows": 4,
+      "requires_healthy_windows": true,
+      "minimum_expected_activity": 3,
+      "requires_no_active_event": true
+    },
+    "bins": [
+      {
+        "tracks": 0,
+        "count": 3,
+        "flagged": true
+      },
+      {
+        "tracks": 2,
+        "count": 4,
+        "flagged": false
+      },
+      {
+        "tracks": 4,
+        "count": 40,
+        "flagged": false
+      },
+      {
+        "tracks": 9,
+        "count": 5,
+        "flagged": false
+      }
+    ]
+  },
+  "camera_2": {
+    "camera_id": 2,
+    "baseline_id": "fictional-obstruction-chart-c2",
+    "timezone": "Asia/Tokyo",
+    "window_seconds": 90,
+    "n_min": 60,
+    "n": 77,
+    "sample_count": 77,
+    "expected": 6,
+    "settings": {
+      "enabled": true,
+      "window_seconds": 90,
+      "k_windows": 2,
+      "a_min": 5,
+      "lower_percentile": 20,
+      "n_min_baseline": 60,
+      "timezone": "Asia/Tokyo",
+      "baseline_reset": null
+    },
+    "bins": [
+      {
+        "tracks": 0,
+        "count": 5,
+        "flagged": true
+      },
+      {
+        "tracks": 6,
+        "count": 72,
+        "flagged": false
+      }
+    ],
+    "condition": {
+      "operator": "==",
+      "value": 0,
+      "consecutive_windows": 2,
+      "requires_healthy_windows": true,
+      "minimum_expected_activity": 5,
+      "requires_no_active_event": true
+    }
+  },
+  "inactive": [
+    {
+      "readiness": "Insufficient baseline",
+      "baseline_readiness": "Insufficient baseline",
+      "n": 39,
+      "sample_count": 39,
+      "expected": null,
+      "bins": [
+        {
+          "tracks": 0,
+          "count": 3,
+          "flagged": null
+        },
+        {
+          "tracks": 4,
+          "count": 36,
+          "flagged": null
+        }
+      ]
+    },
+    {
+      "readiness": "Low expected activity",
+      "baseline_readiness": "Low expected activity",
+      "expected": 0,
+      "bins": [
+        {
+          "tracks": 0,
+          "count": 52,
+          "flagged": null
+        }
+      ]
+    },
+    {
+      "readiness": "Disabled",
+      "detector_enabled": false
+    },
+    {
+      "readiness": "Data unavailable",
+      "input_readiness": "Data unavailable"
+    },
+    {
+      "readiness": "Incompatible baseline",
+      "window_seconds": 90
+    }
+  ],
+  "unknown_health": {
+    "input_readiness": null,
+    "readiness": "Data unavailable"
+  },
+  "boundary": {
+    "n": 40,
+    "sample_count": 40,
+    "expected": 3,
+    "bins": [
+      {
+        "tracks": 0,
+        "count": 2,
+        "flagged": true
+      },
+      {
+        "tracks": 2,
+        "count": 3,
+        "flagged": false
+      },
+      {
+        "tracks": 3,
+        "count": 35,
+        "flagged": false
+      }
+    ]
+  },
+  "empty": {
+    "n": 0,
+    "sample_count": 0,
+    "expected": null,
+    "readiness": "Insufficient baseline",
+    "baseline_readiness": "Insufficient baseline",
+    "bins": []
+  },
+  "errors": [
+    {
+      "status": 404,
+      "body": {
+        "error": "baseline_not_found",
+        "camera_id": 1,
+        "feature": "camera_obstruction"
+      },
+      "message": "No baseline data."
+    },
+    {
+      "status": 503,
+      "body": {
+        "error": "baseline_unavailable",
+        "detail": "Baseline copy is unreadable"
+      },
+      "message": "Unable to load baseline: Baseline copy is unreadable"
+    },
+    {
+      "status": 200,
+      "body": null,
+      "message": "Unable to load baseline: Invalid baseline response."
+    },
+    {
+      "status": 200,
+      "body": {},
+      "message": "Unable to load baseline: Invalid baseline response."
+    }
+  ],
+  "malformed": [
+    {
+      "camera_id": 2
+    },
+    {
+      "hour": 12
+    },
+    {
+      "timezone": "not/a-zone"
+    },
+    {
+      "sample_count": 999
+    },
+    {
+      "bins": [
+        {
+          "tracks": 0,
+          "count": 0,
+          "flagged": true
+        }
+      ]
+    },
+    {
+      "condition": null
+    },
+    {
+      "input_readiness": false
+    }
+  ],
+  "empty_status": {
+    "camera_id": 1,
+    "baselines": []
+  }
+}

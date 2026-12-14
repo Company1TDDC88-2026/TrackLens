@@ -1,0 +1,13 @@
+{
+  "description": "Fictional stored events for the #1188 event-image tests: the person's box, the vehicle's box, the attributes of a vehicle event stored before #1188, and an event of another type.",
+  "bounding_box": {"left": 0.62, "top": 0.45, "right": 0.66, "bottom": 0.55},
+  "vehicle_bounding_box": {"left": 0.404, "top": 0.4, "right": 0.604, "bottom": 0.6},
+  "attributes_before_1188": {
+    "vehicle_track_id": "00000000-1188-4000-8000-000000000101",
+    "distance": 0.24
+  },
+  "other_event": {
+    "event_type": "high_speed",
+    "attributes": {"speed": 0.8}
+  }
+}

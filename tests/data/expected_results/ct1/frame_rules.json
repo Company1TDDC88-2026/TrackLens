@@ -1,0 +1,90 @@
+{
+  "description": "Expected events of the sequences in tests/data/samples_data/ct1/frame_rules.json (#640). t is the event_time in seconds after origin, box and config name the observation's box and the saved rule, attributes are the event's attributes.",
+  "fz_enters_later": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 1.0, "box": "in", "config": "fz", "attributes": {}}
+  ],
+  "fz_starts_inside": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 0.0, "box": "in", "config": "fz", "attributes": {}}
+  ],
+  "fz_outside_only": [],
+  "fz_centre_on_cell_edge": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 0.5, "box": "edge", "config": "fz", "attributes": {}}
+  ],
+  "fz_centre_in_neighbour_cell": [],
+  "fz_centre_on_last_row_and_column": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 0.5, "box": "corner", "config": "fz_corner", "attributes": {}}
+  ],
+  "fz_two_tracks": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 0.0, "box": "in", "config": "fz", "attributes": {}},
+    {"rule": "forbidden_zone", "camera": 1, "track": "q", "t": 0.5, "box": "in", "config": "fz", "attributes": {}}
+  ],
+  "fz_before_human": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 1.5, "box": "in", "config": "fz", "attributes": {}}
+  ],
+  "ld_before_human": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 4.5, "box": "out", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ],
+  "fz_human_again_after_cleared_state": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 1.25, "box": "in", "config": "fz", "attributes": {}}
+  ],
+  "ld_exactly_the_limit": [],
+  "ld_past_the_limit": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 3.5, "box": "out_b", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ],
+  "ld_uneven_frames": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 3.6, "box": "out_b", "config": "ld", "attributes": {"duration_s": 3.6, "limit_s": 3}}
+  ],
+  "ld_gap_longer_than_max_gap": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 6.5, "box": "out", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ],
+  "ld_gap_equal_to_max_gap": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 3.5, "box": "out", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ],
+  "ld_frame_time_steps_back": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 4.5, "box": "out", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ],
+  "ld_missing_frames": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 5.5, "box": "out", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ],
+  "ld_new_version": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 6.5, "box": "out", "config": "ld_4", "attributes": {"duration_s": 4.5, "limit_s": 4}}
+  ],
+  "no_saved_rule": [],
+  "fz_without_cells": [],
+  "fz_saved_change_applies_to_next_frames": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 1.5, "box": "in", "config": "fz", "attributes": {}}
+  ],
+  "ld_limit_per_camera": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 3.5, "box": "out", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}},
+    {"rule": "long_dwell", "camera": 2, "track": "p", "t": 5.5, "box": "out", "config": "ld_5", "attributes": {"duration_s": 5.5, "limit_s": 5}}
+  ],
+  "ld_step_back_on_other_camera": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 3.5, "box": "out", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}},
+    {"rule": "long_dwell", "camera": 2, "track": "p", "t": 4.0, "box": "out", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ],
+  "restart_after_events": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 0.0, "box": "in", "config": "fz", "attributes": {}},
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 3.5, "box": "in", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ],
+  "restart_mid_dwell": [
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 3.5, "box": "out", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ],
+  "restart_keeps_the_human_track": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 1.5, "box": "in", "config": "fz", "attributes": {}}
+  ],
+  "fz_cleared_state_gives_no_second_event": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 0.0, "box": "in", "config": "fz", "attributes": {}}
+  ],
+  "both_rules_on_one_track": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 0.0, "box": "in", "config": "fz", "attributes": {}},
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 3.5, "box": "in", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ],
+  "both_rules_after_a_long_dwell_save": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 0.0, "box": "in", "config": "fz", "attributes": {}},
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 6.0, "box": "in", "config": "ld_4", "attributes": {"duration_s": 4.5, "limit_s": 4}}
+  ],
+  "cameras_with_and_without_image": [
+    {"rule": "forbidden_zone", "camera": 1, "track": "p", "t": 0.0, "box": "in", "config": "fz", "attributes": {}},
+    {"rule": "long_dwell", "camera": 1, "track": "p", "t": 3.5, "box": "in", "config": "ld", "attributes": {"duration_s": 3.5, "limit_s": 3}}
+  ]
+}

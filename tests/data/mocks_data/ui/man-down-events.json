@@ -1,0 +1,505 @@
+{
+  "_comment": "Fictional Man down events for #516 (W-T 46-361-369), in the Query API shape of tests/data/expected_results/ct4/events-api.json (producer fields verified by #552, storage/feed by #593). event_type man_down is the producer identifier. Clip and image paths differ from event ids. Times are UTC.",
+  "now": "2026-11-10T12:00:00Z",
+  "labels": {
+    "man_down": "Man down",
+    "wrong_direction": "Wrong way",
+    "forbidden_zone": "Forbidden zone",
+    "long_dwell": "Long dwell"
+  },
+  "same_track": [
+    {
+      "event_id": "fict-wd-same-track",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-md-shared",
+      "event_type": "wrong_direction",
+      "event_time": "2026-11-10T11:09:12.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    },
+    {
+      "event_id": "fict-md-same-track",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-md-shared",
+      "event_type": "man_down",
+      "event_time": "2026-11-10T11:10:40.500000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "ratio": 0.28
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "pending",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    }
+  ],
+  "ready": {
+    "event_id": "fict-md-ready",
+    "camera_id": 1,
+    "object_track_id": "fictional-track-md-ready",
+    "event_type": "man_down",
+    "event_time": "2026-11-10T10:30:05.200000Z",
+    "reviewed_at": null,
+    "class_type": "Human",
+    "bounding_box": {
+      "left": 0.4,
+      "right": 0.6,
+      "top": 0.7,
+      "bottom": 0.8
+    },
+    "zone_id": null,
+    "related_track_id": null,
+    "attributes": {
+      "ratio": 0.28
+    },
+    "detector": "rule",
+    "anomaly": null,
+    "schema_version": 1,
+    "clip": {
+      "status": "ready",
+      "path": "clips/fall-cam1-1030.mp4",
+      "start_time": "2026-11-10T10:30:00.200000Z"
+    },
+    "image_path": "clips/fall-cam1-1030.jpg",
+    "config_version": "cfg-man-down-ui"
+  },
+  "pending": {
+    "event_id": "fict-md-pending",
+    "camera_id": 2,
+    "object_track_id": "fictional-track-md-pending",
+    "event_type": "man_down",
+    "event_time": "2026-11-10T11:40:00.000000Z",
+    "reviewed_at": null,
+    "class_type": "Human",
+    "bounding_box": {
+      "left": 0.4,
+      "right": 0.6,
+      "top": 0.7,
+      "bottom": 0.8
+    },
+    "zone_id": null,
+    "related_track_id": null,
+    "attributes": {
+      "ratio": 0.28
+    },
+    "detector": "rule",
+    "anomaly": null,
+    "schema_version": 1,
+    "clip": {
+      "status": "pending",
+      "path": null,
+      "start_time": null
+    },
+    "image_path": null,
+    "config_version": "cfg-man-down-ui"
+  },
+  "ready_clip": {
+    "status": "ready",
+    "path": "clips/fall-cam2-1140.mp4",
+    "start_time": "2026-11-10T11:39:55.000000Z"
+  },
+  "reviewed": {
+    "event_id": "fict-md-reviewed",
+    "camera_id": 2,
+    "object_track_id": "fictional-track-md-reviewed",
+    "event_type": "man_down",
+    "event_time": "2026-11-10T09:20:00.000000Z",
+    "reviewed_at": "2026-11-10T09:25:31.000000Z",
+    "class_type": "Human",
+    "bounding_box": {
+      "left": 0.4,
+      "right": 0.6,
+      "top": 0.7,
+      "bottom": 0.8
+    },
+    "zone_id": null,
+    "related_track_id": null,
+    "attributes": {
+      "ratio": 0.28
+    },
+    "detector": "rule",
+    "anomaly": null,
+    "schema_version": 1,
+    "clip": {
+      "status": "unavailable",
+      "path": null,
+      "start_time": null
+    },
+    "image_path": null,
+    "config_version": "cfg-man-down-ui"
+  },
+  "unreviewed": {
+    "event_id": "fict-md-unreviewed",
+    "camera_id": 1,
+    "object_track_id": "fictional-track-md-unreviewed",
+    "event_type": "man_down",
+    "event_time": "2026-11-10T10:50:00.000000Z",
+    "reviewed_at": null,
+    "class_type": "Human",
+    "bounding_box": {
+      "left": 0.4,
+      "right": 0.6,
+      "top": 0.7,
+      "bottom": 0.8
+    },
+    "zone_id": null,
+    "related_track_id": null,
+    "attributes": {
+      "ratio": 0.28
+    },
+    "detector": "rule",
+    "anomaly": null,
+    "schema_version": 1,
+    "clip": {
+      "status": "unavailable",
+      "path": null,
+      "start_time": null
+    },
+    "image_path": null,
+    "config_version": "cfg-man-down-ui"
+  },
+  "history": [
+    {
+      "event_id": "fict-wd-cam1",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-h1",
+      "event_type": "wrong_direction",
+      "event_time": "2026-11-10T10:20:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    },
+    {
+      "event_id": "fict-fz-cam2",
+      "camera_id": 2,
+      "object_track_id": "fictional-track-h2",
+      "event_type": "forbidden_zone",
+      "event_time": "2026-11-10T10:40:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    },
+    {
+      "event_id": "fict-ld-cam1",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-h3",
+      "event_type": "long_dwell",
+      "event_time": "2026-11-10T11:00:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "duration_s": 90
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    }
+  ],
+  "man_down_history": [
+    {
+      "event_id": "fict-md-cam1-in",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-m1",
+      "event_type": "man_down",
+      "event_time": "2026-11-10T10:15:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "ratio": 0.28
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    },
+    {
+      "event_id": "fict-md-cam2-in",
+      "camera_id": 2,
+      "object_track_id": "fictional-track-m2",
+      "event_type": "man_down",
+      "event_time": "2026-11-10T10:25:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "ratio": 0.28
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    },
+    {
+      "event_id": "fict-md-cam1-early",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-m3",
+      "event_type": "man_down",
+      "event_time": "2026-11-10T08:05:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "ratio": 0.28
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    },
+    {
+      "event_id": "fict-md-cam1-late",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-m4",
+      "event_type": "man_down",
+      "event_time": "2026-11-10T11:45:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "ratio": 0.28
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    }
+  ],
+  "interval": {
+    "from": "2026-11-10T10:00",
+    "to": "2026-11-10T11:30",
+    "start": "2026-11-10T10:00:00Z",
+    "end": "2026-11-10T11:30:00Z"
+  },
+  "arrivals": {
+    "matching": {
+      "event_id": "fict-md-arrival-match",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-a1",
+      "event_type": "man_down",
+      "event_time": "2026-11-10T11:20:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "ratio": 0.28
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    },
+    "other_camera": {
+      "event_id": "fict-md-arrival-cam2",
+      "camera_id": 2,
+      "object_track_id": "fictional-track-a2",
+      "event_type": "man_down",
+      "event_time": "2026-11-10T11:21:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "ratio": 0.28
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    },
+    "other_type": {
+      "event_id": "fict-wd-arrival",
+      "camera_id": 1,
+      "object_track_id": "fictional-track-a3",
+      "event_type": "wrong_direction",
+      "event_time": "2026-11-10T11:22:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.4,
+        "right": 0.6,
+        "top": 0.7,
+        "bottom": 0.8
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {},
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null,
+      "config_version": "cfg-man-down-ui"
+    }
+  },
+  "reviewed_at": "2026-11-10T11:59:00.000000Z",
+  "error": {
+    "error": "database_unavailable"
+  }
+}

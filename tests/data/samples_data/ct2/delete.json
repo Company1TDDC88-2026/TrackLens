@@ -1,0 +1,62 @@
+{
+  "rules": {
+    "selected_camera": {
+      "camera_id": 4104,
+      "grid_resolution": {"rows": 2, "columns": 2},
+      "source_cells": [{"row": 0, "column": 0}],
+      "destination_cells": [{"row": 0, "column": 1}]
+    },
+    "other_camera": {
+      "camera_id": 4105,
+      "grid_resolution": {"rows": 2, "columns": 2},
+      "source_cells": [{"row": 1, "column": 0}],
+      "destination_cells": [{"row": 1, "column": 1}]
+    }
+  },
+  "tracks": {
+    "before_delete": {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "89122d104dac6a1a",
+      "camera_id": 4104,
+      "published_at": "2026-09-25T12:00:03.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000004104",
+        "start_time": "2026-09-25T12:00:00.000000Z",
+        "end_time": "2026-09-25T12:00:01.000000Z",
+        "duration_s": 1,
+        "class_type": "Human",
+        "class_score": 0.9,
+        "classes": [{"type": "Human", "score": 0.9, "attributes": {}}],
+        "path": [
+          {"t": "2026-09-25T12:00:00.000000Z", "box": {"left": 0.2, "top": 0.2, "right": 0.3, "bottom": 0.3}},
+          {"t": "2026-09-25T12:00:01.000000Z", "box": {"left": 0.7, "top": 0.2, "right": 0.8, "bottom": 0.3}}
+        ],
+        "frame_track_ids": []
+      }
+    },
+    "after_delete": {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "3178fecbcd258eb2",
+      "camera_id": 4104,
+      "published_at": "2026-09-25T12:01:03.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000004105",
+        "start_time": "2026-09-25T12:01:00.000000Z",
+        "end_time": "2026-09-25T12:01:01.000000Z",
+        "duration_s": 1,
+        "class_type": "Human",
+        "class_score": 0.9,
+        "classes": [{"type": "Human", "score": 0.9, "attributes": {}}],
+        "path": [
+          {"t": "2026-09-25T12:01:00.000000Z", "box": {"left": 0.2, "top": 0.2, "right": 0.3, "bottom": 0.3}},
+          {"t": "2026-09-25T12:01:01.000000Z", "box": {"left": 0.7, "top": 0.2, "right": 0.8, "bottom": 0.3}}
+        ],
+        "frame_track_ids": []
+      }
+    }
+  }
+}

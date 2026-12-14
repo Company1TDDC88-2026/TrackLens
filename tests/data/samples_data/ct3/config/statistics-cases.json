@@ -1,0 +1,46 @@
+{
+  "base": "statistics/1.json",
+  "version_changes": [
+    {"name": "dwell-percentile", "change": {"dwell_percentile": 0.99}, "direction_changes": false, "dwell_changes": true},
+    {"name": "dwell-neighbour-hours", "change": {"dwell_neighbour_hours": 2}, "direction_changes": false, "dwell_changes": true},
+    {"name": "timezone", "change": {"timezone": "UTC"}, "direction_changes": false, "dwell_changes": true},
+    {"name": "alpha", "change": {"alpha": 0.02}, "direction_changes": true, "dwell_changes": false},
+    {"name": "k", "change": {"k": 12}, "direction_changes": true, "dwell_changes": false},
+    {"name": "d-min", "change": {"d_min": 0.2}, "direction_changes": true, "dwell_changes": false},
+    {"name": "shared-n-min", "change": {"n_min": 60}, "direction_changes": true, "dwell_changes": true},
+    {"name": "learning", "change": {"learning_enabled": true, "learning_window_days": 5, "learning_update_minutes": 30, "learning_settling_minutes": 10}, "direction_changes": false, "dwell_changes": false},
+    {"name": "switches", "change": {"direction_enabled": false, "dwell_enabled": false}, "direction_changes": false, "dwell_changes": false}
+  ],
+  "dwell_invalid": [
+    {"name": "dwell_neighbour_hours-fractional", "change": {"dwell_neighbour_hours": 1.5}},
+    {"name": "dwell_neighbour_hours-boolean", "change": {"dwell_neighbour_hours": true}},
+    {"name": "dwell_percentile-boolean", "change": {"dwell_percentile": true}},
+    {"name": "dwell_percentile-string", "change": {"dwell_percentile": "0.95"}},
+    {"name": "n_min-fractional", "change": {"n_min": 50.5}},
+    {"name": "timezone-number", "change": {"timezone": 1}},
+    {"name": "timezone-null", "change": {"timezone": null}}
+  ],
+  "save_valid_edges": [
+    {"name": "alpha-floor", "change": {"alpha": 0.001}},
+    {"name": "alpha-above-recommended", "change": {"alpha": 0.3}},
+    {"name": "dwell_percentile-ceiling", "change": {"dwell_percentile": 0.999}},
+    {"name": "dwell_percentile-below-recommended", "change": {"dwell_percentile": 0.5}}
+  ],
+  "save_invalid": [
+    {"name": "missing-timezone", "field": "timezone", "remove": ["timezone"]},
+    {"name": "unknown-key", "field": "colour", "change": {"colour": "red"}},
+    {"name": "level-word", "field": "dwell_sensitivity_level", "change": {"dwell_sensitivity_level": "very_rare"}},
+    {"name": "file-version", "field": "file_version", "change": {"file_version": "5b80e2c4a9d17f36"}},
+    {"name": "alpha-boolean", "field": "alpha", "change": {"alpha": true}},
+    {"name": "alpha-below-floor", "field": "alpha", "change": {"alpha": 0.0005}},
+    {"name": "alpha-one", "field": "alpha", "change": {"alpha": 1.0}},
+    {"name": "dwell_percentile-zero", "field": "dwell_percentile", "change": {"dwell_percentile": 0}},
+    {"name": "dwell_percentile-above-ceiling", "field": "dwell_percentile", "change": {"dwell_percentile": 0.9995}},
+    {"name": "dwell_percentile-above-one", "field": "dwell_percentile", "change": {"dwell_percentile": 1.2}},
+    {"name": "timezone-unknown", "field": "timezone", "change": {"timezone": "Mars/Olympus"}},
+    {"name": "n_min-fractional", "field": "n_min", "change": {"n_min": 50.5}},
+    {"name": "k-string", "field": "k", "change": {"k": "8"}},
+    {"name": "dwell_enabled-string", "field": "dwell_enabled", "change": {"dwell_enabled": "true"}},
+    {"name": "learning_enabled-integer", "field": "learning_enabled", "change": {"learning_enabled": 1}}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "Expected Gathering episode decisions (#880). Judged groups are [seconds after origin, size, publish, continuation].",
+  "selection": "e3",
+  "selection_without_ties": "e2",
+  "frames": {
+    "judged": [[11, 3, false, false], [30, 4, true, true], [50, 4, false, true]],
+    "after_restart": [[68, 5, false, true]],
+    "after_restart_without_episodes": [[68, 5, true, false]]
+  },
+  "tracks": {
+    "continuous": [[11, 3, true, false], [611.5, 3, false, true]],
+    "gap": [[11, 3, true, false], [651, 3, true, false]]
+  },
+  "run_restart": {"start": 11, "last_group_moment": 680}
+}

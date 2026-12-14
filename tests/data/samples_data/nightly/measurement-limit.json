@@ -1,0 +1,17 @@
+{
+  "_comment": "Fictional suite reports for the measurement limit (#1307). Each case gives the number of measurements per suite, in suite order; the tests repeat the measurement below with a numbered name. Sizes are fractions of MAX_METRICS, so they follow the limit.",
+  "measuredAt": "2026-11-05T02:10:00+00:00",
+  "measurement": {
+    "goal": "Detection quality",
+    "name": "Fictional detector: recall",
+    "unit": null,
+    "target": "Trend only",
+    "requirement": null,
+    "value": 0.9,
+    "met": null
+  },
+  "cases": {
+    "at_limit": {"alpha": 0.5, "beta": 0.5},
+    "over_limit": {"alpha": 0.4, "beta": 0.7, "gamma": 0.6}
+  }
+}

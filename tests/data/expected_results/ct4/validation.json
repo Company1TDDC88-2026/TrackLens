@@ -1,0 +1,9 @@
+{
+  "valid": [],
+  "numeric_code": "positive_finite",
+  "ordering_code": "threshold_order",
+  "ordering_fields": [
+    "R_lying",
+    "R_upright"
+  ]
+}

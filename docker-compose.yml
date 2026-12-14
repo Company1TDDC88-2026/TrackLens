@@ -1,0 +1,132 @@
+# Local services. Settings come from .env, see .env.example.
+#
+#     docker compose up -d                          the event store only, for
+#                                                   development and the tests
+#     docker compose --profile app up -d --build    the whole system, connected
+#                                                   to the cameras in CAMERA_CONFIG
+#
+# The app services run the staging pod's processes from the same image
+# (deployment/k8s/base/app-statefulset.yaml and its app-env ConfigMap), plus
+# capture and the video buffer, which need the cameras, and without the
+# staging-only receiver and password proxy. See
+# docs/deployment/README.md#run-everything-with-docker-compose.
+
+x-app: &app
+  image: company1:local
+  build: .
+  profiles: [app]
+  # Python as PID 1 would ignore SIGTERM, so docker compose down would wait 10 s.
+  init: true
+  restart: unless-stopped
+  environment: &app-env
+    PYTHONUNBUFFERED: "1"
+    # No password in the URL: libpq reads PGPASSWORD, as on staging.
+    DATABASE_URL: postgresql://${POSTGRES_USER:-tracklens}@postgres:5432/${POSTGRES_DB:-tracklens}
+    PGPASSWORD: ${POSTGRES_PASSWORD:-tracklens}
+    AXIS_USER: ${AXIS_USER:-}
+    AXIS_PASSWORD: ${AXIS_PASSWORD:-}
+    # Relative to /app, where ./config is mounted.
+    CAMERA_CONFIG: ${CAMERA_CONFIG:-config/camera_1.json,config/camera_2.json}
+    RAW_DIR: /data/raw
+    RECORDS_DIR: /data/records
+    DERIVED_DIR: /data/derived
+    RULES_DIR: /data/rules
+    DETECTOR_CONFIG_DIR: /data/statistics
+    BASELINE_DIR: /data/baselines
+    CLIPS_DIR: /data/clips
+    SNAPSHOT_DIR: /data/snapshots
+    STATUS_DIR: /data/status
+    VIDEO_BUFFER_DIR: /video
+    FRAMES_DIR: /frames
+  volumes:
+    # Read only: edit the camera configs on the host, then restart.
+    - ./config:/app/config:ro
+    - data:/data
+    - video:/video
+    - frames:/frames
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+
+services:
+  postgres:
+    image: postgres:17.11  # pinned; bump deliberately and tell the team
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tracklens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tracklens}
+      POSTGRES_DB: ${POSTGRES_DB:-tracklens}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      retries: 15
+
+  migrate:
+    <<: *app
+    command: [alembic, upgrade, head]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  capture:
+    <<: *app
+    command: [python, -m, company1.ingestion.capture]
+
+  video-buffer:
+    <<: *app
+    command: [python, -m, company1.video.buffer]
+
+  blocked-view:
+    <<: *app
+    command: [python, -m, company1.video.blocked_view]
+
+  records:
+    <<: *app
+    command: [python, -m, company1.ingestion.records]
+
+  watch:
+    <<: *app
+    command: [python, -m, company1.derivation.watch]
+
+  # Every frame detector, Man down included (#1265).
+  frame-rules:
+    <<: *app
+    command: [python, -m, company1.derivation.frame_rules]
+
+  statistical:
+    <<: *app
+    command: [python, -m, company1.statistics.run, run, --records, /data/records, --out, /data/derived]
+
+  loader:
+    <<: *app
+    command: [python, -m, company1.store.load]
+
+  clips:
+    <<: *app
+    command: [python, -m, company1.video.clips]
+
+  # The Query API and the operator UI on http://localhost:8000. Only this
+  # computer can reach it: the UI has no login (staging had a password proxy).
+  api:
+    <<: *app
+    command: [python, -m, company1.api.app]
+    environment:
+      <<: *app-env
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+
+volumes:
+  pgdata:
+  data:
+  video:
+  frames:

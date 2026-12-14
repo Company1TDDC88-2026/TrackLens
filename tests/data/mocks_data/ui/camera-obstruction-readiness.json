@@ -1,0 +1,60 @@
+{
+  "description": "Fictional GET /cameras/{id}/baselines answers for Camera obstruction's readiness in Admin (#1166, test issue #1184). entry is the activity_count entry of #1169's route contract; a case overrides its input readiness and the current local hour's n, expected and readiness. shows must appear in the Baseline status region and hides must not, so the three reasons are told apart. reset gives the answers before and after Reset baseline; camera_2 is the other camera's entry.",
+  "status": "Statistical Suspected camera obstruction",
+  "entry": {
+    "feature": "activity_count",
+    "input": "frame",
+    "baseline_id": "obstruction-c1-b1",
+    "camera_id": 1,
+    "timezone": "Europe/Stockholm",
+    "window_seconds": 45,
+    "hour_of_day": 9,
+    "n_min": 40,
+    "a_min": 3,
+    "input_readiness": "Available",
+    "n": 52,
+    "expected": 4,
+    "readiness": "Ready"
+  },
+  "cases": [
+    {
+      "name": "data_unavailable",
+      "entry": { "input_readiness": "Data unavailable", "n": 52, "expected": 4, "readiness": "Ready" },
+      "shows": ["Data unavailable"],
+      "hides": ["Insufficient baseline", "Low expected activity"]
+    },
+    {
+      "name": "insufficient",
+      "entry": { "input_readiness": "Available", "n": 12, "expected": 0, "readiness": "Insufficient baseline" },
+      "shows": ["Insufficient baseline", "12"],
+      "hides": ["Data unavailable", "Low expected activity"]
+    },
+    {
+      "name": "low",
+      "entry": { "input_readiness": "Available", "n": 48, "expected": 0, "readiness": "Low expected activity" },
+      "shows": ["Low expected activity", "48"],
+      "hides": ["Data unavailable", "Insufficient baseline"]
+    },
+    {
+      "name": "ready",
+      "entry": { "input_readiness": "Available", "n": 52, "expected": 4, "readiness": "Ready" },
+      "shows": ["Ready", "52"],
+      "hides": ["Data unavailable", "Insufficient baseline", "Low expected activity"]
+    }
+  ],
+  "reset": {
+    "before": { "input_readiness": "Available", "n": 52, "expected": 4, "readiness": "Ready" },
+    "after": { "input_readiness": "Available", "n": 0, "expected": null, "readiness": "Insufficient baseline" }
+  },
+  "camera_2": {
+    "baseline_id": "obstruction-c2-b4",
+    "camera_id": 2,
+    "window_seconds": 90,
+    "n_min": 60,
+    "a_min": 5,
+    "input_readiness": "Available",
+    "n": 77,
+    "expected": 6,
+    "readiness": "Ready"
+  }
+}

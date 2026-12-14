@@ -1,0 +1,44 @@
+{
+  "settings": {
+    "enabled": {"default": false},
+    "sensitivity_level": {"default": "rare"},
+    "scatter_percentile": {
+      "default": 0.98,
+      "allowed": {"min_exclusive": 0, "max": 0.999},
+      "recommended": {"min": 0.80, "max": 0.999}
+    },
+    "r_origin": {
+      "default": 0.10,
+      "allowed": {"min_exclusive": 0, "max": 1},
+      "recommended": {"min": 0.02, "max": 0.20}
+    },
+    "t_window": {
+      "default": 2,
+      "allowed": {"min": 1, "max": 10},
+      "recommended": {"min": 1, "max": 5}
+    },
+    "speed_floor": {
+      "default": 0.2,
+      "allowed": {"min": 0, "max": 5},
+      "recommended": {"min": 0.1, "max": 0.5}
+    },
+    "n_min_scatter": {
+      "default": 3,
+      "allowed": {"min": 2, "max": 100},
+      "recommended": {"min": 3, "max": 10}
+    },
+    "n_min_baseline": {
+      "default": 50,
+      "allowed": {"min": 10, "max": 1000},
+      "recommended": {"min": 50, "max": 500}
+    },
+    "learning_window_days": {
+      "default": 7,
+      "allowed": {"min": 1, "max": 7},
+      "recommended": {"min": 3, "max": 7}
+    },
+    "timezone": {"default": "Europe/Stockholm"}
+  },
+  "levels": {"rare": 0.98, "very_rare": 0.995, "extremely_rare": 0.999},
+  "integer_settings": ["n_min_scatter", "n_min_baseline", "learning_window_days"]
+}

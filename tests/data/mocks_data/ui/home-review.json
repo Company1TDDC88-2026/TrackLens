@@ -1,0 +1,7 @@
+{
+  "_comment": "Review state on Home (#679, FR-047): events of page-events.json, with reviewed_at set on the ids in reviewed. labels are the texts the Events list shows; the row's accessible name ends in name_suffix.",
+  "events": ["recent", "older"],
+  "reviewed": { "recent": "2026-10-07T11:50:00.000000Z" },
+  "labels": { "reviewed": "✓ Reviewed", "not_reviewed": "Not reviewed" },
+  "name_suffix": { "reviewed": ", reviewed", "not_reviewed": ", not reviewed" }
+}

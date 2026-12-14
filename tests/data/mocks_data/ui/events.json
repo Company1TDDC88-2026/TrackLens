@@ -1,0 +1,64 @@
+{
+  "first": {
+    "event_id": "first",
+    "camera_id": 1,
+    "object_track_id": "00000000-0000-4000-8000-000000000001",
+    "event_type": "wrong_direction",
+    "event_time": "2026-09-25T13:09:20.000000Z",
+    "class_type": "Human",
+    "bounding_box": {},
+    "zone_id": "whole_frame",
+    "related_track_id": null,
+    "attributes": {},
+    "anomaly": null,
+    "clip": {
+      "status": "pending",
+      "path": null,
+      "start_time": null
+    },
+    "config_version": "cfg-test"
+  },
+  "second": {
+    "event_id": "second",
+    "camera_id": 1,
+    "object_track_id": "00000000-0000-4000-8000-000000000002",
+    "event_type": "wrong_direction",
+    "event_time": "2026-09-25T13:10:54.000000Z",
+    "class_type": "Human",
+    "bounding_box": {},
+    "zone_id": "whole_frame",
+    "related_track_id": null,
+    "attributes": {},
+    "anomaly": null,
+    "clip": {
+      "status": "ready",
+      "path": "clips/second.mp4",
+      "start_time": "2026-09-25T13:10:49.000000Z"
+    },
+    "config_version": "cfg-test"
+  },
+  "late": {
+    "event_id": "late",
+    "camera_id": 1,
+    "object_track_id": "00000000-0000-4000-8000-000000000003",
+    "event_type": "wrong_direction",
+    "event_time": "2026-09-25T13:09:20.000000Z",
+    "class_type": "Human",
+    "bounding_box": {},
+    "zone_id": "whole_frame",
+    "related_track_id": null,
+    "attributes": {},
+    "anomaly": null,
+    "clip": {
+      "status": "pending",
+      "path": null,
+      "start_time": null
+    },
+    "config_version": "cfg-test"
+  },
+  "ready_clip": {
+    "status": "ready",
+    "path": "clips/first.mp4",
+    "start_time": "2026-09-25T13:09:15.000000Z"
+  }
+}

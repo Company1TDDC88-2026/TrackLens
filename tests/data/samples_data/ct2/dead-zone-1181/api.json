@@ -1,0 +1,13 @@
+{
+  "_comment": "#1181 (FR-294): request bodies for PUT /cameras/{id}/rules/dead_zone. Only enabled is saved; the detector settings (FR-296) stay in the defaults file, so a body naming one of them is rejected. invalid names the field the 422 must name. stale_version is a fictional version that is never current.",
+  "camera_id": 1,
+  "other_camera_id": 2,
+  "enable": {"enabled": true},
+  "disable": {"enabled": false},
+  "stale_version": "0000000000000000",
+  "invalid": [
+    {"name": "not_a_boolean", "body": {"enabled": "yes"}, "field": "enabled"},
+    {"name": "empty", "body": {}, "field": "enabled"},
+    {"name": "detector_setting", "body": {"enabled": true, "min_coverage": 0.8}, "field": "min_coverage"}
+  ]
+}

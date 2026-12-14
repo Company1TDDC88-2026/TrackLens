@@ -1,0 +1,399 @@
+{
+  "camera": {
+    "version": "cfg-test-1",
+    "camera_id": 1,
+    "host": "hallway-camera.invalid",
+    "channel_id": 1,
+    "capture_topics": [
+      "com.axis.scene.object_track.v1"
+    ]
+  },
+  "rule": {
+    "camera_id": 1,
+    "grid_resolution": {
+      "rows": 3,
+      "columns": 3
+    },
+    "source_cells": [
+      {
+        "row": 1,
+        "column": 0
+      }
+    ],
+    "destination_cells": [
+      {
+        "row": 1,
+        "column": 2
+      }
+    ]
+  },
+  "records": [
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "eef55d0bc23fe97e",
+      "camera_id": 1,
+      "published_at": "2026-10-06T09:00:05.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional.jsonl:1",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000000001",
+        "start_time": "2026-10-06T09:00:00.000000Z",
+        "end_time": "2026-10-06T09:00:01.000000Z",
+        "duration_s": 1,
+        "class_type": "Human",
+        "class_score": 0.7829,
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.7829,
+            "attributes": {
+              "upper_clothing_colors": [
+                {
+                  "name": "white",
+                  "score": 0.3329
+                }
+              ],
+              "lower_clothing_colors": [
+                {
+                  "name": "black",
+                  "score": 0.3812
+                }
+              ]
+            }
+          }
+        ],
+        "path": [
+          {
+            "t": "2026-10-06T09:00:00.000000Z",
+            "box": {
+              "left": 0.1,
+              "top": 0.45,
+              "right": 0.22,
+              "bottom": 0.55
+            }
+          },
+          {
+            "t": "2026-10-06T09:00:01.000000Z",
+            "box": {
+              "left": 0.77,
+              "top": 0.45,
+              "right": 0.89,
+              "bottom": 0.55
+            }
+          }
+        ],
+        "frame_track_ids": [
+          "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+        ]
+      }
+    },
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "ba4c38d5e272009d",
+      "camera_id": 1,
+      "published_at": "2026-10-06T09:00:05.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional.jsonl:2",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000000002",
+        "start_time": "2026-10-06T09:00:00.000000Z",
+        "end_time": "2026-10-06T09:00:01.000000Z",
+        "duration_s": 1,
+        "class_type": "Human",
+        "class_score": 0.7829,
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.7829,
+            "attributes": {
+              "upper_clothing_colors": [
+                {
+                  "name": "white",
+                  "score": 0.3329
+                }
+              ],
+              "lower_clothing_colors": [
+                {
+                  "name": "black",
+                  "score": 0.3812
+                }
+              ]
+            }
+          }
+        ],
+        "path": [
+          {
+            "t": "2026-10-06T09:00:00.000000Z",
+            "box": {
+              "left": 0.77,
+              "top": 0.45,
+              "right": 0.89,
+              "bottom": 0.55
+            }
+          },
+          {
+            "t": "2026-10-06T09:00:01.000000Z",
+            "box": {
+              "left": 0.1,
+              "top": 0.45,
+              "right": 0.22,
+              "bottom": 0.55
+            }
+          }
+        ],
+        "frame_track_ids": [
+          "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+        ]
+      }
+    },
+    {
+      "record_type": "track_completed",
+      "schema_version": 1,
+      "record_id": "f51831b84e197695",
+      "camera_id": 1,
+      "published_at": "2026-10-06T09:00:05.000000Z",
+      "source_topic": "com.axis.scene.object_track.v1",
+      "raw_ref": "fictional.jsonl:3",
+      "payload": {
+        "track_id": "00000000-0000-4000-8000-000000000003",
+        "start_time": "2026-10-06T08:00:00.000000Z",
+        "end_time": "2026-10-06T08:00:01.000000Z",
+        "duration_s": 1,
+        "class_type": "Human",
+        "class_score": 0.7829,
+        "classes": [
+          {
+            "type": "Human",
+            "score": 0.7829,
+            "attributes": {
+              "upper_clothing_colors": [
+                {
+                  "name": "white",
+                  "score": 0.3329
+                }
+              ],
+              "lower_clothing_colors": [
+                {
+                  "name": "black",
+                  "score": 0.3812
+                }
+              ]
+            }
+          }
+        ],
+        "path": [
+          {
+            "t": "2026-10-06T08:00:00.000000Z",
+            "box": {
+              "left": 0.1,
+              "top": 0.45,
+              "right": 0.22,
+              "bottom": 0.55
+            }
+          },
+          {
+            "t": "2026-10-06T08:00:01.000000Z",
+            "box": {
+              "left": 0.77,
+              "top": 0.45,
+              "right": 0.89,
+              "bottom": 0.55
+            }
+          }
+        ],
+        "frame_track_ids": [
+          "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    {
+      "jsonrpc": "2.0",
+      "method": "data-hub_v1:topicSample",
+      "params": {
+        "topic": "com.axis.scene.object_track.v1",
+        "timestamp": "2026-10-06T09:00:05.000000Z",
+        "data": {
+          "channel_id": 1,
+          "id": "00000000-0000-4000-8000-000000000001",
+          "start_time": "2026-10-06T09:00:00.000000Z",
+          "end_time": "2026-10-06T09:00:01.000000Z",
+          "duration": 1,
+          "classes": [
+            {
+              "type": "Human",
+              "score": 0.7829,
+              "upper_clothing_colors": [
+                {
+                  "name": "white",
+                  "score": 0.3329
+                }
+              ],
+              "lower_clothing_colors": [
+                {
+                  "name": "black",
+                  "score": 0.3812
+                }
+              ]
+            }
+          ],
+          "path": [
+            {
+              "timestamp": "2026-10-06T09:00:00.000000Z",
+              "bounding_box": {
+                "left": 0.1,
+                "top": 0.45,
+                "right": 0.22,
+                "bottom": 0.55
+              }
+            },
+            {
+              "timestamp": "2026-10-06T09:00:01.000000Z",
+              "bounding_box": {
+                "left": 0.77,
+                "top": 0.45,
+                "right": 0.89,
+                "bottom": 0.55
+              }
+            }
+          ],
+          "parts": [
+            {
+              "object_track_id": "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "data-hub_v1:topicSample",
+      "params": {
+        "topic": "com.axis.scene.object_track.v1",
+        "timestamp": "2026-10-06T09:00:05.000000Z",
+        "data": {
+          "channel_id": 1,
+          "id": "00000000-0000-4000-8000-000000000002",
+          "start_time": "2026-10-06T09:00:00.000000Z",
+          "end_time": "2026-10-06T09:00:01.000000Z",
+          "duration": 1,
+          "classes": [
+            {
+              "type": "Human",
+              "score": 0.7829,
+              "upper_clothing_colors": [
+                {
+                  "name": "white",
+                  "score": 0.3329
+                }
+              ],
+              "lower_clothing_colors": [
+                {
+                  "name": "black",
+                  "score": 0.3812
+                }
+              ]
+            }
+          ],
+          "path": [
+            {
+              "timestamp": "2026-10-06T09:00:00.000000Z",
+              "bounding_box": {
+                "left": 0.77,
+                "top": 0.45,
+                "right": 0.89,
+                "bottom": 0.55
+              }
+            },
+            {
+              "timestamp": "2026-10-06T09:00:01.000000Z",
+              "bounding_box": {
+                "left": 0.1,
+                "top": 0.45,
+                "right": 0.22,
+                "bottom": 0.55
+              }
+            }
+          ],
+          "parts": [
+            {
+              "object_track_id": "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "data-hub_v1:topicSample",
+      "params": {
+        "topic": "com.axis.scene.object_track.v1",
+        "timestamp": "2026-10-06T09:00:05.000000Z",
+        "data": {
+          "channel_id": 1,
+          "id": "00000000-0000-4000-8000-000000000003",
+          "start_time": "2026-10-06T08:00:00.000000Z",
+          "end_time": "2026-10-06T08:00:01.000000Z",
+          "duration": 1,
+          "classes": [
+            {
+              "type": "Human",
+              "score": 0.7829,
+              "upper_clothing_colors": [
+                {
+                  "name": "white",
+                  "score": 0.3329
+                }
+              ],
+              "lower_clothing_colors": [
+                {
+                  "name": "black",
+                  "score": 0.3812
+                }
+              ]
+            }
+          ],
+          "path": [
+            {
+              "timestamp": "2026-10-06T08:00:00.000000Z",
+              "bounding_box": {
+                "left": 0.1,
+                "top": 0.45,
+                "right": 0.22,
+                "bottom": 0.55
+              }
+            },
+            {
+              "timestamp": "2026-10-06T08:00:01.000000Z",
+              "bounding_box": {
+                "left": 0.77,
+                "top": 0.45,
+                "right": 0.89,
+                "bottom": 0.55
+              }
+            }
+          ],
+          "parts": [
+            {
+              "object_track_id": "a91d3e5f-6c2b-4d8e-b7a0-1f4c9e2d8b36"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "legacy_checkpoints": [
+    {
+      "host": "hallway-camera.invalid",
+      "file": "2026-10-06T09.jsonl",
+      "offset": 100
+    }
+  ],
+  "ingestion_state": {
+    "lines": {},
+    "caught_up_at": null
+  }
+}

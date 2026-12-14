@@ -1,0 +1,26 @@
+{
+  "grid_resolution": {
+    "rows": {
+      "allowed": {
+        "min": 1
+      }
+    },
+    "columns": {
+      "allowed": {
+        "min": 1
+      }
+    }
+  },
+  "cells": {
+    "row": {
+      "allowed": {
+        "min": 0
+      }
+    },
+    "column": {
+      "allowed": {
+        "min": 0
+      }
+    }
+  }
+}

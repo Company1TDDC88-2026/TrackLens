@@ -1,0 +1,36 @@
+{
+  "_comment": "Fictional Blocked camera view settings for #1286 (test issue #1301, W-T 49-CT5-22 to 31). configuration is a valid saved body; confirmation_seconds is the duration key the tests propose, since FR-403 does not name it. The valid and invalid values follow tests/data/expected_results/ct5/blocked_view_defaults.json.",
+  "camera": 7,
+  "other_camera": 9,
+  "namespace": "blocked-view-test",
+  "configuration": {
+    "enabled": true,
+    "confirmation_seconds": 6
+  },
+  "valid_values": {
+    "enabled": [false, true],
+    "confirmation_seconds": [2, 6, 540]
+  },
+  "invalid_values": {
+    "enabled": [0, 1, "true", null],
+    "confirmation_seconds": [1, 541, 6.5, 0, -6, true, "6", null]
+  },
+  "nonfinite_values": ["nan", "inf", "-inf"],
+  "numeric_settings": ["confirmation_seconds"],
+  "unknown_field": {"window_seconds": 60},
+  "change": {"confirmation_seconds": 30},
+  "other_type": "camera_obstruction",
+  "other_configuration": {
+    "enabled": true,
+    "window_seconds": 60,
+    "k_windows": 3,
+    "a_min": 1,
+    "lower_percentile": 10,
+    "n_min_baseline": 30,
+    "timezone": "Europe/Stockholm",
+    "baseline_reset": null
+  },
+  "changed_defaults": {
+    "confirmation_seconds": {"default": 10, "allowed": {"min": 10, "max": 20}}
+  }
+}

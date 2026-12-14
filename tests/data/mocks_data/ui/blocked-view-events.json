@@ -1,0 +1,279 @@
+{
+  "_comment": "Fictional Blocked camera view events for #1289 (test issue #1311, W-T 49-CT5-88 to 98) in the Query API shape: FR-412's null fields and whole-image box, with the attribute keys proposed in #1287's tests. obstruction is a Suspected camera obstruction on the same camera at first's event_time, and wrong_way an event with a track. Times are UTC.",
+  "now": "2026-12-07T05:00:00Z",
+  "reviewed_at": "2026-12-07T04:59:00.000000Z",
+  "label": "Blocked camera view",
+  "obstruction_label": "Suspected camera obstruction",
+  "method": "Rule-based",
+  "changed_regions": "10 of 12",
+  "duration": "120 s",
+  "media_texts": {
+    "second": "Video pending",
+    "camera_9": "Incomplete",
+    "no_video": "No video"
+  },
+  "events": {
+    "first": {
+      "event_id": "fict-blocked-cam7-1",
+      "camera_id": 7,
+      "object_track_id": null,
+      "event_type": "blocked_view",
+      "event_time": "2026-12-07T02:14:00.000000Z",
+      "reviewed_at": null,
+      "class_type": null,
+      "bounding_box": {
+        "left": 0,
+        "top": 0,
+        "right": 1,
+        "bottom": 1
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": "2026-12-07T02:16:00.000000Z",
+        "confirmation_seconds": 120,
+        "usable_regions": 12,
+        "changed_regions": 10,
+        "region_losses": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 0.94,
+          "3": 1.0,
+          "4": 0.88,
+          "5": 1.0,
+          "6": 0.75,
+          "7": 1.0,
+          "8": 0.63,
+          "9": 1.0,
+          "10": 0.25,
+          "11": 0.13
+        },
+        "reference_version": "fict-reference-1"
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "d6e7f8a9b0c1d2e3",
+      "clip": {
+        "status": "ready",
+        "path": "clips/blocked-1.mp4",
+        "start_time": "2026-12-07T02:13:55.000000Z"
+      },
+      "image_path": "clips/blocked-1.jpg"
+    },
+    "second": {
+      "event_id": "fict-blocked-cam7-2",
+      "camera_id": 7,
+      "object_track_id": null,
+      "event_type": "blocked_view",
+      "event_time": "2026-12-07T03:40:00.000000Z",
+      "reviewed_at": null,
+      "class_type": null,
+      "bounding_box": {
+        "left": 0,
+        "top": 0,
+        "right": 1,
+        "bottom": 1
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": "2026-12-07T03:42:00.000000Z",
+        "confirmation_seconds": 120,
+        "usable_regions": 12,
+        "changed_regions": 10,
+        "region_losses": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 0.94,
+          "3": 1.0,
+          "4": 0.88,
+          "5": 1.0,
+          "6": 0.75,
+          "7": 1.0,
+          "8": 0.63,
+          "9": 1.0,
+          "10": 0.25,
+          "11": 0.13
+        },
+        "reference_version": "fict-reference-1"
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "d6e7f8a9b0c1d2e3",
+      "clip": {
+        "status": "pending",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    },
+    "camera_9": {
+      "event_id": "fict-blocked-cam9",
+      "camera_id": 9,
+      "object_track_id": null,
+      "event_type": "blocked_view",
+      "event_time": "2026-12-07T02:30:00.000000Z",
+      "reviewed_at": null,
+      "class_type": null,
+      "bounding_box": {
+        "left": 0,
+        "top": 0,
+        "right": 1,
+        "bottom": 1
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": "2026-12-07T02:32:00.000000Z",
+        "confirmation_seconds": 120,
+        "usable_regions": 12,
+        "changed_regions": 10,
+        "region_losses": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 0.94,
+          "3": 1.0,
+          "4": 0.88,
+          "5": 1.0,
+          "6": 0.75,
+          "7": 1.0,
+          "8": 0.63,
+          "9": 1.0,
+          "10": 0.25,
+          "11": 0.13
+        },
+        "reference_version": "fict-reference-1"
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "d6e7f8a9b0c1d2e3",
+      "clip": {
+        "status": "partial",
+        "path": "clips/blocked-9.mp4",
+        "start_time": "2026-12-07T02:29:58.000000Z"
+      },
+      "image_path": "clips/blocked-9.jpg"
+    },
+    "no_video": {
+      "event_id": "fict-blocked-cam7-3",
+      "camera_id": 7,
+      "object_track_id": null,
+      "event_type": "blocked_view",
+      "event_time": "2026-12-07T04:00:00.000000Z",
+      "reviewed_at": null,
+      "class_type": null,
+      "bounding_box": {
+        "left": 0,
+        "top": 0,
+        "right": 1,
+        "bottom": 1
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": "2026-12-07T04:02:00.000000Z",
+        "confirmation_seconds": 120,
+        "usable_regions": 12,
+        "changed_regions": 10,
+        "region_losses": {
+          "0": 1.0,
+          "1": 1.0,
+          "2": 0.94,
+          "3": 1.0,
+          "4": 0.88,
+          "5": 1.0,
+          "6": 0.75,
+          "7": 1.0,
+          "8": 0.63,
+          "9": 1.0,
+          "10": 0.25,
+          "11": 0.13
+        },
+        "reference_version": "fict-reference-1"
+      },
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "d6e7f8a9b0c1d2e3",
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    },
+    "obstruction": {
+      "event_id": "fict-obstruction-cam7",
+      "camera_id": 7,
+      "object_track_id": null,
+      "event_type": "camera_obstruction",
+      "event_time": "2026-12-07T02:14:00.000000Z",
+      "reviewed_at": null,
+      "class_type": null,
+      "bounding_box": {
+        "left": 0,
+        "top": 0,
+        "right": 1,
+        "bottom": 1
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": {
+        "confirmation_time": "2026-12-07T02:19:00.000000Z",
+        "window_s": 60,
+        "windows": 5,
+        "observed_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_lower_percentile_count": 3,
+        "percentile": 5,
+        "baseline_id": "bl-fictional"
+      },
+      "detector": "statistical",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "d6e7f8a9b0c1d2e3",
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    },
+    "wrong_way": {
+      "event_id": "fict-wrong-way-cam7",
+      "camera_id": 7,
+      "object_track_id": "fict-track-1",
+      "event_type": "wrong_direction",
+      "event_time": "2026-12-07T02:20:00.000000Z",
+      "reviewed_at": null,
+      "class_type": "Human",
+      "bounding_box": {
+        "left": 0.2,
+        "top": 0.2,
+        "right": 0.3,
+        "bottom": 0.5
+      },
+      "zone_id": null,
+      "related_track_id": null,
+      "attributes": null,
+      "detector": "rule",
+      "anomaly": null,
+      "schema_version": 1,
+      "config_version": "d6e7f8a9b0c1d2e3",
+      "clip": {
+        "status": "unavailable",
+        "path": null,
+        "start_time": null
+      },
+      "image_path": null
+    }
+  }
+}

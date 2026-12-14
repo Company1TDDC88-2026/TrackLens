@@ -1,0 +1,29 @@
+#!/bin/sh
+# Stub curl for the check after a deploy in scripts/deploy.sh (#332). Logs
+# every call's arguments to $STUB_CURL_LOG, copies the --netrc-file it is
+# given to $STUB_NETRC, and answers with the status the test sets:
+# STUB_HTTPS (default 401) for https:// without credentials, STUB_HTTP
+# (default "308 https://<host>/") for http://, and STUB_HEALTH (default 200)
+# for https://<host>/health with a netrc file. For https://<host>/uplink/ (#711)
+# it answers STUB_UPLINK without and STUB_UPLINK_CHECK with a netrc file
+# (default 401 for both). For https://<host>/health/storage (#1262) it prints
+# the body in the file STUB_STORAGE (default health-storage.json) with a netrc
+# file.
+printf '%s\n' "$*" >>"$STUB_CURL_LOG"
+netrc=
+previous=
+for arg; do
+	[ "$previous" != --netrc-file ] || netrc=$arg
+	previous=$arg
+	url=$arg
+done
+[ -z "$netrc" ] || cp "$netrc" "$STUB_NETRC"
+host=${url#*://}
+host=${host%%/*}
+case $url in
+http://*) printf '%s' "${STUB_HTTP:-308 https://$host/}" ;;
+https://*/uplink/*) if [ -n "$netrc" ]; then printf '%s' "${STUB_UPLINK_CHECK:-401}"; else printf '%s' "${STUB_UPLINK:-401}"; fi ;;
+https://*/health) if [ -n "$netrc" ]; then printf '%s' "${STUB_HEALTH:-200}"; else printf 401; fi ;;
+https://*/health/storage) if [ -n "$netrc" ]; then cat "${STUB_STORAGE:-$(dirname "$0")/health-storage.json}"; else printf 401; fi ;;
+https://*) printf '%s' "${STUB_HTTPS:-401}" ;;
+esac
